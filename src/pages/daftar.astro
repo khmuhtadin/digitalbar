@@ -6,6 +6,7 @@ import { SITE } from '../lib/site';
 
 const roles = ['Networking & belajar', 'Berbagi & bikin konten', 'Bangun produk / bisnis', 'Jualan / marketplace', 'Pencari kerja', 'Rekruter / HR', 'Freelance / cari proyek'];
 const fields = ['Software Engineering', 'Data & AI', 'Product', 'UI/UX & Design', 'Marketing & Growth', 'Sales & Business Development', 'Finance & Accounting', 'HR & People', 'Operations', 'Konten & Kreator', 'Lainnya'];
+const regions = ['Kota Pontianak', 'Kota Singkawang', 'Kab. Bengkayang', 'Kab. Kapuas Hulu', 'Kab. Kayong Utara', 'Kab. Ketapang', 'Kab. Kubu Raya', 'Kab. Landak', 'Kab. Melawi', 'Kab. Mempawah', 'Kab. Sambas', 'Kab. Sanggau', 'Kab. Sekadau', 'Kab. Sintang', 'Luar Kalimantan Barat'];
 const experiences = ['Mahasiswa / Fresh graduate', '1–3 tahun', '3–5 tahun', '5–10 tahun', '10+ tahun'];
 const colors = [
   { name: 'Ungu Nebula', hex: '#8b5cf6' },
@@ -66,9 +67,9 @@ const input = 'mt-1.5 w-full rounded-xl border-[1.5px] border-ink/20 bg-white/70
         </fieldset>
 
         <div class="grid gap-5 sm:grid-cols-2">
-          <label class="block text-sm font-medium">Bidang
+          <label class="block text-sm font-medium">Profesi / bidang
             <select name="field" required class={input}>
-              <option value="" disabled selected>Pilih bidang</option>
+              <option value="" disabled selected>Pilih profesi</option>
               {fields.map((f) => <option>{f}</option>)}
             </select>
           </label>
@@ -78,8 +79,11 @@ const input = 'mt-1.5 w-full rounded-xl border-[1.5px] border-ink/20 bg-white/70
               {experiences.map((e) => <option>{e}</option>)}
             </select>
           </label>
-          <label class="block text-sm font-medium">Kota
-            <input name="city" required autocomplete="address-level2" class={input} placeholder="Contoh: Pontianak" />
+          <label class="block text-sm font-medium">Asal daerah
+            <select name="city" required class={input}>
+              <option value="" disabled selected>Pilih kabupaten / kota</option>
+              {regions.map((r) => <option>{r}</option>)}
+            </select>
           </label>
           <label class="block text-sm font-medium">LinkedIn <span class="font-normal text-muted">(opsional)</span>
             <input name="linkedin" type="url" class={input} placeholder="https://linkedin.com/in/…" />
@@ -162,7 +166,7 @@ const input = 'mt-1.5 w-full rounded-xl border-[1.5px] border-ink/20 bg-white/70
         name: val('card_name') || val('full_name').split(' ')[0] || '',
         accent: color?.dataset.hex ?? '#38bdf8',
         role: r.length ? ROLE_CODE[r[0]] : '',
-        rows: [['Minat', r.join(', ')], ['Bidang', val('field')], ['Pengalaman', val('experience')], ['Kota', val('city')]],
+        rows: [['Minat', r.join(', ')], ['Profesi', val('field')], ['Pengalaman', val('experience')], ['Asal', val('city')]],
       },
     }));
   }
