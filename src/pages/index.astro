@@ -5,6 +5,7 @@ import Stamp from '../components/Stamp.astro';
 import MemberCard from '../components/MemberCard.astro';
 import GemTile from '../components/GemTile.astro';
 import { SITE, TIERS } from '../lib/site';
+import { gemIcon, facetFill } from '../lib/gemIcon';
 
 const audiences = [
   { code: 'NET', color: '#38bdf8', title: 'Ngobrol & belajar', text: 'Kenalan dengan sesama warga digital yang minatnya sama: tech, desain, konten, produk, bisnis digital. Diskusi, sharing, dan belajar bareng.' },
@@ -53,7 +54,10 @@ const faqs = [
     <!-- Hero -->
     <section class="mx-auto grid max-w-6xl items-center gap-10 px-5 pb-16 pt-10 md:pt-16 grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-14">
       <div>
-        <span class="pill border-white/20 text-bone/70"><span class="size-1.5 rounded-full bg-emerald"></span>Pendaftaran dibuka</span>
+        <p class="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.22em] text-bone/50">
+          <span class="relative h-px w-10 bg-bone/25"><i class="absolute -top-[3px] left-1/2 size-[7px] -translate-x-1/2 rounded-full border border-bone/50 bg-ink"></i></span>
+          0°00′ · Dari garis khatulistiwa
+        </p>
         <h1 class="mt-5 text-[clamp(2.4rem,5.6vw,4.2rem)] font-bold leading-[1] tracking-[-0.04em]">
           Tempat kumpulnya<br /><span class="bg-gradient-to-r from-ruby via-[#f59e8b] to-emerald bg-clip-text text-transparent">warga digital.</span>
         </h1>
@@ -65,13 +69,17 @@ const faqs = [
       </div>
       <div class="flex w-full flex-col items-center gap-4 justify-self-center lg:w-[380px]">
         <div class="flex w-full justify-center"><MemberCard tier="ruby" name="Kamu" /></div>
-        <div class="swipe w-full sm:!mx-0 sm:flex-wrap sm:justify-center sm:gap-2 sm:!overflow-visible sm:!px-0 [&>*]:!basis-auto">
+        <div class="gem-switch relative flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] p-1.5" role="group" aria-label="Lihat desain tiap permata">
+          <span class="gem-ind pointer-events-none absolute left-0 top-1.5 size-10 rounded-full bg-white/12 ring-1 ring-white/25 transition-transform duration-500 ease-[cubic-bezier(.2,.8,.2,1)]" aria-hidden="true"></span>
           {TIERS.map((t) => (
-            <button type="button" data-tier-switch={t.key} aria-pressed="false" class="tier-chip inline-flex flex-none items-center gap-2 rounded-full border border-white/12 bg-white/5 px-3 py-1.5 text-[13px] text-bone/70 transition hover:bg-white/10">
-              <i class="size-2 rounded-full" style={`background:${t.color}`}></i>{t.name}
+            <button type="button" data-tier-switch={t.key} aria-pressed="false" aria-label={t.name} title={`${t.name} · ${t.rarity}`} class="gem-btn relative grid size-10 place-items-center rounded-full transition hover:bg-white/5">
+              <svg viewBox="0 0 24 24" class="size-7" aria-hidden="true">
+                {gemIcon(t.key).map((f) => <path d={f.d} fill={facetFill(t.pal, f.b)} stroke={t.pal[0]} stroke-width="0.6" stroke-linejoin="round" />)}
+              </svg>
             </button>
           ))}
         </div>
+        <p class="gem-label -mt-1 h-4 font-mono text-[11px] uppercase tracking-[0.2em] text-bone/45" aria-live="polite"></p>
       </div>
     </section>
 
@@ -188,5 +196,43 @@ const faqs = [
 </Base>
 
 <style>
-  .tier-chip[aria-pressed='true'] { background: #efece4; color: #15161a; border-color: #efece4; }
+  .gem-btn svg { transition: transform .3s, filter .3s, opacity .3s; opacity: .6; }
+  .gem-btn:hover svg { opacity: .85; }
+  .gem-btn[aria-pressed='true'] svg { opacity: 1; filter: none; transform: scale(1.12); }
 </style>
+
+<script>
+  // Pilihan permata: indikator bergeser, dan kartu berganti otomatis tiap ~2,6 detik.
+  const box = document.querySelector<HTMLElement>('.gem-switch');
+  if (box) {
+    const btns = [...box.querySelectorAll<HTMLButtonElement>('[data-tier-switch]')];
+    const ind = box.querySelector<HTMLElement>('.gem-ind')!;
+    const label = document.querySelector<HTMLElement>('.gem-label');
+    const fit = document.querySelector<HTMLElement>('.mcard-fit');
+    const card = fit?.querySelector<HTMLElement>('.mcard');
+    const sync = () => {
+      const b = btns.find((x) => x.getAttribute('aria-pressed') === 'true') ?? btns[0];
+      ind.style.transform = `translateX(${b.offsetLeft}px)`;
+      if (label) label.textContent = b.title;
+    };
+    btns.forEach((b) => new MutationObserver(sync).observe(b, { attributes: true, attributeFilter: ['aria-pressed'] }));
+    sync();
+
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let hold = 0, hovering = false, visible = true;
+    btns.forEach((b) => b.addEventListener('click', (e) => { if (e.isTrusted) hold = performance.now() + 8000; }));
+    [fit, box].forEach((el) => {
+      el?.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hovering = true; });
+      el?.addEventListener('pointerleave', () => { hovering = false; });
+    });
+    fit?.addEventListener('touchstart', () => { hold = performance.now() + 8000; }, { passive: true });
+    if (fit) new IntersectionObserver(([en]) => { visible = en.isIntersecting; }).observe(fit);
+
+    if (!reduce) setInterval(() => {
+      const flipped = card?.style.getPropertyValue('--flip') === '180deg';
+      if (document.hidden || !visible || hovering || flipped || performance.now() < hold) return;
+      const i = btns.findIndex((x) => x.getAttribute('aria-pressed') === 'true');
+      btns[(i + 1) % btns.length].click();
+    }, 2600);
+  }
+</script>
