@@ -32,10 +32,10 @@ const SAPPHF = 'linear-gradient(115deg, #000 0%, #9cc3ff 20%, #3a6df0 36%, #ffff
 const EMERF = 'linear-gradient(115deg, #000 0%, #8affc1 22%, #1fbf6a 40%, #eafff3 52%, #49e08f 66%, #000 82%, #8affc1 100%)';
 const HOLO = 'linear-gradient(115deg, #ff7ac6 0%, #7af0ff 20%, #8bff9d 40%, #fff27a 60%, #b67aff 80%, #ff7ac6 100%)';
 
-// Urutan: paling langka → paling mahal → biasa. Ambang harus sama dengan node "Hitung Tier & Kode" di n8n.
+// Urutan: paling langka → biasa. Ruby 001–005 khusus link undangan pengurus; lainnya mulai 006. Samakan dengan node "Hitung Tier & Kode" di n8n.
 export const TIERS: Tier[] = [
-  { key: 'ruby', name: 'Ruby', rarity: 'Legendary', glyph: '✦', range: '001–010', color: '#e0314f', ink: '#b01e3c', pal: ['#3d0613', '#9e1230', '#e8384f', '#ffc2cb'], foil: RUBYF, shine: 0.8, blurb: 'Batu mulia paling langka di antara kelimanya.' },
-  { key: 'emerald', name: 'Emerald', rarity: 'Epic', glyph: '◆', range: '011–050', color: '#1fbf6a', ink: '#11804a', pal: ['#05301c', '#0f7a45', '#2fd17a', '#c0ffdc'], foil: EMERF, shine: 0.65, blurb: 'Emerald berkualitas lebih jarang ditemukan daripada diamond.' },
+  { key: 'ruby', name: 'Ruby', rarity: 'Legendary', glyph: '✦', range: '001–005', color: '#e0314f', ink: '#b01e3c', pal: ['#3d0613', '#9e1230', '#e8384f', '#ffc2cb'], foil: RUBYF, shine: 0.8, blurb: 'Khusus undangan. Hanya lima kartu, untuk para pengurus.' },
+  { key: 'emerald', name: 'Emerald', rarity: 'Epic', glyph: '◆', range: '006–050', color: '#1fbf6a', ink: '#11804a', pal: ['#05301c', '#0f7a45', '#2fd17a', '#c0ffdc'], foil: EMERF, shine: 0.65, blurb: 'Emerald berkualitas lebih jarang ditemukan daripada diamond.' },
   { key: 'diamond', name: 'Diamond', rarity: 'Rare', glyph: '●', range: '051–150', color: '#6fa8f5', ink: '#3567b0', pal: ['#1b2442', '#5d86cc', '#bfe0ff', '#ffffff'], foil: HOLO_STRONG, shine: 0.55, blurb: 'Paling dikenal dan paling mahal di pasaran.' },
   { key: 'sapphire', name: 'Sapphire', rarity: 'Uncommon', glyph: '▲', range: '151–500', color: '#2f6bff', ink: '#2450c4', pal: ['#0a1a4f', '#1d4cc0', '#4f8dff', '#c4dbff'], foil: SAPPHF, shine: 0.4, blurb: 'Kerabat dekat ruby, keras dan tahan lama.' },
   { key: 'quartz', name: 'Quartz', rarity: 'Common', glyph: null, range: '501+', color: '#8b7cf6', ink: '#55534e', pal: ['#272245', '#61569f', '#8b7cf6', '#d5cffc'], foil: HOLO, shine: 0.18, blurb: 'Kristal paling umum, plus stempel cohort per kuartal.' },

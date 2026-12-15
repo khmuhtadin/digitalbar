@@ -25,7 +25,7 @@ Deploy manual (kalau perlu): `npm run build && npx wrangler deploy`.
 | Apa | Di mana |
 |---|---|
 | Link form pendaftaran, nama, tagline | `src/lib/site.ts` → `SITE` |
-| Tier (nama, rentang nomor, warna) | `src/lib/site.ts` → `TIERS` (samakan dengan node *Hitung Tier & Kode* di n8n) |
+| Tier (nama, rentang nomor, warna) | `src/lib/site.ts` → `TIERS` (Ruby 001–005 khusus undangan, lainnya mulai 006; samakan dengan node *Hitung Tier & Kode* di n8n) |
 | Teks halaman, FAQ, stempel | `src/pages/index.astro` |
 | Warna & font | `src/styles/global.css` → `@theme` |
 | Gambar permata pixel | `src/lib/gem.ts` |

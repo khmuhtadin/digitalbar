@@ -19,8 +19,8 @@ var SAPPHF = 'linear-gradient(115deg, #000 0%, #9cc3ff 20%, #3a6df0 36%, #ffffff
 var EMERF = 'linear-gradient(115deg, #000 0%, #8affc1 22%, #1fbf6a 40%, #eafff3 52%, #49e08f 66%, #000 82%, #8affc1 100%)';
 var HOLO = 'linear-gradient(115deg, #ff7ac6 0%, #7af0ff 20%, #8bff9d 40%, #fff27a 60%, #b67aff 80%, #ff7ac6 100%)';
 var TIERS = {
-'Ruby':     { key: 'ruby',     rarity: 'Legendary', glyph: '✦', range: '001–010', color: '#e0314f', ink: '#b01e3c', foil: RUBYF,  shine: .8,  pal: ['#3d0613', '#9e1230', '#e8384f', '#ffc2cb'] },
-'Emerald':  { key: 'emerald',  rarity: 'Epic',      glyph: '◆', range: '011–050', color: '#1fbf6a', ink: '#11804a', foil: EMERF,  shine: .65, pal: ['#05301c', '#0f7a45', '#2fd17a', '#c0ffdc'] },
+'Ruby':     { key: 'ruby',     rarity: 'Legendary', glyph: '✦', range: '001–005', color: '#e0314f', ink: '#b01e3c', foil: RUBYF,  shine: .8,  pal: ['#3d0613', '#9e1230', '#e8384f', '#ffc2cb'] },
+'Emerald':  { key: 'emerald',  rarity: 'Epic',      glyph: '◆', range: '006–050', color: '#1fbf6a', ink: '#11804a', foil: EMERF,  shine: .65, pal: ['#05301c', '#0f7a45', '#2fd17a', '#c0ffdc'] },
 'Diamond':  { key: 'diamond',  rarity: 'Rare',      glyph: '●', range: '051–150', color: '#6fa8f5', ink: '#3567b0', foil: HOLO_STRONG, shine: .55, pal: ['#1b2442', '#5d86cc', '#bfe0ff', '#ffffff'] },
 'Sapphire': { key: 'sapphire', rarity: 'Uncommon',  glyph: '▲', range: '151–500', color: '#2f6bff', ink: '#2450c4', foil: SAPPHF, shine: .4,  pal: ['#0a1a4f', '#1d4cc0', '#4f8dff', '#c4dbff'] },
 'Quartz':   { key: 'quartz',   rarity: 'Common',    glyph: null,     range: null,           color: null,      ink: null,      foil: HOLO,   shine: .18, pal: null }
