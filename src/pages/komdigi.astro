@@ -2,6 +2,9 @@
 import Base from '../layouts/Base.astro';
 import Logo from '../components/Logo.astro';
 import { TIERS } from '../lib/site';
+import { ROLES, FIELDS, REGIONS, EXPERIENCES, COLORS } from '../lib/options';
+const inp = 'mt-1 w-full rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-[14px] text-bone outline-none transition focus:border-bone/60';
+const lbl = 'block text-[12px] text-bone/55';
 ---
 <Base title="Admin — digitalbar" noindex>
   <header class="border-b border-white/5">
@@ -79,6 +82,58 @@ import { TIERS } from '../lib/site';
       <p class="a-empty hidden px-4 py-10 text-center text-sm text-bone/45">Belum ada member yang cocok.</p>
     </div>
   </main>
+
+  <!-- Ubah data -->
+  <dialog class="a-dlg m-auto w-[min(640px,calc(100vw-2rem))] rounded-[22px] border border-white/10 bg-[#111217] p-0 text-bone backdrop:bg-black/70 backdrop:backdrop-blur-sm">
+    <form method="dialog" class="a-edit">
+      <div class="flex items-start justify-between gap-4 border-b border-white/5 px-6 py-5">
+        <div>
+          <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-bone/45">Ubah data member</p>
+          <h2 class="e-title mt-1 text-xl font-bold tracking-[-0.02em]"></h2>
+        </div>
+        <button type="button" class="e-close text-2xl leading-none text-bone/50 hover:text-bone" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="grid max-h-[65vh] grid-cols-2 gap-x-4 gap-y-3.5 overflow-y-auto px-6 py-5">
+        <label class={lbl}>Nomor member<input name="member_no" type="number" min="1" required class={inp} /></label>
+        <label class={lbl}>Tier
+          <select name="tier" class={inp}>{TIERS.map((t) => <option value={t.name}>{t.name}</option>)}</select>
+          <span class="e-hint mt-1 block font-mono text-[10.5px] tracking-[0.08em] text-bone/40"></span>
+        </label>
+        <label class={lbl}>Nama di kartu<input name="card_name" maxlength="16" required class={inp} /></label>
+        <label class={lbl}>Nama lengkap<input name="full_name" class={inp} /></label>
+        <label class={lbl}>Email<input name="email" type="email" class={inp} /></label>
+        <label class={lbl}>No. WhatsApp<input name="whatsapp" class={inp} /></label>
+        <fieldset class="col-span-2">
+          <legend class={lbl}>Minat</legend>
+          <div class="mt-1.5 flex flex-wrap gap-1.5">
+            {ROLES.map((r) => (
+              <label class="e-chip cursor-pointer rounded-full border border-white/15 px-2.5 py-1 text-[12.5px] text-bone/70 transition has-[:checked]:border-bone has-[:checked]:bg-bone has-[:checked]:text-ink">
+                <input type="checkbox" name="roles" value={r} class="sr-only" />{r}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        <label class={lbl}>Profesi / bidang<select name="field" class={inp}><option value="">-</option>{FIELDS.map((f) => <option>{f}</option>)}</select></label>
+        <label class={lbl}>Pengalaman<select name="experience" class={inp}><option value="">-</option>{EXPERIENCES.map((f) => <option>{f}</option>)}</select></label>
+        <label class={lbl}>Asal daerah<select name="city" class={inp}><option value="">-</option>{REGIONS.map((f) => <option>{f}</option>)}</select></label>
+        <label class={lbl}>Warna aksen<select name="card_color" class={inp}>{COLORS.map((c) => <option>{c.name}</option>)}</select></label>
+        <label class={`${lbl} col-span-2`}>LinkedIn<input name="linkedin" class={inp} /></label>
+        <label class={`${lbl} col-span-2`}>Stempel tambahan<input name="stamps" placeholder="mis. meetup-1, speaker, ajak-3" class={inp} />
+          <span class="mt-1 block text-[11px] text-bone/40">Pisahkan dengan koma. Kata kunci: meetup, hired, partner, speaker, mentor, volunteer, karya, ajak-1/3/5/10.</span>
+        </label>
+        <label class={lbl}>Diajak oleh<input name="referred_by" placeholder="DGB-0001" class={inp} /></label>
+        <label class={lbl}>Jumlah teman diajak<input name="referral_count" type="number" min="0" class={inp} /></label>
+      </div>
+      <div class="flex items-center justify-between gap-3 border-t border-white/5 px-6 py-4">
+        <p class="e-err text-sm text-ruby"></p>
+        <div class="flex gap-2">
+          <button type="button" class="e-close btn-ghost !px-4 !py-2">Batal</button>
+          <button type="submit" class="e-save btn-light !px-4 !py-2">Simpan</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+  <div class="a-toast pointer-events-none fixed bottom-6 left-1/2 -translate-x-1/2 rounded-full bg-bone px-4 py-2 text-sm text-ink opacity-0 transition-opacity"></div>
 </Base>
 
 <script>
@@ -121,7 +176,7 @@ import { TIERS } from '../lib/site';
         <td class="px-4 py-3 text-bone/70">${esc(m.city)}</td>
         <td class="px-4 py-3 font-mono text-[13px] text-bone/70">${Number(m.referral_count || 0)}${m.referred_by ? `<div class="text-[11px] text-bone/40">dari ${esc(m.referred_by)}</div>` : ''}</td>
         <td class="whitespace-nowrap px-4 py-3 text-bone/60">${date(m.joined_at)}</td>
-        <td class="px-4 py-3"><a class="whitespace-nowrap text-bone/60 underline-offset-4 hover:text-bone hover:underline" href="/kartu?id=${encodeURIComponent(m.token)}" target="_blank" rel="noopener">Kartu ↗</a></td>
+        <td class="whitespace-nowrap px-4 py-3"><button type="button" data-edit="${esc(m.id)}" class="mr-3 rounded-full border border-white/15 px-3 py-1 text-[12.5px] text-bone/80 hover:bg-white/10">Ubah</button><a class="text-bone/60 underline-offset-4 hover:text-bone hover:underline" href="/kartu?id=${encodeURIComponent(m.token)}" target="_blank" rel="noopener">Kartu ↗</a></td>
       </tr>`;
     }).join('');
   }
@@ -161,6 +216,71 @@ import { TIERS } from '../lib/site';
     a.href = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8' }));
     a.download = `member-digitalbar-${new Date().toISOString().slice(0, 10)}.csv`;
     a.click();
+  });
+
+  // ---- Ubah data ----
+  const dlg = $<HTMLDialogElement>('.a-dlg'), edit = $<HTMLFormElement>('.a-edit');
+  const eErr = $('.e-err'), eSave = $<HTMLButtonElement>('.e-save');
+  const F = (n: string) => edit.elements.namedItem(n) as HTMLInputElement;
+  const TEXT = ['card_name', 'full_name', 'email', 'whatsapp', 'field', 'experience', 'city', 'card_color', 'linkedin', 'stamps', 'referred_by'];
+  const tierFor = (n: number) => (n <= 5 ? 'Ruby' : n <= 50 ? 'Emerald' : n <= 150 ? 'Diamond' : n <= 500 ? 'Sapphire' : 'Quartz');
+  let editing: M | null = null;
+
+  const toast = (msg: string) => { const t = $('.a-toast'); t.textContent = msg; t.style.opacity = '1'; setTimeout(() => (t.style.opacity = '0'), 2200); };
+  const hint = () => { const n = Number(F('member_no').value); $('.e-hint').textContent = n > 0 ? `Sesuai nomor: ${tierFor(n)}` : ''; };
+  F('member_no').addEventListener('input', hint);
+
+  // <select> yang nilainya tidak ada di daftar: tambahkan supaya data lama tidak hilang.
+  const setVal = (n: string, v: string) => {
+    const el = F(n);
+    if (el instanceof HTMLSelectElement && v && ![...el.options].some((o) => o.value === v)) el.add(new Option(v, v));
+    el.value = v;
+  };
+
+  function openEdit(id: string) {
+    editing = members.find((m) => String(m.id) === id) ?? null;
+    if (!editing) return;
+    $('.e-title').textContent = `${editing.member_code} · ${editing.card_name}`;
+    F('member_no').value = String(editing.member_no ?? '');
+    setVal('tier', editing.tier || 'Quartz');
+    TEXT.forEach((n) => setVal(n, String(editing![n] ?? '')));
+    F('referral_count').value = String(editing.referral_count ?? 0);
+    const roles = String(editing.roles || '').split(/,\s*/);
+    edit.querySelectorAll<HTMLInputElement>('input[name=roles]').forEach((c) => (c.checked = roles.includes(c.value)));
+    eErr.textContent = '';
+    hint();
+    dlg.showModal();
+  }
+
+  $('.a-rows').addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>('[data-edit]');
+    if (b) openEdit(b.dataset.edit!);
+  });
+  document.querySelectorAll('.e-close').forEach((b) => b.addEventListener('click', () => dlg.close()));
+
+  edit.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!editing) return;
+    const pw = sessionStorage.getItem(KEY) || '';
+    const data: M = { member_no: Number(F('member_no').value), tier: F('tier').value, referral_count: Number(F('referral_count').value || 0) };
+    TEXT.forEach((n) => (data[n] = F(n).value.trim()));
+    data.roles = [...edit.querySelectorAll<HTMLInputElement>('input[name=roles]:checked')].map((c) => c.value).join(', ');
+    if (!(data.member_no > 0)) { eErr.textContent = 'Nomor member harus angka lebih dari 0.'; return; }
+    const dup = members.find((m) => m.id !== editing!.id && Number(m.member_no) === data.member_no);
+    if (dup && !confirm(`Nomor ${data.member_no} sudah dipakai ${dup.member_code} (${dup.card_name}). Tetap simpan?`)) return;
+    eSave.disabled = true; eSave.textContent = 'Menyimpan…'; eErr.textContent = '';
+    try {
+      const res = await fetch('/api/komdigi', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password: pw, action: 'update', id: editing.id, data }) });
+      if (res.status === 401) throw new Error('Sesi berakhir. Masuk lagi dengan password.');
+      const out = await res.json().catch(() => ({}));
+      if (!res.ok || !out.member?.member_code) throw new Error('Gagal menyimpan. Coba lagi.');
+      Object.assign(editing, out.member);
+      dlg.close(); render(); toast('Perubahan tersimpan');
+    } catch (err) {
+      eErr.textContent = (err as Error).message;
+    } finally {
+      eSave.disabled = false; eSave.textContent = 'Simpan';
+    }
   });
 
   const saved = sessionStorage.getItem(KEY);

@@ -49,7 +49,7 @@ export default {
     if (url.pathname === '/api/komdigi') {
       if (req.method !== 'POST') return json({ status: 'error' }, 405);
       const body = await req.text();
-      if (body.length > 2000) return json({ status: 'error' }, 413);
+      if (body.length > 10000) return json({ status: 'error' }, 413);
       try {
         const r = await fetch(`${n8n}/komdigi-members`, { method: 'POST', headers: upstreamHeaders(req, { 'Content-Type': 'application/json' }), body });
         const data = await r.json().catch(() => ({ status: 'error' }));

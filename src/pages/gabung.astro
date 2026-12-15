@@ -3,17 +3,9 @@ import Base from '../layouts/Base.astro';
 import Logo from '../components/Logo.astro';
 import MemberCard from '../components/MemberCard.astro';
 import { SITE } from '../lib/site';
+import { ROLES, FIELDS, REGIONS, EXPERIENCES, COLORS } from '../lib/options';
 
-const roles = ['Networking & belajar', 'Berbagi & bikin konten', 'Bangun produk / bisnis', 'Jualan / marketplace', 'Pencari kerja', 'Rekruter / HR', 'Freelance / cari proyek'];
-const fields = ['Software Engineering', 'Data & AI', 'Product', 'UI/UX & Design', 'Marketing & Growth', 'Sales & Business Development', 'Finance & Accounting', 'HR & People', 'Operations', 'Konten & Kreator', 'Lainnya'];
-const regions = ['Kota Pontianak', 'Kota Singkawang', 'Kab. Bengkayang', 'Kab. Kapuas Hulu', 'Kab. Kayong Utara', 'Kab. Ketapang', 'Kab. Kubu Raya', 'Kab. Landak', 'Kab. Melawi', 'Kab. Mempawah', 'Kab. Sambas', 'Kab. Sanggau', 'Kab. Sekadau', 'Kab. Sintang', 'Luar Kalimantan Barat'];
-const experiences = ['Mahasiswa / Fresh graduate', '1–3 tahun', '3–5 tahun', '5–10 tahun', '10+ tahun'];
-const colors = [
-  { name: 'Ungu Nebula', hex: '#8b5cf6' },
-  { name: 'Biru Samudra', hex: '#38bdf8' },
-  { name: 'Hijau Aurora', hex: '#34d399' },
-  { name: 'Oranye Senja', hex: '#fb923c' },
-];
+const roles = ROLES, fields = FIELDS, regions = REGIONS, experiences = EXPERIENCES, colors = COLORS;
 const input = 'mt-1.5 w-full rounded-xl border-[1.5px] border-ink/20 bg-white/70 px-3.5 py-2.5 text-[15px] text-ink outline-none transition placeholder:text-ink/35 focus:border-ink focus:bg-white';
 ---
 <Base title={`Gabung ${SITE.name}`} description="Isi form singkat untuk bergabung dengan digitalbar dan dapatkan kartu member.">
