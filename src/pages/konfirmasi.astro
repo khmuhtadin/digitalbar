@@ -1,0 +1,72 @@
+---
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+import { SITE } from '../lib/site';
+---
+<Base title={`Konfirmasi pendaftaran — ${SITE.name}`} description="Konfirmasi pendaftaran member digitalbar.">
+  <main class="grid min-h-screen place-items-center px-5 py-16">
+    <div class="k-box w-full max-w-sm text-center">
+      <a href="/" class="inline-block text-lg text-bone"><Logo /></a>
+
+      <div class="k-state mt-10" data-state="loading">
+        <div class="k-spin mx-auto" aria-hidden="true"></div>
+        <h1 class="mt-6 text-2xl font-bold tracking-[-0.02em]">Memproses pendaftaranmu…</h1>
+        <p class="mt-2 text-sm text-bone/55">Sebentar ya, kami sedang menyiapkan nomor dan kartu member-mu.</p>
+      </div>
+
+      <div class="k-state mt-10 hidden" data-state="expired">
+        <div class="text-5xl">⌛</div>
+        <h1 class="mt-5 text-2xl font-bold tracking-[-0.02em]">Link konfirmasi sudah kedaluwarsa</h1>
+        <p class="mt-2 text-sm text-bone/55">Link berlaku 48 jam. Daftar ulang, nanti kami kirim link baru.</p>
+        <a href={SITE.formUrl} class="btn-light mt-7">Daftar ulang</a>
+      </div>
+
+      <div class="k-state mt-10 hidden" data-state="invalid">
+        <div class="text-5xl">✕</div>
+        <h1 class="mt-5 text-2xl font-bold tracking-[-0.02em]">Link tidak valid</h1>
+        <p class="mt-2 text-sm text-bone/55">Link konfirmasi ini tidak dikenali. Pastikan kamu membuka link dari email atau WhatsApp resmi digitalbar.</p>
+        <a href={SITE.formUrl} class="btn-ghost mt-7">Ke halaman pendaftaran</a>
+      </div>
+
+      <div class="k-state mt-10 hidden" data-state="error">
+        <div class="text-5xl">⚠︎</div>
+        <h1 class="mt-5 text-2xl font-bold tracking-[-0.02em]">Koneksi terputus</h1>
+        <p class="mt-2 text-sm text-bone/55">Pendaftaranmu belum terproses. Periksa koneksi internet lalu coba lagi.</p>
+        <button type="button" class="k-retry btn-light mt-7">Coba lagi</button>
+      </div>
+    </div>
+  </main>
+</Base>
+
+<style>
+  .k-spin {
+    width: 44px; height: 44px; border-radius: 50%;
+    border: 3px solid rgb(239 236 228 / .15); border-top-color: #efece4;
+    animation: k-rot .8s linear infinite;
+  }
+  @keyframes k-rot { to { transform: rotate(360deg); } }
+</style>
+
+<script>
+  const t = new URLSearchParams(location.search).get('t') || '';
+  const show = (name: string) =>
+    document.querySelectorAll<HTMLElement>('.k-state').forEach((el) => el.classList.toggle('hidden', el.dataset.state !== name));
+
+  async function run() {
+    show('loading');
+    if (!t) return show('invalid');
+    try {
+      const res = await fetch(`/api/konfirmasi?t=${encodeURIComponent(t)}`, { headers: { Accept: 'application/json' } });
+      const data = await res.json().catch(() => ({}));
+      if (data.status === 'ok' && data.token) {
+        location.replace(`/kartu?id=${encodeURIComponent(data.token)}${data.baru ? '&baru=1' : ''}`);
+      } else if (data.status === 'expired') show('expired');
+      else if (data.status === 'invalid' || res.status === 404) show('invalid');
+      else show('error');
+    } catch {
+      show('error');
+    }
+  }
+  document.querySelector('.k-retry')?.addEventListener('click', run);
+  run();
+</script>

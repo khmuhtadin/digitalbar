@@ -1,6 +1,17 @@
-/* Halaman kartu member digitalbar. Dimuat oleh halaman kartu di n8n (/webhook/kartu). */
+/* Halaman kartu member digitalbar (/kartu?id=token). Data kartu disisipkan oleh worker situs. */
 (function () {
-var D = JSON.parse(document.getElementById('card-data').textContent);
+var D = null;
+try { D = JSON.parse(document.getElementById('card-data').textContent); } catch (e) {}
+if (!D || !D.member_code) {
+  document.body.classList.add('missing');
+  document.body.innerHTML = '<div class="missing-box"><div class="missing-ico">&#10007;</div><h1>Kartu tidak ditemukan</h1><p>Link ini tidak terdaftar sebagai kartu member. Pastikan kamu membuka link dari email atau WhatsApp resmi digitalbar.</p><a href="/">Ke beranda digitalbar</a></div>';
+  return;
+}
+if (/[?&]baru=1/.test(location.search)) {
+  var wb = document.getElementById('welcome');
+  if (wb) wb.hidden = false;
+  try { history.replaceState(null, '', location.pathname + '?id=' + encodeURIComponent(D.token)); } catch (e) {}
+}
 var ACCENTS = { 'Ungu Nebula': '#8b7cf6', 'Biru Samudra': '#38bdf8', 'Hijau Aurora': '#34d399', 'Oranye Senja': '#fb923c' };
 var HOLO_STRONG = 'linear-gradient(115deg, #ff9ad5 0%, #9af7ff 16%, #ffffff 26%, #b4ff9a 38%, #fff59a 52%, #c49aff 66%, #9af7ff 82%, #ff9ad5 100%)';
 var RUBYF = 'linear-gradient(115deg, #000 0%, #ff4d6d 20%, #ffd166 34%, #ff8fa3 48%, #c9184a 62%, #000 80%, #ff4d6d 100%)';
@@ -160,7 +171,7 @@ for (var g = 0; g < 4; g++) { if (isGem(gx0 + g, gy0 + g)) px(gx0 + g, gy0 + g, 
 ctx.putImageData(img, 0, 0);
 window.__GEM = { key: T.key, pal: pal.map(function (c) { return [c[0] / 255, c[1] / 255, c[2] / 255]; }), seed: hashStr(String(D.token || D.member_code || 'x')) };
 })();
-var pageUrl = location.href.split('#')[0];
+var pageUrl = location.origin + '/kartu?id=' + encodeURIComponent(D.token);
 try {
 var qr = qrcode(0, 'M'); qr.addData(pageUrl); qr.make();
 $('qr').innerHTML = qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
@@ -187,13 +198,13 @@ card.addEventListener('touchend', resetTilt);
 function flip() { flipped = !flipped; card.classList.remove('tracking'); card.style.setProperty('--flip', flipped ? '180deg' : '0deg'); }
 card.addEventListener('click', flip);
 var scene = document.querySelector('.scene'), flipBtn = $('flipBtn'), hoverT = 0;
-function armFlip(e) { if (e.pointerType === 'mouse' && !hoverT) hoverT = setTimeout(function () { flipBtn.classList.add('show'); }, 1500); }
+function armFlip(e) { if (e.pointerType === 'mouse' && !hoverT) hoverT = setTimeout(function () { flipBtn.classList.add('show'); }, 900); }
 scene.addEventListener('pointerenter', armFlip);
 scene.addEventListener('pointermove', armFlip);
 scene.addEventListener('pointerleave', function () { clearTimeout(hoverT); hoverT = 0; flipBtn.classList.remove('show'); });
 flipBtn.addEventListener('click', function (e) { e.stopPropagation(); flip(); });
 var SITE = 'https://digitalbar.atlr.dev';
-var refUrl = SITE + '/daftar?ref=' + encodeURIComponent(D.member_code);
+var refUrl = SITE + '/gabung?ref=' + encodeURIComponent(D.member_code);
 var refCount = Number(D.referral_count || 0), MILES = [1, 3, 5, 10];
 var next = MILES.filter(function (m) { return m > refCount; })[0];
 $('refLink').value = refUrl.replace('https://', '');

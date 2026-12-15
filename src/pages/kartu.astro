@@ -1,0 +1,72 @@
+---
+// Halaman kartu member. Data kartu disisipkan worker (worker/index.js) dari n8n.
+---
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kartu member digitalbar</title>
+<meta property="og:title" content="Kartu member digitalbar">
+<meta property="og:description" content="Member terverifikasi digitalbar, komunitas warga digital Kalimantan Barat. Scan QR di balik kartu untuk cek keaslian.">
+<meta property="og:image" content="https://digitalbar.atlr.dev/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script is:inline src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<script is:inline src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>
+<link rel="stylesheet" href="/kartu/card.css?v=3">
+</head>
+<body>
+<div class="welcome" id="welcome" hidden><b>🎉 Selamat, kamu resmi jadi member!</b><span>Ini kartu member digitalbar-mu. Simpan link halaman ini ya.</span></div>
+<div class="scene">
+<div class="card" id="card">
+<div class="face front grain" id="front">
+<div class="top">
+<div class="brand"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="13" width="4.5" height="8" rx="1"/><rect x="9.75" y="8" width="4.5" height="13" rx="1"/><rect x="16.5" y="3" width="4.5" height="18" rx="1"/></svg><span id="community"></span></div>
+<div class="no mono" id="no"></div>
+</div>
+<div class="art" id="artBox"><canvas id="art"></canvas><canvas id="art3d"></canvas><div class="tag mono" id="artTag"></div></div>
+<div class="name" id="name"></div>
+<div class="tier"><i></i><span id="tier"></span></div>
+<div class="stamps" id="stamps"></div>
+<div class="foot mono"><b id="footCode"></b><div class="hatch"></div><span id="joined"></span></div>
+<div class="shine"></div>
+<div class="glare"></div>
+</div>
+<div class="face back grain">
+<div class="top">
+<div class="brand"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="13" width="4.5" height="8" rx="1"/><rect x="9.75" y="8" width="4.5" height="13" rx="1"/><rect x="16.5" y="3" width="4.5" height="18" rx="1"/></svg><span id="community2"></span></div>
+<div class="no mono" id="no2"></div>
+</div>
+<div class="title">Member Card</div>
+<div class="qrbox" id="qr"><div class="fallback">QR tidak dapat dimuat</div></div>
+<div class="code mono" id="code"></div>
+<div class="verified"><span>&#10003; Member terverifikasi</span></div>
+<div class="rows" id="rows"></div>
+<div class="note">Scan QR untuk cek keaslian · kartu tidak dapat dipindahtangankan</div>
+<div class="glare"></div>
+</div>
+</div>
+<button class="flipbtn" id="flipBtn" aria-label="Balik kartu" title="Lihat sisi belakang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg>Putar</button>
+</div>
+<div class="actions">
+<button id="btnShare">&#8599; Bagikan kartu</button>
+<button id="btnSave">&#10515; Simpan PNG</button>
+</div>
+<section class="invite">
+<h2>Ajak teman, kumpulkan stempel</h2>
+<p id="inviteText"></p>
+<div class="bar"><i id="barFill"></i></div>
+<div class="miles" id="miles"></div>
+<div class="reflink"><input id="refLink" readonly aria-label="Link ajakan"><button class="btn-main" id="btnInvite">Ajak teman</button></div>
+</section>
+<div class="hint">Gerakkan kursor di atas kartu &middot; ketuk kartu untuk membalik</div>
+<div class="toast" id="toast"></div>
+<script is:inline id="card-data" type="application/json">null</script>
+<script is:inline src="/kartu/card.js?v=3"></script>
+</body>
+</html>

@@ -29,3 +29,15 @@ Deploy manual (kalau perlu): `npm run build && npx wrangler deploy`.
 | Teks halaman, FAQ, stempel | `src/pages/index.astro` |
 | Warna & font | `src/styles/global.css` → `@theme` |
 | Gambar permata pixel | `src/lib/gem.ts` |
+
+## Worker (penghubung ke n8n)
+
+`worker/index.js` melayani isi `dist/` dan meneruskan beberapa alamat ke webhook n8n, jadi pengguna hanya melihat `digitalbar.atlr.dev`:
+
+| Alamat situs | Diteruskan ke n8n |
+|---|---|
+| `POST /api/daftar` | `/webhook/daftar-member-web` |
+| `GET /api/konfirmasi?t=` | `/webhook/konfirmasi-member` (balasan JSON) |
+| `GET /kartu?id=` | `/webhook/kartu` (data kartu disisipkan ke halaman `/kartu`) |
+
+Alamat n8n bisa diganti lewat variabel `N8N_WEBHOOK_BASE` (bawaan: `https://n8n.atlr.dev/webhook`). `/daftar` lama dialihkan ke `/gabung`.

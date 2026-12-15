@@ -3,12 +3,10 @@ export const SITE = {
   name: 'digitalbar',
   code: 'DGB',
   url: 'https://digitalbar.atlr.dev',
-  // Halaman form di situs ini. Isinya dikirim ke webhook n8n di bawah.
-  formUrl: '/daftar',
-  // Webhook di workflow n8n "Kartu Member: Pendaftaran & Verifikasi".
-  webhookUrl: 'https://n8n.atlr.dev/webhook/daftar-member-web',
-  // Cadangan kalau webhook tidak bisa dihubungi: form bawaan n8n.
-  fallbackFormUrl: 'https://n8n.atlr.dev/form/daftar-member',
+  // Halaman form di situs ini.
+  formUrl: '/gabung',
+  // Endpoint di situs sendiri; worker (worker/index.js) meneruskannya ke n8n.
+  webhookUrl: '/api/daftar',
   tagline: 'Wadah buat warga digital se-Kalimantan Barat: ngobrol, belajar, dan berkarya bareng.',
 };
 

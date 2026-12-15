@@ -215,7 +215,7 @@ const { tier = 'ruby', name = 'Kamu', no = 1, preview = false } = Astro.props;
     const fitEl = scene.parentElement!;
     const flipBtn = fitEl.querySelector<HTMLButtonElement>('.m-flipbtn')!;
     let hoverTimer = 0;
-    const armFlipBtn = (e: PointerEvent) => { if (e.pointerType === 'mouse' && !hoverTimer) hoverTimer = window.setTimeout(() => flipBtn.classList.add('show'), 1500); };
+    const armFlipBtn = (e: PointerEvent) => { if (e.pointerType === 'mouse' && !hoverTimer) hoverTimer = window.setTimeout(() => flipBtn.classList.add('show'), 900); };
     fitEl.addEventListener('pointerenter', armFlipBtn);
     fitEl.addEventListener('pointermove', armFlipBtn);
     fitEl.addEventListener('pointerleave', () => { clearTimeout(hoverTimer); hoverTimer = 0; flipBtn.classList.remove('show'); });
