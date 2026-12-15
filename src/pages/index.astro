@@ -13,9 +13,9 @@ const audiences = [
 ];
 
 const steps = [
-  { no: '01', title: 'Isi form singkat', text: 'Kurang dari dua menit: nama, peran, bidang, pengalaman, dan kota.' },
-  { no: '02', title: 'Konfirmasi email', text: 'Klik link di inbox. Nomor member diberikan sesuai urutan konfirmasi, bukan urutan daftar.' },
-  { no: '03', title: 'Kartu langsung jadi', text: 'Kartu interaktif dengan nomor, tier, stempel, dan QR verifikasi. Simpan sebagai gambar atau bagikan.' },
+  { no: '01', title: 'Isi form singkat', text: 'Nama, peran, bidang, pengalaman, dan kota. Kurang dari dua menit.' },
+  { no: '02', title: 'Konfirmasi', text: 'Klik link yang kami kirim ke email atau WhatsApp-mu.' },
+  { no: '03', title: 'Kartu langsung jadi', text: 'Link kartu dikirim lewat email dan WhatsApp. Bisa dibuka kapan saja dan dibagikan.' },
 ];
 
 const stamps = [
@@ -28,10 +28,8 @@ const stamps = [
 
 const faqs = [
   { q: 'Apakah gratis?', a: 'Ya. Bergabung dan mendapatkan kartu member tidak dipungut biaya.' },
-  { q: 'Kenapa nomornya diberikan setelah konfirmasi email?', a: 'Supaya nomor awal tidak habis dipakai pendaftaran asal-asalan. Siapa yang lebih dulu mengonfirmasi, dia yang dapat nomor lebih kecil.' },
-  { q: 'Kenapa Ruby di atas Diamond?', a: 'Urutannya mengikuti kelangkaan nyata. Ruby berkualitas adalah batu mulia paling langka dan per karatnya bisa lebih mahal dari diamond. Emerald berkualitas juga lebih langka dari diamond, sedangkan diamond paling mahal di pasaran tapi lebih banyak ditemukan.' },
-  { q: 'Bagaimana tier ditentukan?', a: 'Otomatis dari nomor member. No. 001–010 Ruby, 011–050 Emerald, 051–150 Diamond, 151–500 Sapphire, dan setelahnya Quartz dengan stempel cohort per kuartal.' },
-  { q: 'Apakah email dan nomor WhatsApp saya ikut tampil di kartu?', a: 'Tidak. Halaman kartu hanya menampilkan nama panggilan, nomor, tier, peran, bidang, pengalaman, dan kota. Data kontak hanya dipakai pengurus komunitas.' },
+  { q: 'Apa beda tiap desain permata?', a: 'Hanya tampilan. Desain kartu mengikuti urutan bergabung: Ruby, Emerald, Diamond, Sapphire, lalu Quartz. Semua member mendapat akses dan kesempatan yang sama.' },
+  { q: 'Apakah email dan nomor WhatsApp saya ikut tampil di kartu?', a: 'Tidak. Halaman kartu hanya menampilkan nama panggilan, nomor, peran, bidang, pengalaman, dan kota. Data kontak hanya dipakai pengurus komunitas.' },
   { q: 'Saya kehilangan link kartu. Bagaimana?', a: 'Daftar ulang dengan email yang sama. Kami akan mengirim ulang link kartumu tanpa membuat nomor baru.' },
 ];
 ---
@@ -42,58 +40,45 @@ const faqs = [
       <a href="/" class="text-lg text-bone"><Logo /></a>
       <div class="hidden items-center gap-7 text-sm text-bone/60 md:flex">
         <a href="#untuk-siapa" class="hover:text-bone">Untuk siapa</a>
-        <a href="#tier" class="hover:text-bone">Tier</a>
+        <a href="#tier" class="hover:text-bone">Kartu</a>
         <a href="#cara" class="hover:text-bone">Cara gabung</a>
         <a href="#faq" class="hover:text-bone">FAQ</a>
       </div>
-      <a href={SITE.formUrl} class="btn-light !px-4 !py-2">Ambil kartu</a>
+      <a href={SITE.formUrl} class="btn-light !px-4 !py-2">Gabung</a>
     </nav>
   </header>
 
   <main>
     <!-- Hero -->
-    <section class="mx-auto grid max-w-6xl items-center gap-14 px-5 pb-20 pt-14 md:pt-20 lg:grid-cols-[1.1fr_auto]">
+    <section class="mx-auto grid max-w-6xl items-center gap-10 px-5 pb-16 pt-10 md:pt-16 grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-14">
       <div>
-        <span class="pill border-white/20 text-bone/70"><span class="size-1.5 rounded-full bg-emerald"></span>Pendaftaran member dibuka</span>
-        <h1 class="mt-6 text-[clamp(2.6rem,6vw,4.6rem)] font-bold leading-[0.98] tracking-[-0.04em]">
-          Masuk lebih awal.<br />Dapat kartu yang<br /><span class="bg-gradient-to-r from-ruby via-[#f59e8b] to-emerald bg-clip-text text-transparent">makin langka.</span>
+        <span class="pill border-white/20 text-bone/70"><span class="size-1.5 rounded-full bg-emerald"></span>Pendaftaran dibuka</span>
+        <h1 class="mt-5 text-[clamp(2.4rem,5.6vw,4.2rem)] font-bold leading-[1] tracking-[-0.04em]">
+          Tumbuh bareng<br /><span class="bg-gradient-to-r from-ruby via-[#f59e8b] to-emerald bg-clip-text text-transparent">di karier.</span>
         </h1>
-        <p class="mt-6 max-w-xl text-lg leading-relaxed text-bone/65">{SITE.tagline} Setiap member dapat kartu digital bernomor urut. Makin awal bergabung, makin tinggi tiernya.</p>
-        <div class="mt-8 flex flex-wrap gap-3">
-          <a href={SITE.formUrl} class="btn-light">Daftar & ambil kartu →</a>
-          <a href="#tier" class="btn-ghost">Lihat semua tier</a>
-        </div>
-        <div class="mt-10">
-          <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-bone/40">Coba tiap tier</p>
-          <div class="mt-3 flex flex-wrap gap-2">
-            {TIERS.map((t) => (
-              <button type="button" data-tier-switch={t.key} aria-pressed="false" class="tier-chip inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/5 px-3.5 py-2 text-sm text-bone/70 transition hover:bg-white/10">
-                <i class="size-2 rounded-full" style={`background:${t.color}`}></i>{t.name}
-              </button>
-            ))}
-          </div>
+        <p class="mt-5 max-w-md text-lg leading-relaxed text-bone/65">{SITE.tagline}</p>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <a href={SITE.formUrl} class="btn-light">Gabung digitalbar →</a>
+          <a href="#untuk-siapa" class="btn-ghost">Pelajari</a>
         </div>
       </div>
-      <div class="flex flex-col items-center gap-4 justify-self-center">
-        <div class="origin-top scale-[0.86] sm:scale-100 max-sm:-mb-[76px]">
-          <MemberCard tier="ruby" name="Kamu" />
+      <div class="flex w-full flex-col items-center gap-4 justify-self-center lg:w-[520px]">
+        <MemberCard tier="ruby" name="Kamu" />
+        <div class="swipe w-full sm:!mx-0 sm:flex-wrap sm:justify-center sm:gap-2 sm:!overflow-visible sm:!px-0 [&>*]:!basis-auto">
+          {TIERS.map((t) => (
+            <button type="button" data-tier-switch={t.key} aria-pressed="false" class="tier-chip inline-flex flex-none items-center gap-2 rounded-full border border-white/12 bg-white/5 px-3 py-1.5 text-[13px] text-bone/70 transition hover:bg-white/10">
+              <i class="size-2 rounded-full" style={`background:${t.color}`}></i>{t.name}
+            </button>
+          ))}
         </div>
-        <p class="text-xs text-bone/40">Gerakkan kursor di atas kartu · ketuk untuk membalik</p>
       </div>
     </section>
 
-    <!-- Strip -->
-    <div class="border-y border-white/5 bg-white/[0.02]">
-      <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-8 gap-y-3 px-5 py-5 font-mono text-[11px] uppercase tracking-[0.2em] text-bone/45">
-        <span>✦ Ruby 001–010</span><span>◆ Emerald 011–050</span><span>● Diamond 051–150</span><span>▲ Sapphire 151–500</span><span>◇ Quartz 501+</span>
-      </div>
-    </div>
-
     <!-- Untuk siapa -->
-    <section id="untuk-siapa" class="mx-auto max-w-6xl scroll-mt-20 px-5 py-24">
+    <section id="untuk-siapa" class="mx-auto max-w-6xl scroll-mt-20 px-5 py-20">
       <p class="font-mono text-xs uppercase tracking-[0.24em] text-bone/45">Untuk siapa</p>
       <h2 class="mt-3 max-w-2xl text-4xl font-bold tracking-[-0.03em] md:text-5xl">Satu komunitas, tiga sisi meja.</h2>
-      <div class="mt-12 grid gap-5 md:grid-cols-3">
+      <div class="swipe mt-10 md:mx-0 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:px-0">
         {audiences.map((a, i) => (
           <article class="paper rounded-[20px] p-6">
             <div class="flex items-start justify-between">
@@ -109,25 +94,25 @@ const faqs = [
 
     <!-- Tier -->
     <section id="tier" class="scroll-mt-20 border-t border-white/5 bg-gradient-to-b from-white/[0.02] to-transparent">
-      <div class="mx-auto max-w-6xl px-5 py-24">
+      <div class="mx-auto max-w-6xl px-5 py-20">
         <div class="flex flex-wrap items-end justify-between gap-6">
           <div>
-            <p class="font-mono text-xs uppercase tracking-[0.24em] text-bone/45">Tier & kelangkaan</p>
-            <h2 class="mt-3 max-w-2xl text-4xl font-bold tracking-[-0.03em] md:text-5xl">Nomormu menentukan permatamu.</h2>
+            <p class="font-mono text-xs uppercase tracking-[0.24em] text-bone/45">Desain kartu</p>
+            <h2 class="mt-3 max-w-2xl text-4xl font-bold tracking-[-0.03em] md:text-5xl">Lima desain permata.</h2>
           </div>
-          <p class="max-w-sm text-bone/60">Tier tidak bisa dibeli dan tidak pernah turun. Begitu slot sebuah tier penuh, tier itu tertutup selamanya.</p>
+          <p class="max-w-sm text-bone/60">Desain kartu mengikuti urutan bergabung. Cuma soal tampilan, semua member setara.</p>
         </div>
-        <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+        <div class="swipe mt-10 md:mx-0 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:px-0 lg:grid-cols-5 [&>*]:basis-[64%]">
           {TIERS.map((t) => <GemTile tier={t} />)}
         </div>
       </div>
     </section>
 
     <!-- Cara gabung -->
-    <section id="cara" class="mx-auto max-w-6xl scroll-mt-20 px-5 py-24">
+    <section id="cara" class="mx-auto max-w-6xl scroll-mt-20 px-5 py-20">
       <p class="font-mono text-xs uppercase tracking-[0.24em] text-bone/45">Cara gabung</p>
       <h2 class="mt-3 text-4xl font-bold tracking-[-0.03em] md:text-5xl">Tiga langkah, satu kartu.</h2>
-      <ol class="mt-12 grid gap-5 md:grid-cols-3">
+      <ol class="swipe mt-10 md:mx-0 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:px-0">
         {steps.map((s) => (
           <li class="paper flex flex-col rounded-[20px] p-6 pb-0">
             <span class="font-mono text-5xl font-semibold tracking-tight text-ink/15">{s.no}</span>
@@ -149,9 +134,9 @@ const faqs = [
         <div>
           <p class="font-mono text-xs uppercase tracking-[0.24em] text-muted">Stempel</p>
           <h2 class="mt-3 text-3xl font-bold tracking-[-0.03em] md:text-4xl">Kartumu bertambah cap setiap kamu aktif.</h2>
-          <p class="mt-4 leading-relaxed text-ink/70">Stempel muncul otomatis di kartu saat kamu ikut kegiatan. Tidak perlu cetak ulang, cukup buka link kartumu yang sama.</p>
+          <p class="mt-4 leading-relaxed text-ink/70">Stempel muncul otomatis saat kamu ikut kegiatan. Cukup buka link kartu yang sama.</p>
         </div>
-        <ul class="grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3">
+        <ul class="swipe sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-x-4 sm:gap-y-6 sm:overflow-visible sm:px-0 [&>*]:basis-[40%]">
           {stamps.map((s) => (
             <li class="flex flex-col items-center gap-2 text-center">
               <Stamp top={s.top} center={s.center} bottom={s.bottom} color={s.color} rot={s.rot} size={92} />
@@ -183,12 +168,12 @@ const faqs = [
     <!-- CTA -->
     <section class="mx-auto max-w-6xl px-5 pb-24">
       <div class="paper relative overflow-hidden rounded-[28px] px-8 py-14 text-center md:py-20">
-        <Stamp top="RUBY" center="✦" bottom="LEGENDARY" color="#b01e3c" rot={-12} size={120} class="absolute -left-4 -top-4 opacity-80 max-md:hidden" />
+        <Stamp top="ROLE" center="SEEK" bottom="MEMBER" color="#2f6db4" dash rot={-12} size={120} class="absolute -left-4 -top-4 opacity-80 max-md:hidden" />
         <Stamp top="JOINED" center={['JAN','FEB','MAR','APR','MEI','JUN','JUL','AGU','SEP','OKT','NOV','DES'][new Date().getMonth()]} bottom={String(new Date().getFullYear())} color="#2b2b2f" rot={9} size={110} class="absolute -bottom-3 -right-3 opacity-80 max-md:hidden" />
-        <p class="font-mono text-xs uppercase tracking-[0.24em] text-muted">Slot Ruby hanya 10</p>
-        <h2 class="mx-auto mt-4 max-w-2xl text-4xl font-bold tracking-[-0.04em] md:text-6xl">Ambil nomormu sebelum tiernya tertutup.</h2>
-        <a href={SITE.formUrl} class="btn-ink mt-9 !px-7 !py-4 text-base">Daftar sekarang →</a>
-        <p class="mt-4 text-sm text-muted">Gratis · kurang dari 2 menit · kartu langsung jadi setelah konfirmasi email</p>
+        <p class="font-mono text-xs uppercase tracking-[0.24em] text-muted">Gratis</p>
+        <h2 class="mx-auto mt-4 max-w-2xl text-4xl font-bold tracking-[-0.04em] md:text-6xl">Yuk, gabung digitalbar.</h2>
+        <a href={SITE.formUrl} class="btn-ink mt-9 !px-7 !py-4 text-base">Daftar →</a>
+        <p class="mt-4 text-sm text-muted">Kurang dari 2 menit · kartu jadi setelah konfirmasi</p>
       </div>
     </section>
   </main>

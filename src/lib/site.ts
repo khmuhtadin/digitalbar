@@ -3,9 +3,13 @@ export const SITE = {
   name: 'digitalbar',
   code: 'DGB',
   url: 'https://digitalbar.khaisa.studio',
-  // Form pendaftaran dari workflow n8n "Kartu Member: Pendaftaran & Verifikasi".
-  formUrl: 'https://n8n.atlr.dev/form/daftar-member',
-  tagline: 'Komunitas karier tempat pencari kerja, rekruter, dan freelancer saling ketemu.',
+  // Halaman form di situs ini. Isinya dikirim ke webhook n8n di bawah.
+  formUrl: '/daftar',
+  // Webhook di workflow n8n "Kartu Member: Pendaftaran & Verifikasi".
+  webhookUrl: 'https://n8n.atlr.dev/webhook/daftar-member-web',
+  // Cadangan kalau webhook tidak bisa dihubungi: form bawaan n8n.
+  fallbackFormUrl: 'https://n8n.atlr.dev/form/daftar-member',
+  tagline: 'Komunitas karier untuk pencari kerja, rekruter, dan freelancer.',
 };
 
 export type TierKey = 'diamond' | 'ruby' | 'sapphire' | 'emerald' | 'quartz';
@@ -32,11 +36,11 @@ const HOLO = 'linear-gradient(115deg, #ff7ac6 0%, #7af0ff 20%, #8bff9d 40%, #fff
 
 // Urutan: paling langka → paling mahal → biasa. Ambang harus sama dengan node "Hitung Tier & Kode" di n8n.
 export const TIERS: Tier[] = [
-  { key: 'ruby', name: 'Ruby', rarity: 'Legendary', glyph: '✦', range: '001–010', color: '#e0314f', ink: '#b01e3c', pal: ['#3d0613', '#9e1230', '#e8384f', '#ffc2cb'], foil: RUBYF, shine: 0.8, blurb: 'Batu mulia paling langka. Sepuluh orang pertama, pendiri sejati komunitas.' },
-  { key: 'emerald', name: 'Emerald', rarity: 'Epic', glyph: '◆', range: '011–050', color: '#1fbf6a', ink: '#11804a', pal: ['#05301c', '#0f7a45', '#2fd17a', '#c0ffdc'], foil: EMERF, shine: 0.65, blurb: 'Emerald berkualitas lebih langka dari diamond. Gelombang awal yang membentuk arah komunitas.' },
-  { key: 'diamond', name: 'Diamond', rarity: 'Rare', glyph: '●', range: '051–150', color: '#6fa8f5', ink: '#3567b0', pal: ['#1b2442', '#5d86cc', '#bfe0ff', '#ffffff'], foil: HOLO_STRONG, shine: 0.55, blurb: 'Paling mahal di pasaran, tapi lebih banyak ditemukan. Datang saat komunitas mulai ramai.' },
-  { key: 'sapphire', name: 'Sapphire', rarity: 'Uncommon', glyph: '▲', range: '151–500', color: '#2f6bff', ink: '#2450c4', pal: ['#0a1a4f', '#1d4cc0', '#4f8dff', '#c4dbff'], foil: SAPPHF, shine: 0.4, blurb: 'Lima ratus pertama, sebelum semuanya jadi besar.' },
-  { key: 'quartz', name: 'Quartz', rarity: 'Common', glyph: null, range: '501+', color: '#8b7cf6', ink: '#55534e', pal: ['#272245', '#61569f', '#8b7cf6', '#d5cffc'], foil: HOLO, shine: 0.18, blurb: 'Tetap bernomor urut, plus stempel cohort per kuartal.' },
+  { key: 'ruby', name: 'Ruby', rarity: 'Legendary', glyph: '✦', range: '001–010', color: '#e0314f', ink: '#b01e3c', pal: ['#3d0613', '#9e1230', '#e8384f', '#ffc2cb'], foil: RUBYF, shine: 0.8, blurb: 'Batu mulia paling langka di antara kelimanya.' },
+  { key: 'emerald', name: 'Emerald', rarity: 'Epic', glyph: '◆', range: '011–050', color: '#1fbf6a', ink: '#11804a', pal: ['#05301c', '#0f7a45', '#2fd17a', '#c0ffdc'], foil: EMERF, shine: 0.65, blurb: 'Emerald berkualitas lebih jarang ditemukan daripada diamond.' },
+  { key: 'diamond', name: 'Diamond', rarity: 'Rare', glyph: '●', range: '051–150', color: '#6fa8f5', ink: '#3567b0', pal: ['#1b2442', '#5d86cc', '#bfe0ff', '#ffffff'], foil: HOLO_STRONG, shine: 0.55, blurb: 'Paling dikenal dan paling mahal di pasaran.' },
+  { key: 'sapphire', name: 'Sapphire', rarity: 'Uncommon', glyph: '▲', range: '151–500', color: '#2f6bff', ink: '#2450c4', pal: ['#0a1a4f', '#1d4cc0', '#4f8dff', '#c4dbff'], foil: SAPPHF, shine: 0.4, blurb: 'Kerabat dekat ruby, keras dan tahan lama.' },
+  { key: 'quartz', name: 'Quartz', rarity: 'Common', glyph: null, range: '501+', color: '#8b7cf6', ink: '#55534e', pal: ['#272245', '#61569f', '#8b7cf6', '#d5cffc'], foil: HOLO, shine: 0.18, blurb: 'Kristal paling umum, plus stempel cohort per kuartal.' },
 ];
 
 export const tierByKey = (k: TierKey) => TIERS.find((t) => t.key === k)!;

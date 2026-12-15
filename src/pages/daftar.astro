@@ -1,0 +1,213 @@
+---
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+import MemberCard from '../components/MemberCard.astro';
+import { SITE } from '../lib/site';
+
+const roles = ['Pencari kerja', 'Rekruter', 'HR', 'Hiring manager', 'Freelancer', 'Networking & belajar'];
+const fields = ['Software Engineering', 'Data & AI', 'Product', 'UI/UX & Design', 'Marketing & Growth', 'Sales & Business Development', 'Finance & Accounting', 'HR & People', 'Operations', 'Lainnya'];
+const experiences = ['Mahasiswa / Fresh graduate', '1–3 tahun', '3–5 tahun', '5–10 tahun', '10+ tahun'];
+const colors = [
+  { name: 'Ungu Nebula', hex: '#8b5cf6' },
+  { name: 'Biru Samudra', hex: '#38bdf8' },
+  { name: 'Hijau Aurora', hex: '#34d399' },
+  { name: 'Oranye Senja', hex: '#fb923c' },
+];
+const input = 'mt-1.5 w-full rounded-xl border-[1.5px] border-ink/20 bg-white/70 px-3.5 py-2.5 text-[15px] text-ink outline-none transition placeholder:text-ink/35 focus:border-ink focus:bg-white';
+---
+<Base title={`Daftar — ${SITE.name}`} description="Isi form singkat untuk bergabung dengan digitalbar dan dapatkan kartu member.">
+  <header class="border-b border-white/5">
+    <nav class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
+      <a href="/" class="text-lg text-bone"><Logo /></a>
+      <a href="/" class="text-sm text-bone/60 hover:text-bone">← Kembali</a>
+    </nav>
+  </header>
+
+  <main class="mx-auto grid max-w-6xl gap-8 px-5 pb-20 pt-8 grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_520px] lg:gap-12 lg:pt-12">
+    <!-- Pratinjau -->
+    <aside class="lg:order-2">
+      <div class="lg:sticky lg:top-8">
+        <p class="mb-3 font-mono text-[11px] uppercase tracking-[0.2em] text-bone/40">Pratinjau kartu</p>
+        <MemberCard tier="quartz" name="" preview />
+        <p class="mt-3 text-xs text-bone/40">Nomor dan desain permata diberikan setelah konfirmasi.</p>
+      </div>
+    </aside>
+
+    <!-- Form -->
+    <section class="lg:order-1">
+      <h1 class="text-4xl font-bold tracking-[-0.03em] md:text-5xl">Gabung digitalbar</h1>
+      <p class="mt-3 text-bone/60">Kurang dari dua menit. Link konfirmasi dikirim ke email dan WhatsApp.</p>
+
+      <form id="daftar" class="paper mt-8 space-y-5 rounded-[22px] p-5 text-ink md:p-7" novalidate>
+        <div class="grid gap-5 sm:grid-cols-2">
+          <label class="block text-sm font-medium">Nama lengkap
+            <input name="full_name" required autocomplete="name" class={input} placeholder="Nama sesuai KTP / LinkedIn" />
+          </label>
+          <label class="block text-sm font-medium">Nama di kartu <span class="font-normal text-muted">(maks. 16)</span>
+            <input name="card_name" required maxlength="16" class={input} placeholder="Panggilanmu" />
+          </label>
+          <label class="block text-sm font-medium">Email
+            <input name="email" type="email" required autocomplete="email" class={input} placeholder="kamu@email.com" />
+          </label>
+          <label class="block text-sm font-medium">WhatsApp
+            <input name="whatsapp" type="tel" required autocomplete="tel" inputmode="tel" class={input} placeholder="08xxxxxxxxxx" />
+          </label>
+        </div>
+
+        <fieldset>
+          <legend class="text-sm font-medium">Kamu di sini sebagai <span class="font-normal text-muted">(boleh lebih dari satu)</span></legend>
+          <div class="mt-2 flex flex-wrap gap-2">
+            {roles.map((r) => (
+              <label class="chip">
+                <input type="checkbox" name="roles" value={r} class="sr-only" />{r}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <div class="grid gap-5 sm:grid-cols-2">
+          <label class="block text-sm font-medium">Bidang
+            <select name="field" required class={input}>
+              <option value="" disabled selected>Pilih bidang</option>
+              {fields.map((f) => <option>{f}</option>)}
+            </select>
+          </label>
+          <label class="block text-sm font-medium">Pengalaman
+            <select name="experience" required class={input}>
+              <option value="" disabled selected>Pilih pengalaman</option>
+              {experiences.map((e) => <option>{e}</option>)}
+            </select>
+          </label>
+          <label class="block text-sm font-medium">Kota
+            <input name="city" required autocomplete="address-level2" class={input} placeholder="Contoh: Pontianak" />
+          </label>
+          <label class="block text-sm font-medium">LinkedIn <span class="font-normal text-muted">(opsional)</span>
+            <input name="linkedin" type="url" class={input} placeholder="https://linkedin.com/in/…" />
+          </label>
+          <label class="block text-sm font-medium sm:col-span-2">Diajak oleh <span class="font-normal text-muted">(opsional, kode member atau nama)</span>
+            <input name="referred_by" class={input} placeholder="DGB-0001" />
+          </label>
+        </div>
+
+        <fieldset>
+          <legend class="text-sm font-medium">Warna aksen kartu</legend>
+          <div class="mt-2 flex flex-wrap gap-2">
+            {colors.map((c, i) => (
+              <label class="chip">
+                <input type="radio" name="card_color" value={c.name} data-hex={c.hex} checked={i === 1} class="sr-only" />
+                <i class="size-3 rounded-full" style={`background:${c.hex}`}></i>{c.name}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <!-- Jebakan bot: dibiarkan kosong oleh manusia -->
+        <div class="absolute -left-[9999px]" aria-hidden="true">
+          <label>Website <input name="website" tabindex="-1" autocomplete="off" /></label>
+        </div>
+
+        <label class="flex items-start gap-3 text-sm leading-relaxed text-ink/75">
+          <input type="checkbox" name="consent" required class="mt-1 size-4 accent-ink" />
+          Saya setuju data saya dipakai pengurus digitalbar untuk keperluan komunitas. Email dan WhatsApp tidak ditampilkan di kartu.
+        </label>
+
+        <p class="f-error hidden rounded-xl bg-ruby/10 px-4 py-3 text-sm text-ruby"></p>
+
+        <button type="submit" class="btn-ink w-full !py-3.5 text-base">Kirim pendaftaran</button>
+      </form>
+
+      <div class="f-done paper mt-8 hidden rounded-[22px] p-7 text-center text-ink">
+        <div class="mx-auto flex size-14 items-center justify-center rounded-full bg-ink text-2xl text-paper">✓</div>
+        <h2 class="mt-4 text-2xl font-bold">Tinggal satu langkah lagi</h2>
+        <p class="mx-auto mt-2 max-w-md text-ink/70">Cek email dan WhatsApp-mu, lalu klik link konfirmasi. Kartumu langsung jadi setelah itu. Link berlaku 48 jam.</p>
+        <a href="/" class="btn-ghost mt-6 !border-ink/20 !bg-transparent !text-ink">Kembali ke beranda</a>
+      </div>
+    </section>
+  </main>
+</Base>
+
+<style>
+  .chip {
+    display: inline-flex; align-items: center; gap: 0.5rem; cursor: pointer; user-select: none;
+    border: 1.5px solid rgb(21 22 26 / 0.18); border-radius: 999px; padding: 0.45rem 0.85rem;
+    font-size: 0.875rem; background: rgb(255 255 255 / 0.5); transition: all 0.15s;
+  }
+  .chip:hover { border-color: rgb(21 22 26 / 0.45); }
+  .chip:has(input:checked) { background: #15161a; color: #efece4; border-color: #15161a; }
+  .chip:has(input:focus-visible) { outline: 2px solid #15161a; outline-offset: 2px; }
+</style>
+
+<script>
+  import { SITE } from '../lib/site';
+
+  const form = document.getElementById('daftar') as HTMLFormElement;
+  const errBox = form.querySelector<HTMLElement>('.f-error')!;
+  const done = document.querySelector<HTMLElement>('.f-done')!;
+  const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+  const scene = document.querySelector<HTMLElement>('.mcard-scene')!;
+  const ROLE_CODE: Record<string, string> = { 'Pencari kerja': 'SEEK', Rekruter: 'HIRE', HR: 'HIRE', 'Hiring manager': 'HIRE', Freelancer: 'FREE', 'Networking & belajar': 'NET' };
+
+  // Isi "Diajak oleh" dari ?ref=
+  const ref = new URLSearchParams(location.search).get('ref') ?? '';
+  if (ref) (form.elements.namedItem('referred_by') as HTMLInputElement).value = ref.slice(0, 40);
+
+  const val = (n: string) => ((form.elements.namedItem(n) as HTMLInputElement | null)?.value ?? '').trim();
+  const roles = () => [...form.querySelectorAll<HTMLInputElement>('input[name=roles]:checked')].map((i) => i.value);
+
+  function preview() {
+    const color = form.querySelector<HTMLInputElement>('input[name=card_color]:checked');
+    const r = roles();
+    scene.dispatchEvent(new CustomEvent('card:update', {
+      detail: {
+        name: val('card_name') || val('full_name').split(' ')[0] || '',
+        accent: color?.dataset.hex ?? '#38bdf8',
+        role: r.length ? ROLE_CODE[r[0]] : '',
+        rows: [['Peran', r.join(', ')], ['Bidang', val('field')], ['Pengalaman', val('experience')], ['Kota', val('city')]],
+      },
+    }));
+  }
+  form.addEventListener('input', preview);
+  form.addEventListener('change', preview);
+  preview();
+
+  function fail(msg: string) {
+    errBox.innerHTML = msg;
+    errBox.classList.remove('hidden');
+    errBox.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    errBox.classList.add('hidden');
+    const email = val('email'), wa = val('whatsapp').replace(/[^\d+]/g, '');
+    const missing = ['full_name', 'card_name', 'email', 'whatsapp', 'field', 'experience', 'city'].filter((n) => !val(n));
+    if (missing.length) return fail('Lengkapi dulu semua kolom yang wajib, ya.');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail('Format email belum benar.');
+    if (wa.replace(/\D/g, '').length < 9) return fail('Nomor WhatsApp belum benar.');
+    if (!roles().length) return fail('Pilih minimal satu peran.');
+    if (!(form.elements.namedItem('consent') as HTMLInputElement).checked) return fail('Centang persetujuan data dulu, ya.');
+
+    const payload = {
+      full_name: val('full_name'), card_name: val('card_name'), email, whatsapp: wa,
+      roles: roles(), field: val('field'), experience: val('experience'), city: val('city'),
+      linkedin: val('linkedin'), referred_by: val('referred_by'),
+      card_color: form.querySelector<HTMLInputElement>('input[name=card_color]:checked')?.value ?? '',
+      consent: true, website: val('website'), ref, source: 'website',
+    };
+
+    btn.disabled = true;
+    btn.textContent = 'Mengirim…';
+    try {
+      const res = await fetch(SITE.webhookUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+      if (!res.ok) throw new Error(String(res.status));
+      form.classList.add('hidden');
+      done.classList.remove('hidden');
+      done.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    } catch {
+      fail(`Pendaftaran belum terkirim. Coba lagi sebentar, atau pakai <a class="underline" href="${SITE.fallbackFormUrl}">form cadangan</a>.`);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Kirim pendaftaran';
+    }
+  });
+</script>

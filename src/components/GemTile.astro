@@ -20,9 +20,9 @@ const { tier } = Astro.props;
 </article>
 
 <script>
-  import { drawGem } from '../lib/gem';
+  import { mountGem } from '../lib/gem3d';
   import type { TierKey } from '../lib/site';
   document.querySelectorAll<HTMLCanvasElement>('canvas.gem-canvas').forEach((cv) => {
-    drawGem(cv, { tier: cv.dataset.tier as TierKey, pal: JSON.parse(cv.dataset.pal!), seed: 'tile-' + cv.dataset.tier });
+    mountGem(cv, { tier: cv.dataset.tier as TierKey, pal: JSON.parse(cv.dataset.pal!), seed: 'tile-' + cv.dataset.tier });
   });
 </script>
