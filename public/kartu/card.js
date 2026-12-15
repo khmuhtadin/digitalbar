@@ -42,7 +42,7 @@ $('footCode').textContent = D.member_code;
 $('joined').textContent = joined.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
 $('code').textContent = D.member_code;
 $('artTag').textContent = T.rarity.toUpperCase() + ' · ' + (T.range ? 'NO. ' + T.range : 'COHORT ' + joined.getFullYear() + ' ' + quarter);
-var rows = [['Tier', D.tier + ' · ' + T.rarity], ['Minat', D.roles], ['Profesi', D.field], ['Pengalaman', D.experience], ['Asal daerah', D.city]];
+var rows = [['Tier', D.tier + ' · ' + T.rarity], ['Minat', (function (p) { return p.length > 1 ? p[0] + ' +' + (p.length - 1) : D.roles; })(String(D.roles || '').split(/,\s*/).filter(Boolean))], ['Profesi', D.field], ['Pengalaman', D.experience], ['Asal daerah', D.city]];
 $('rows').innerHTML = rows.filter(function (r) { return r[1]; }).map(function (r) {
 return '<div><span>' + esc(r[0]) + '</span><span>' + esc(r[1]) + '</span></div>';
 }).join('');
@@ -187,8 +187,10 @@ card.addEventListener('touchend', resetTilt);
 function flip() { flipped = !flipped; card.classList.remove('tracking'); card.style.setProperty('--flip', flipped ? '180deg' : '0deg'); }
 card.addEventListener('click', flip);
 var scene = document.querySelector('.scene'), flipBtn = $('flipBtn'), hoverT = 0;
-scene.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hoverT = setTimeout(function () { flipBtn.classList.add('show'); }, 900); });
-scene.addEventListener('pointerleave', function () { clearTimeout(hoverT); flipBtn.classList.remove('show'); });
+function armFlip(e) { if (e.pointerType === 'mouse' && !hoverT) hoverT = setTimeout(function () { flipBtn.classList.add('show'); }, 1500); }
+scene.addEventListener('pointerenter', armFlip);
+scene.addEventListener('pointermove', armFlip);
+scene.addEventListener('pointerleave', function () { clearTimeout(hoverT); hoverT = 0; flipBtn.classList.remove('show'); });
 flipBtn.addEventListener('click', function (e) { e.stopPropagation(); flip(); });
 var SITE = 'https://digitalbar.atlr.dev';
 var refUrl = SITE + '/daftar?ref=' + encodeURIComponent(D.member_code);

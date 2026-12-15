@@ -171,7 +171,9 @@ const { tier = 'ruby', name = 'Kamu', no = 1, preview = false } = Astro.props;
         (preview || !T.glyph ? stamp('COHORT', quarter, String(now.getFullYear()), '#55534e', -8, true) : stamp(T.name.toUpperCase(), T.glyph, T.rarity.toUpperCase(), T.ink, -8)) +
         stamp('JOINED', MONTHS[now.getMonth()], String(now.getFullYear()), '#2b2b2f', 6) +
         (state.role ? stamp('ROLE', state.role, 'MEMBER', state.accent, -4, true) : '');
-      const rows = preview ? state.rows : [['Tier', `${T.name} · ${T.rarity}`], ...state.rows];
+      // Minat bisa banyak: tampilkan satu saja, sisanya jadi "+N".
+      const short = (k: string, v: string) => { const p = k === 'Minat' ? String(v || '').split(/,\s*/).filter(Boolean) : []; return p.length > 1 ? `${p[0]} +${p.length - 1}` : v; };
+      const rows = (preview ? state.rows : [['Tier', `${T.name} · ${T.rarity}`], ...state.rows]).map(([a, b]) => [a, short(a, b)]);
       one<HTMLElement>('.m-rows').innerHTML = rows.filter(([, b]) => b).map(([a, b]) => `<div><span>${esc(a)}</span><span>${esc(b)}</span></div>`).join('');
       const seed = preview ? 'preview' : code;
       if (!view) view = mountGem(one<HTMLCanvasElement>('.m-art'), { tier: T.key, pal, seed, w: 152, h: 125 });
@@ -213,8 +215,10 @@ const { tier = 'ruby', name = 'Kamu', no = 1, preview = false } = Astro.props;
     const fitEl = scene.parentElement!;
     const flipBtn = fitEl.querySelector<HTMLButtonElement>('.m-flipbtn')!;
     let hoverTimer = 0;
-    fitEl.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hoverTimer = window.setTimeout(() => flipBtn.classList.add('show'), 900); });
-    fitEl.addEventListener('pointerleave', () => { clearTimeout(hoverTimer); flipBtn.classList.remove('show'); });
+    const armFlipBtn = (e: PointerEvent) => { if (e.pointerType === 'mouse' && !hoverTimer) hoverTimer = window.setTimeout(() => flipBtn.classList.add('show'), 1500); };
+    fitEl.addEventListener('pointerenter', armFlipBtn);
+    fitEl.addEventListener('pointermove', armFlipBtn);
+    fitEl.addEventListener('pointerleave', () => { clearTimeout(hoverTimer); hoverTimer = 0; flipBtn.classList.remove('show'); });
     flipBtn.addEventListener('click', (e) => { e.stopPropagation(); flip(); });
     card.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
 
