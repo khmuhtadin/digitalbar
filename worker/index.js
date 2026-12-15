@@ -3,6 +3,7 @@
 //   POST /api/daftar        -> n8n /webhook/daftar-member-web
 //   GET  /api/konfirmasi?t= -> n8n /webhook/konfirmasi-member  (JSON)
 //   GET  /kartu?id=         -> halaman kartu + data dari n8n /webhook/kartu (disisipkan di server)
+//   POST /api/komdigi       -> n8n /webhook/komdigi-members (halaman admin, berpassword)
 //   GET  /join-komunitas    -> grup WhatsApp komunitas (ubah tautannya di REDIRECTS)
 
 const REDIRECTS = {
@@ -42,6 +43,19 @@ export default {
         return json({ ok: r.ok }, r.ok ? 200 : 502);
       } catch {
         return json({ ok: false }, 502);
+      }
+    }
+
+    if (url.pathname === '/api/komdigi') {
+      if (req.method !== 'POST') return json({ status: 'error' }, 405);
+      const body = await req.text();
+      if (body.length > 2000) return json({ status: 'error' }, 413);
+      try {
+        const r = await fetch(`${n8n}/komdigi-members`, { method: 'POST', headers: upstreamHeaders(req, { 'Content-Type': 'application/json' }), body });
+        const data = await r.json().catch(() => ({ status: 'error' }));
+        return json(data, r.status === 401 ? 401 : r.ok ? 200 : 502);
+      } catch {
+        return json({ status: 'error' }, 502);
       }
     }
 

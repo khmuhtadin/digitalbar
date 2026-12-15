@@ -39,5 +39,7 @@ Deploy manual (kalau perlu): `npm run build && npx wrangler deploy`.
 | `POST /api/daftar` | `/webhook/daftar-member-web` |
 | `GET /api/konfirmasi?t=` | `/webhook/konfirmasi-member` (balasan JSON) |
 | `GET /kartu?id=` | `/webhook/kartu` (data kartu disisipkan ke halaman `/kartu`) |
+| `POST /api/komdigi` | `/webhook/komdigi-members` (halaman admin `/komdigi`, password diatur di n8n node *Password Admin*) |
+| `GET /join-komunitas` | pengalihan ke grup WhatsApp (atur di `REDIRECTS`) |
 
 Alamat n8n bisa diganti lewat variabel `N8N_WEBHOOK_BASE` (bawaan: `https://n8n.atlr.dev/webhook`). `/daftar` lama dialihkan ke `/gabung`.

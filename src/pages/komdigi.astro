@@ -1,0 +1,168 @@
+---
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+import { TIERS } from '../lib/site';
+---
+<Base title="Admin — digitalbar" noindex>
+  <header class="border-b border-white/5">
+    <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4">
+      <a href="/" class="text-lg text-bone"><Logo /></a>
+      <div class="flex items-center gap-3">
+        <span class="font-mono text-[11px] uppercase tracking-[0.22em] text-bone/45">Admin</span>
+        <button type="button" class="a-logout hidden text-sm text-bone/60 hover:text-bone">Keluar</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Masuk -->
+  <main class="a-login mx-auto grid min-h-[70vh] max-w-sm place-items-center px-5">
+    <form class="w-full">
+      <p class="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.22em] text-bone/50">
+        <span class="relative h-px w-10 bg-bone/25"><i class="absolute -top-[3px] left-1/2 size-[7px] -translate-x-1/2 rounded-full border border-bone/50 bg-ink"></i></span>
+        Khusus pengurus
+      </p>
+      <h1 class="mt-4 text-3xl font-bold tracking-[-0.03em]">Daftar member</h1>
+      <label class="mt-6 block text-sm text-bone/60" for="pw">Password</label>
+      <input id="pw" type="password" autocomplete="current-password" required class="mt-1.5 w-full rounded-xl border border-white/15 bg-white/5 px-3.5 py-2.5 text-[15px] text-bone outline-none transition focus:border-bone/60" />
+      <p class="a-err mt-3 hidden text-sm text-ruby"></p>
+      <button type="submit" class="a-submit btn-light mt-5 w-full">Masuk</button>
+    </form>
+  </main>
+
+  <!-- Isi -->
+  <main class="a-app mx-auto hidden max-w-7xl px-5 pb-20 pt-8">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-bone/45">Member terverifikasi</p>
+        <h1 class="mt-2 text-3xl font-bold tracking-[-0.03em]"><span class="a-total">0</span> warga digital</h1>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button type="button" class="a-refresh btn-ghost !px-4 !py-2">Muat ulang</button>
+        <button type="button" class="a-csv btn-light !px-4 !py-2">Unduh CSV</button>
+      </div>
+    </div>
+
+    <div class="a-stats mt-6 flex flex-wrap gap-2">
+      {TIERS.map((t) => (
+        <span class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-[13px] text-bone/70">
+          <i class="size-2 rounded-full" style={`background:${t.color}`}></i>{t.name}<b class="font-mono text-bone" data-count={t.name}>0</b>
+        </span>
+      ))}
+    </div>
+
+    <div class="mt-6 flex flex-wrap gap-3">
+      <input type="search" placeholder="Cari nama, kode, email, asal…" class="a-q min-w-[240px] flex-1 rounded-xl border border-white/15 bg-white/5 px-3.5 py-2.5 text-[15px] text-bone outline-none placeholder:text-bone/35 focus:border-bone/60" />
+      <select class="a-tier rounded-xl border border-white/15 bg-white/5 px-3.5 py-2.5 text-[15px] text-bone outline-none focus:border-bone/60">
+        <option value="">Semua tier</option>
+        {TIERS.map((t) => <option value={t.name}>{t.name}</option>)}
+      </select>
+    </div>
+
+    <div class="mt-5 overflow-x-auto rounded-2xl border border-white/10">
+      <table class="w-full min-w-[1100px] text-left text-sm">
+        <thead class="bg-white/[0.04] font-mono text-[11px] uppercase tracking-[0.14em] text-bone/50">
+          <tr>
+            <th class="px-4 py-3 font-normal">Kode</th>
+            <th class="px-4 py-3 font-normal">Nama</th>
+            <th class="px-4 py-3 font-normal">Tier</th>
+            <th class="px-4 py-3 font-normal">Kontak</th>
+            <th class="px-4 py-3 font-normal">Minat</th>
+            <th class="px-4 py-3 font-normal">Profesi</th>
+            <th class="px-4 py-3 font-normal">Asal</th>
+            <th class="px-4 py-3 font-normal">Ajak</th>
+            <th class="px-4 py-3 font-normal">Bergabung</th>
+            <th class="px-4 py-3 font-normal"></th>
+          </tr>
+        </thead>
+        <tbody class="a-rows divide-y divide-white/5"></tbody>
+      </table>
+      <p class="a-empty hidden px-4 py-10 text-center text-sm text-bone/45">Belum ada member yang cocok.</p>
+    </div>
+  </main>
+</Base>
+
+<script>
+  type M = Record<string, any>;
+  const KEY = 'digitalbar:komdigi';
+  const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!;
+  const login = $('.a-login'), app = $('.a-app'), err = $('.a-err'), submit = $<HTMLButtonElement>('.a-submit');
+  const COLORS: Record<string, string> = { Ruby: '#e0314f', Emerald: '#1fbf6a', Diamond: '#6fa8f5', Sapphire: '#2f6bff', Quartz: '#8b7cf6' };
+  let members: M[] = [];
+
+  const esc = (v: unknown) => String(v ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+  const pad = (n: unknown) => String(n ?? '').padStart(4, '0');
+  const date = (v: string) => (v ? new Date(v).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }) : '-');
+
+  async function load(pw: string) {
+    const res = await fetch('/api/komdigi', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password: pw }) });
+    if (res.status === 401) throw new Error('auth');
+    if (!res.ok) throw new Error('net');
+    const data = await res.json();
+    return ((data.members || []) as M[]).filter((m) => m.member_code);
+  }
+
+  function render() {
+    const q = $<HTMLInputElement>('.a-q').value.trim().toLowerCase();
+    const tier = $<HTMLSelectElement>('.a-tier').value;
+    const rows = members.filter((m) => (!tier || m.tier === tier) &&
+      (!q || [m.member_code, m.card_name, m.full_name, m.email, m.whatsapp, m.city, m.field, m.roles, m.referred_by].join(' ').toLowerCase().includes(q)));
+    $('.a-total').textContent = String(members.length);
+    document.querySelectorAll<HTMLElement>('[data-count]').forEach((el) => (el.textContent = String(members.filter((m) => m.tier === el.dataset.count).length)));
+    $('.a-empty').classList.toggle('hidden', rows.length > 0);
+    $('.a-rows').innerHTML = rows.map((m) => {
+      const wa = String(m.whatsapp || '').replace(/\D/g, '');
+      return `<tr class="align-top hover:bg-white/[0.02]">
+        <td class="px-4 py-3 font-mono text-[13px] text-bone">${esc(m.member_code)}</td>
+        <td class="px-4 py-3"><div class="font-semibold text-bone">${esc(m.card_name)}</div><div class="text-bone/50">${esc(m.full_name)}</div></td>
+        <td class="px-4 py-3"><span class="inline-flex items-center gap-2 text-bone/80"><i class="size-2 rounded-full" style="background:${COLORS[m.tier] || '#8b7cf6'}"></i>${esc(m.tier)}</span></td>
+        <td class="px-4 py-3"><a class="block text-bone/80 hover:text-bone" href="mailto:${esc(m.email)}">${esc(m.email)}</a>${wa ? `<a class="block font-mono text-[12px] text-bone/50 hover:text-bone" href="https://wa.me/${wa}" target="_blank" rel="noopener">+${wa}</a>` : ''}</td>
+        <td class="max-w-[220px] px-4 py-3 text-bone/70">${esc(m.roles)}</td>
+        <td class="px-4 py-3 text-bone/70">${esc(m.field)}<div class="text-bone/45">${esc(m.experience)}</div></td>
+        <td class="px-4 py-3 text-bone/70">${esc(m.city)}</td>
+        <td class="px-4 py-3 font-mono text-[13px] text-bone/70">${Number(m.referral_count || 0)}${m.referred_by ? `<div class="text-[11px] text-bone/40">dari ${esc(m.referred_by)}</div>` : ''}</td>
+        <td class="whitespace-nowrap px-4 py-3 text-bone/60">${date(m.joined_at)}</td>
+        <td class="px-4 py-3"><a class="whitespace-nowrap text-bone/60 underline-offset-4 hover:text-bone hover:underline" href="/kartu?id=${encodeURIComponent(m.token)}" target="_blank" rel="noopener">Kartu ↗</a></td>
+      </tr>`;
+    }).join('');
+  }
+
+  function show(on: boolean) {
+    login.classList.toggle('hidden', on);
+    app.classList.toggle('hidden', !on);
+    $('.a-logout').classList.toggle('hidden', !on);
+  }
+
+  async function start(pw: string) {
+    submit.disabled = true; submit.textContent = 'Memeriksa…'; err.classList.add('hidden');
+    try {
+      members = await load(pw);
+      sessionStorage.setItem(KEY, pw);
+      show(true); render();
+    } catch (e) {
+      sessionStorage.removeItem(KEY);
+      show(false);
+      err.textContent = (e as Error).message === 'auth' ? 'Password salah.' : 'Gagal memuat data. Coba lagi sebentar.';
+      err.classList.remove('hidden');
+    } finally {
+      submit.disabled = false; submit.textContent = 'Masuk';
+    }
+  }
+
+  $('.a-login form').addEventListener('submit', (e) => { e.preventDefault(); start($<HTMLInputElement>('#pw').value); });
+  $('.a-logout').addEventListener('click', () => { sessionStorage.removeItem(KEY); members = []; $('.a-rows').innerHTML = ''; show(false); });
+  $('.a-refresh').addEventListener('click', () => { const pw = sessionStorage.getItem(KEY); if (pw) start(pw); });
+  $('.a-q').addEventListener('input', render);
+  $('.a-tier').addEventListener('change', render);
+  $('.a-csv').addEventListener('click', () => {
+    const cols = ['member_code', 'member_no', 'tier', 'card_name', 'full_name', 'email', 'whatsapp', 'roles', 'field', 'experience', 'city', 'linkedin', 'referred_by', 'referral_count', 'stamps', 'joined_at'];
+    const cell = (v: unknown) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+    const csv = [cols.join(','), ...members.map((m) => cols.map((c) => cell(m[c])).join(','))].join('\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8' }));
+    a.download = `member-digitalbar-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+  });
+
+  const saved = sessionStorage.getItem(KEY);
+  if (saved) start(saved);
+</script>
