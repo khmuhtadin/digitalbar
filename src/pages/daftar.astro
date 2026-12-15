@@ -68,25 +68,25 @@ const input = 'mt-1.5 w-full rounded-xl border-[1.5px] border-ink/20 bg-white/70
 
         <div class="grid gap-5 sm:grid-cols-2">
           <label class="block text-sm font-medium">Profesi / bidang
-            <select name="field" required class={input}>
+            <select name="field" required class={`${input} sel`}>
               <option value="" disabled selected>Pilih profesi</option>
               {fields.map((f) => <option>{f}</option>)}
             </select>
           </label>
           <label class="block text-sm font-medium">Pengalaman
-            <select name="experience" required class={input}>
+            <select name="experience" required class={`${input} sel`}>
               <option value="" disabled selected>Pilih pengalaman</option>
               {experiences.map((e) => <option>{e}</option>)}
             </select>
           </label>
           <label class="block text-sm font-medium">Asal daerah
-            <select name="city" required class={input}>
+            <select name="city" required class={`${input} sel`}>
               <option value="" disabled selected>Pilih kabupaten / kota</option>
               {regions.map((r) => <option>{r}</option>)}
             </select>
           </label>
           <label class="block text-sm font-medium">LinkedIn <span class="font-normal text-muted">(opsional)</span>
-            <input name="linkedin" type="url" class={input} placeholder="https://linkedin.com/in/…" />
+            <input name="linkedin" type="text" inputmode="url" autocapitalize="off" spellcheck="false" class={input} placeholder="linkedin.com/in/username" />
           </label>
           <label class="block text-sm font-medium sm:col-span-2">Diajak oleh <span class="font-normal text-muted">(opsional, kode member atau nama)</span>
             <input name="referred_by" class={input} placeholder="DGB-0001" />
@@ -131,6 +131,16 @@ const input = 'mt-1.5 w-full rounded-xl border-[1.5px] border-ink/20 bg-white/70
 </Base>
 
 <style>
+  /* Panah dropdown sendiri supaya tidak mepet ke border */
+  .sel {
+    appearance: none; -webkit-appearance: none; cursor: pointer;
+    padding-right: 2.75rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2315161a' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 1rem center; background-size: 16px;
+    text-overflow: ellipsis;
+  }
+  .sel:invalid { color: rgb(21 22 26 / 0.4); }
+  .sel option { color: #15161a; }
   .chip {
     display: inline-flex; align-items: center; gap: 0.5rem; cursor: pointer; user-select: none;
     border: 1.5px solid rgb(21 22 26 / 0.18); border-radius: 999px; padding: 0.45rem 0.85rem;
@@ -194,7 +204,7 @@ const input = 'mt-1.5 w-full rounded-xl border-[1.5px] border-ink/20 bg-white/70
     const payload = {
       full_name: val('full_name'), card_name: val('card_name'), email, whatsapp: wa,
       roles: roles(), field: val('field'), experience: val('experience'), city: val('city'),
-      linkedin: val('linkedin'), referred_by: val('referred_by'),
+      linkedin: val('linkedin') && !/^https?:\/\//i.test(val('linkedin')) ? `https://${val('linkedin')}` : val('linkedin'), referred_by: val('referred_by'),
       card_color: form.querySelector<HTMLInputElement>('input[name=card_color]:checked')?.value ?? '',
       consent: true, website: val('website'), ref, source: 'website',
     };
