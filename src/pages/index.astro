@@ -7,13 +7,13 @@ import GemTile from '../components/GemTile.astro';
 import { SITE, TIERS } from '../lib/site';
 
 const audiences = [
-  { code: 'SEEK', color: '#38bdf8', title: 'Pencari kerja', text: 'Dapat info lowongan lebih awal, review CV dari sesama member, dan dikenalkan langsung ke rekruter yang relevan.' },
-  { code: 'HIRE', color: '#e0314f', title: 'Rekruter & HR', text: 'Temukan kandidat yang sudah terdata rapi: bidang, pengalaman, dan kota. Tanpa harus menyaring ratusan lamaran acak.' },
-  { code: 'FREE', color: '#1fbf6a', title: 'Freelancer', text: 'Pamerkan keahlian, dapat proyek dari jaringan komunitas, dan kenal klien yang memang sedang mencari.' },
+  { code: 'NET', color: '#38bdf8', title: 'Ngobrol & belajar', text: 'Kenalan dengan orang-orang yang minatnya sama: tech, desain, konten, produk, bisnis digital. Diskusi, sharing, dan belajar bareng.' },
+  { code: 'MAKE', color: '#8b5cf6', title: 'Berkarya bareng', text: 'Pamerkan proyek, cari teman kolaborasi, minta feedback, atau bikin sesuatu bareng member lain.' },
+  { code: 'OPEN', color: '#1fbf6a', title: 'Peluang', text: 'Ada juga ruang kecil untuk peluang: lowongan kerja, rekrut talenta, proyek freelance, dan jualan antar member.' },
 ];
 
 const steps = [
-  { no: '01', title: 'Isi form singkat', text: 'Nama, peran, bidang, pengalaman, dan kota. Kurang dari dua menit.' },
+  { no: '01', title: 'Isi form singkat', text: 'Nama, minat, bidang, dan kota. Kurang dari dua menit.' },
   { no: '02', title: 'Konfirmasi', text: 'Klik link yang kami kirim ke email atau WhatsApp-mu.' },
   { no: '03', title: 'Kartu langsung jadi', text: 'Link kartu dikirim lewat email dan WhatsApp. Bisa dibuka kapan saja dan dibagikan.' },
 ];
@@ -21,7 +21,7 @@ const steps = [
 const stamps = [
   { top: 'HADIR', center: '#1', bottom: 'MEETUP', color: '#b4472f', rot: -10, text: 'Datang ke meetup' },
   { top: 'AJAK 3', center: '★', bottom: 'TEMAN', color: '#2f6db4', rot: 8, text: 'Ajak tiga teman' },
-  { top: 'GOT', center: '★', bottom: 'HIRED', color: '#3b8a4f', rot: -6, text: 'Dapat kerja lewat komunitas' },
+  { top: 'RILIS', center: '★', bottom: 'KARYA', color: '#3b8a4f', rot: -6, text: 'Rilis karya atau proyek' },
   { top: 'TAMPIL', center: '★', bottom: 'SPEAKER', color: '#7a4fb4', rot: 10, text: 'Jadi pembicara' },
   { top: 'MENTOR', center: '★', bottom: 'KOMUNITAS', color: '#b48a2f', rot: -8, text: 'Membimbing member lain' },
 ];
@@ -29,7 +29,7 @@ const stamps = [
 const faqs = [
   { q: 'Apakah gratis?', a: 'Ya. Bergabung dan mendapatkan kartu member tidak dipungut biaya.' },
   { q: 'Apa beda tiap desain permata?', a: 'Hanya tampilan. Desain kartu mengikuti urutan bergabung: Ruby, Emerald, Diamond, Sapphire, lalu Quartz. Semua member mendapat akses dan kesempatan yang sama.' },
-  { q: 'Apakah email dan nomor WhatsApp saya ikut tampil di kartu?', a: 'Tidak. Halaman kartu hanya menampilkan nama panggilan, nomor, peran, bidang, pengalaman, dan kota. Data kontak hanya dipakai pengurus komunitas.' },
+  { q: 'Apakah email dan nomor WhatsApp saya ikut tampil di kartu?', a: 'Tidak. Halaman kartu hanya menampilkan nama panggilan, nomor, minat, bidang, pengalaman, dan kota. Data kontak hanya dipakai pengurus komunitas.' },
   { q: 'Saya kehilangan link kartu. Bagaimana?', a: 'Daftar ulang dengan email yang sama. Kami akan mengirim ulang link kartumu tanpa membuat nomor baru.' },
 ];
 ---
@@ -39,7 +39,7 @@ const faqs = [
     <nav class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
       <a href="/" class="text-lg text-bone"><Logo /></a>
       <div class="hidden items-center gap-7 text-sm text-bone/60 md:flex">
-        <a href="#untuk-siapa" class="hover:text-bone">Untuk siapa</a>
+        <a href="#untuk-siapa" class="hover:text-bone">Di dalamnya</a>
         <a href="#tier" class="hover:text-bone">Kartu</a>
         <a href="#cara" class="hover:text-bone">Cara gabung</a>
         <a href="#faq" class="hover:text-bone">FAQ</a>
@@ -54,7 +54,7 @@ const faqs = [
       <div>
         <span class="pill border-white/20 text-bone/70"><span class="size-1.5 rounded-full bg-emerald"></span>Pendaftaran dibuka</span>
         <h1 class="mt-5 text-[clamp(2.4rem,5.6vw,4.2rem)] font-bold leading-[1] tracking-[-0.04em]">
-          Tumbuh bareng<br /><span class="bg-gradient-to-r from-ruby via-[#f59e8b] to-emerald bg-clip-text text-transparent">di karier.</span>
+          Tempat kumpulnya<br /><span class="bg-gradient-to-r from-ruby via-[#f59e8b] to-emerald bg-clip-text text-transparent">orang digital.</span>
         </h1>
         <p class="mt-5 max-w-md text-lg leading-relaxed text-bone/65">{SITE.tagline}</p>
         <div class="mt-7 flex flex-wrap gap-3">
@@ -76,8 +76,8 @@ const faqs = [
 
     <!-- Untuk siapa -->
     <section id="untuk-siapa" class="mx-auto max-w-6xl scroll-mt-20 px-5 py-20">
-      <p class="font-mono text-xs uppercase tracking-[0.24em] text-bone/45">Untuk siapa</p>
-      <h2 class="mt-3 max-w-2xl text-4xl font-bold tracking-[-0.03em] md:text-5xl">Satu komunitas, tiga sisi meja.</h2>
+      <p class="font-mono text-xs uppercase tracking-[0.24em] text-bone/45">Di dalamnya</p>
+      <h2 class="mt-3 max-w-2xl text-4xl font-bold tracking-[-0.03em] md:text-5xl">Satu minat, banyak cara ikut.</h2>
       <div class="swipe mt-10 md:mx-0 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:px-0">
         {audiences.map((a, i) => (
           <article class="paper rounded-[20px] p-6">
@@ -168,7 +168,7 @@ const faqs = [
     <!-- CTA -->
     <section class="mx-auto max-w-6xl px-5 pb-24">
       <div class="paper relative overflow-hidden rounded-[28px] px-8 py-14 text-center md:py-20">
-        <Stamp top="ROLE" center="SEEK" bottom="MEMBER" color="#2f6db4" dash rot={-12} size={120} class="absolute -left-4 -top-4 opacity-80 max-md:hidden" />
+        <Stamp top="ROLE" center="NET" bottom="MEMBER" color="#2f6db4" dash rot={-12} size={120} class="absolute -left-4 -top-4 opacity-80 max-md:hidden" />
         <Stamp top="JOINED" center={['JAN','FEB','MAR','APR','MEI','JUN','JUL','AGU','SEP','OKT','NOV','DES'][new Date().getMonth()]} bottom={String(new Date().getFullYear())} color="#2b2b2f" rot={9} size={110} class="absolute -bottom-3 -right-3 opacity-80 max-md:hidden" />
         <p class="font-mono text-xs uppercase tracking-[0.24em] text-muted">Gratis</p>
         <h2 class="mx-auto mt-4 max-w-2xl text-4xl font-bold tracking-[-0.04em] md:text-6xl">Yuk, gabung digitalbar.</h2>
@@ -181,7 +181,7 @@ const faqs = [
   <footer class="border-t border-white/5">
     <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-8 text-sm text-bone/45">
       <Logo class="text-bone/70" />
-      <span class="font-mono text-xs uppercase tracking-[0.18em]">© {new Date().getFullYear()} digitalbar · komunitas karier</span>
+      <span class="font-mono text-xs uppercase tracking-[0.18em]">© {new Date().getFullYear()} digitalbar · komunitas digital</span>
     </div>
   </footer>
 </Base>

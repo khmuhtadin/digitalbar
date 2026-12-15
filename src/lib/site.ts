@@ -9,7 +9,7 @@ export const SITE = {
   webhookUrl: 'https://n8n.atlr.dev/webhook/daftar-member-web',
   // Cadangan kalau webhook tidak bisa dihubungi: form bawaan n8n.
   fallbackFormUrl: 'https://n8n.atlr.dev/form/daftar-member',
-  tagline: 'Komunitas karier untuk pencari kerja, rekruter, dan freelancer.',
+  tagline: 'Wadah buat orang-orang yang suka dunia digital: ngobrol, belajar, dan berkarya bareng.',
 };
 
 export type TierKey = 'diamond' | 'ruby' | 'sapphire' | 'emerald' | 'quartz';

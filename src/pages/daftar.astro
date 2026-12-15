@@ -4,8 +4,8 @@ import Logo from '../components/Logo.astro';
 import MemberCard from '../components/MemberCard.astro';
 import { SITE } from '../lib/site';
 
-const roles = ['Pencari kerja', 'Rekruter', 'HR', 'Hiring manager', 'Freelancer', 'Networking & belajar'];
-const fields = ['Software Engineering', 'Data & AI', 'Product', 'UI/UX & Design', 'Marketing & Growth', 'Sales & Business Development', 'Finance & Accounting', 'HR & People', 'Operations', 'Lainnya'];
+const roles = ['Networking & belajar', 'Berbagi & bikin konten', 'Bangun produk / bisnis', 'Jualan / marketplace', 'Pencari kerja', 'Rekruter / HR', 'Freelance / cari proyek'];
+const fields = ['Software Engineering', 'Data & AI', 'Product', 'UI/UX & Design', 'Marketing & Growth', 'Sales & Business Development', 'Finance & Accounting', 'HR & People', 'Operations', 'Konten & Kreator', 'Lainnya'];
 const experiences = ['Mahasiswa / Fresh graduate', '1–3 tahun', '3–5 tahun', '5–10 tahun', '10+ tahun'];
 const colors = [
   { name: 'Ungu Nebula', hex: '#8b5cf6' },
@@ -55,7 +55,7 @@ const input = 'mt-1.5 w-full rounded-xl border-[1.5px] border-ink/20 bg-white/70
         </div>
 
         <fieldset>
-          <legend class="text-sm font-medium">Kamu di sini sebagai <span class="font-normal text-muted">(boleh lebih dari satu)</span></legend>
+          <legend class="text-sm font-medium">Yang kamu cari di sini <span class="font-normal text-muted">(boleh lebih dari satu)</span></legend>
           <div class="mt-2 flex flex-wrap gap-2">
             {roles.map((r) => (
               <label class="chip">
@@ -145,7 +145,7 @@ const input = 'mt-1.5 w-full rounded-xl border-[1.5px] border-ink/20 bg-white/70
   const done = document.querySelector<HTMLElement>('.f-done')!;
   const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
   const scene = document.querySelector<HTMLElement>('.mcard-scene')!;
-  const ROLE_CODE: Record<string, string> = { 'Pencari kerja': 'SEEK', Rekruter: 'HIRE', HR: 'HIRE', 'Hiring manager': 'HIRE', Freelancer: 'FREE', 'Networking & belajar': 'NET' };
+  const ROLE_CODE: Record<string, string> = { 'Networking & belajar': 'NET', 'Berbagi & bikin konten': 'MAKE', 'Bangun produk / bisnis': 'BUILD', 'Jualan / marketplace': 'SELL', 'Pencari kerja': 'SEEK', 'Rekruter / HR': 'HIRE', 'Freelance / cari proyek': 'FREE' };
 
   // Isi "Diajak oleh" dari ?ref=
   const ref = new URLSearchParams(location.search).get('ref') ?? '';
@@ -162,7 +162,7 @@ const input = 'mt-1.5 w-full rounded-xl border-[1.5px] border-ink/20 bg-white/70
         name: val('card_name') || val('full_name').split(' ')[0] || '',
         accent: color?.dataset.hex ?? '#38bdf8',
         role: r.length ? ROLE_CODE[r[0]] : '',
-        rows: [['Peran', r.join(', ')], ['Bidang', val('field')], ['Pengalaman', val('experience')], ['Kota', val('city')]],
+        rows: [['Minat', r.join(', ')], ['Bidang', val('field')], ['Pengalaman', val('experience')], ['Kota', val('city')]],
       },
     }));
   }
@@ -184,7 +184,7 @@ const input = 'mt-1.5 w-full rounded-xl border-[1.5px] border-ink/20 bg-white/70
     if (missing.length) return fail('Lengkapi dulu semua kolom yang wajib, ya.');
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail('Format email belum benar.');
     if (wa.replace(/\D/g, '').length < 9) return fail('Nomor WhatsApp belum benar.');
-    if (!roles().length) return fail('Pilih minimal satu peran.');
+    if (!roles().length) return fail('Pilih minimal satu minat.');
     if (!(form.elements.namedItem('consent') as HTMLInputElement).checked) return fail('Centang persetujuan data dulu, ya.');
 
     const payload = {
