@@ -1,0 +1,10 @@
+---
+interface Props { class?: string }
+const { class: cls = '' } = Astro.props;
+---
+<span class={`inline-flex items-center gap-2 font-bold lowercase tracking-[-0.03em] ${cls}`}>
+  <svg viewBox="0 0 24 24" fill="currentColor" class="size-[1.05em]" aria-hidden="true">
+    <rect x="3" y="13" width="4.5" height="8" rx="1" /><rect x="9.75" y="8" width="4.5" height="13" rx="1" /><rect x="16.5" y="3" width="4.5" height="18" rx="1" />
+  </svg>
+  digitalbar
+</span>

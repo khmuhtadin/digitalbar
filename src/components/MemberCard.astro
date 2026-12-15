@@ -1,0 +1,167 @@
+---
+// Kartu contoh interaktif: miring mengikuti kursor, kilap foil, ketuk untuk membalik,
+// dan bisa ganti tier lewat tombol [data-tier-switch].
+import Logo from './Logo.astro';
+import { TIERS, SITE } from '../lib/site';
+interface Props { tier?: string; name?: string; no?: number }
+const { tier = 'diamond', name = 'Kamu', no = 1 } = Astro.props;
+---
+<div class="mcard-scene [perspective:1400px]" data-tiers={JSON.stringify(TIERS)} data-tier={tier} data-name={name} data-no={no} data-code={SITE.code} data-url={SITE.url}>
+  <div class="mcard relative h-[540px] w-[340px] cursor-pointer [transform-style:preserve-3d]" role="button" tabindex="0" aria-label="Kartu member contoh. Tekan untuk membalik.">
+    <!-- Depan -->
+    <div class="face paper absolute inset-0 overflow-hidden rounded-[22px] [backface-visibility:hidden]">
+      <div class="flex items-center justify-between px-[22px] pb-3.5 pt-5">
+        <Logo class="text-base" />
+        <span class="m-no font-mono text-[13px] tracking-[0.04em] text-muted"></span>
+      </div>
+      <div class="relative mx-[18px] h-[250px] overflow-hidden rounded-2xl bg-[#0d0f14]">
+        <canvas class="m-art pixel block size-full"></canvas>
+        <span class="m-tag absolute bottom-2.5 left-3 rounded-full border border-white/25 px-2 py-1 font-mono text-[10px] tracking-[0.18em] text-white/75"></span>
+      </div>
+      <div class="m-name mx-[22px] mt-[18px] overflow-hidden whitespace-nowrap text-[42px] font-bold leading-[1.02] tracking-[-0.03em]"></div>
+      <div class="mx-[22px] mt-2 flex items-center gap-2 text-xs font-medium uppercase tracking-[0.26em] text-muted">
+        <i class="m-dot size-2 rounded-full"></i><span class="m-tier"></span>
+      </div>
+      <div class="m-stamps mx-4 mt-3.5 flex h-[84px] items-center"></div>
+      <div class="absolute inset-x-[18px] bottom-[18px] flex h-[34px] items-stretch overflow-hidden rounded-md border-[1.5px] border-ink font-mono text-xs">
+        <b class="m-code flex items-center px-3 font-semibold tracking-[0.06em]"></b>
+        <div class="hatch w-[26px] border-x-[1.5px] border-ink text-ink"></div>
+        <span class="m-date flex items-center px-3"></span>
+      </div>
+      <div class="m-shine pointer-events-none absolute inset-0 rounded-[22px]"></div>
+      <div class="m-glare pointer-events-none absolute inset-0 rounded-[22px]"></div>
+    </div>
+    <!-- Belakang -->
+    <div class="face paper absolute inset-0 overflow-hidden rounded-[22px] [backface-visibility:hidden] [transform:rotateY(180deg)]">
+      <div class="flex items-center justify-between px-[22px] pb-3.5 pt-5">
+        <Logo class="text-base" />
+        <span class="m-no font-mono text-[13px] tracking-[0.04em] text-muted"></span>
+      </div>
+      <div class="mx-[22px] mt-1.5 text-[11px] uppercase tracking-[0.3em] text-muted">Member Card</div>
+      <div class="m-qr mx-auto mt-3.5 size-[164px] rounded-[14px] border-[1.5px] border-ink bg-white p-3"></div>
+      <div class="m-code mt-3 text-center font-mono text-[15px] font-semibold tracking-[0.12em]"></div>
+      <div class="mt-2 flex justify-center">
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-ink px-2.5 py-1 text-[11px] uppercase tracking-[0.14em] text-paper">✓ Member terverifikasi</span>
+      </div>
+      <div class="m-rows mx-[22px] mt-3.5 border-t-[1.5px] border-ink text-[12.5px]"></div>
+      <p class="absolute inset-x-[22px] bottom-[18px] text-center text-[10.5px] leading-snug text-muted">Ini kartu contoh. Kartu aslimu punya QR<br />yang mengarah ke halaman verifikasi.</p>
+      <div class="m-glare pointer-events-none absolute inset-0 rounded-[22px]"></div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .mcard {
+    --rx: 0deg; --ry: 0deg; --flip: 0deg; --px: 50%; --py: 50%; --glare: 0;
+    transform: rotateX(var(--rx)) rotateY(calc(var(--ry) + var(--flip)));
+    transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .mcard.tracking { transition: transform 0.08s linear; }
+  .m-shine {
+    opacity: calc(var(--shine-op, 0) * (0.18 + var(--glare) * 0.82));
+    mix-blend-mode: color-dodge;
+    transition: opacity 0.3s;
+    background: var(--foil);
+    background-size: 220% 220%;
+    background-position: var(--px) var(--py);
+    mask-image: radial-gradient(circle at var(--px) var(--py), #000 0%, rgba(0, 0, 0, 0.25) 55%, rgba(0, 0, 0, 0.1) 100%);
+  }
+  .m-glare {
+    opacity: var(--glare);
+    background: radial-gradient(circle at var(--px) var(--py), rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 45%);
+    mix-blend-mode: soft-light;
+    transition: opacity 0.3s;
+  }
+  .face { box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.7), inset 0 0 0 1px rgba(255, 255, 255, 0.06); }
+  :global(.m-rows > div) { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px dashed rgba(0, 0, 0, 0.25); }
+  :global(.m-rows > div > span:first-child) { color: #6b6a66; letter-spacing: 0.08em; text-transform: uppercase; font-size: 10.5px; padding-top: 2px; }
+  :global(.m-rows > div > span:last-child) { font-weight: 500; text-align: right; }
+  :global(.m-stamps svg) { width: 82px; height: 82px; flex: none; margin-right: -14px; mix-blend-mode: multiply; }
+  :global(.m-qr svg) { width: 100%; height: 100%; display: block; }
+  @media (prefers-reduced-motion: reduce) { .mcard { transition: none; } }
+</style>
+
+<script>
+  import qrcode from 'qrcode-generator';
+  import { drawGem } from '../lib/gem';
+  import type { Tier } from '../lib/site';
+
+  const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+  let sid = 0;
+  function stamp(top: string, center: string, bottom: string, color: string, rot = 0, dash = false) {
+    sid += 1;
+    const id = `mc${sid}`, cs = center.length > 3 ? 15 : 22;
+    return `<svg viewBox="0 0 100 100" style="transform:rotate(${rot}deg);opacity:.9"><defs><path id="${id}t" d="M 18 50 A 32 32 0 0 1 82 50"/><path id="${id}b" d="M 12 50 A 38 38 0 0 0 88 50"/></defs>` +
+      `<circle cx="50" cy="50" r="46" fill="none" stroke="${color}" stroke-width="2.5"/><circle cx="50" cy="50" r="40" fill="none" stroke="${color}" stroke-width="1"${dash ? ' stroke-dasharray="2 2.5"' : ''}/>` +
+      `<text font-family="Space Grotesk, sans-serif" font-size="9" font-weight="700" letter-spacing="1.6" fill="${color}" text-anchor="middle"><textPath href="#${id}t" startOffset="50%">${esc(top)}</textPath></text>` +
+      `<text font-family="Space Grotesk, sans-serif" font-size="8.5" font-weight="700" letter-spacing="1.4" fill="${color}" text-anchor="middle"><textPath href="#${id}b" startOffset="50%">${esc(bottom)}</textPath></text>` +
+      `<text x="50" y="${50 + cs * 0.36}" font-family="JetBrains Mono, monospace" font-size="${cs}" font-weight="600" fill="${color}" text-anchor="middle">${esc(center)}</text></svg>`;
+  }
+
+  const MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MEI', 'JUN', 'JUL', 'AGU', 'SEP', 'OKT', 'NOV', 'DES'];
+  const SAMPLE_NO: Record<string, number> = { diamond: 1, ruby: 42, sapphire: 121, emerald: 321, quartz: 812 };
+
+  document.querySelectorAll<HTMLElement>('.mcard-scene').forEach((scene) => {
+    const tiers: Tier[] = JSON.parse(scene.dataset.tiers!);
+    const card = scene.querySelector<HTMLElement>('.mcard')!;
+    const all = <T extends Element>(sel: string) => scene.querySelectorAll<T>(sel);
+    const one = <T extends Element>(sel: string) => scene.querySelector<T>(sel)!;
+    const now = new Date();
+    const quarter = `Q${Math.floor(now.getMonth() / 3) + 1}`;
+
+    const qr = qrcode(0, 'M');
+    qr.addData(scene.dataset.url!);
+    qr.make();
+    one('.m-qr').innerHTML = qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+
+    function render(key: string) {
+      const T = tiers.find((t) => t.key === key) ?? tiers[0];
+      const no = SAMPLE_NO[T.key] ?? Number(scene.dataset.no);
+      const code = `${scene.dataset.code}-${String(no).padStart(4, '0')}`;
+      scene.dataset.tier = T.key;
+      card.style.setProperty('--foil', T.foil);
+      card.style.setProperty('--shine-op', String(T.shine));
+      all<HTMLElement>('.m-no').forEach((el) => (el.textContent = `No. ${String(no).padStart(4, '0')}`));
+      all<HTMLElement>('.m-code').forEach((el) => (el.textContent = code));
+      one<HTMLElement>('.m-name').textContent = scene.dataset.name!;
+      one<HTMLElement>('.m-dot').style.background = T.color;
+      one<HTMLElement>('.m-tier').textContent = T.glyph ? `${T.name} · ${T.rarity}` : `${T.name} · ${T.rarity} · ${now.getFullYear()} ${quarter}`;
+      one<HTMLElement>('.m-tag').textContent = `${T.rarity.toUpperCase()} · ${T.glyph ? 'NO. ' + T.range : 'COHORT ' + now.getFullYear() + ' ' + quarter}`;
+      one<HTMLElement>('.m-date').textContent = now.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+      one<HTMLElement>('.m-stamps').innerHTML =
+        (T.glyph ? stamp(T.name.toUpperCase(), T.glyph, T.rarity.toUpperCase(), T.ink, -8) : stamp('COHORT', quarter, String(now.getFullYear()), '#55534e', -8, true)) +
+        stamp('JOINED', MONTHS[now.getMonth()], String(now.getFullYear()), '#2b2b2f', 6) +
+        stamp('ROLE', 'SEEK', 'MEMBER', '#38bdf8', -4, true);
+      one<HTMLElement>('.m-rows').innerHTML = [['Tier', `${T.name} · ${T.rarity}`], ['Peran', 'Pencari kerja'], ['Bidang', 'Software Engineering'], ['Kota', 'Pontianak']]
+        .map(([a, b]) => `<div><span>${esc(a)}</span><span>${esc(b)}</span></div>`).join('');
+      drawGem(one<HTMLCanvasElement>('.m-art'), { tier: T.key, pal: T.pal, seed: code });
+      document.querySelectorAll<HTMLElement>('[data-tier-switch]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tierSwitch === T.key)));
+    }
+    render(scene.dataset.tier!);
+
+    // Miring + kilap
+    const setTilt = (x: number, y: number) => {
+      const r = card.getBoundingClientRect();
+      const px = Math.min(1, Math.max(0, (x - r.left) / r.width)), py = Math.min(1, Math.max(0, (y - r.top) / r.height));
+      card.style.setProperty('--ry', `${(px - 0.5) * 22}deg`);
+      card.style.setProperty('--rx', `${(0.5 - py) * 22}deg`);
+      card.style.setProperty('--px', `${px * 100}%`);
+      card.style.setProperty('--py', `${py * 100}%`);
+      card.style.setProperty('--glare', '1');
+    };
+    const reset = () => {
+      card.classList.remove('tracking');
+      card.style.setProperty('--rx', '0deg'); card.style.setProperty('--ry', '0deg'); card.style.setProperty('--glare', '0');
+    };
+    card.addEventListener('pointermove', (e) => { card.classList.add('tracking'); setTilt(e.clientX, e.clientY); });
+    card.addEventListener('pointerleave', reset);
+    let flipped = false;
+    const flip = () => { flipped = !flipped; card.classList.remove('tracking'); card.style.setProperty('--flip', flipped ? '180deg' : '0deg'); };
+    card.addEventListener('click', flip);
+    card.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
+
+    document.querySelectorAll<HTMLElement>('[data-tier-switch]').forEach((b) =>
+      b.addEventListener('click', () => { if (flipped) flip(); render(b.dataset.tierSwitch!); }),
+    );
+  });
+</script>

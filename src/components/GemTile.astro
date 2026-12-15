@@ -1,0 +1,28 @@
+---
+// Kartu tier kecil dengan gambar permata pixel.
+import type { Tier } from '../lib/site';
+interface Props { tier: Tier }
+const { tier } = Astro.props;
+---
+<article class="paper flex flex-col overflow-hidden rounded-[18px] p-3">
+  <div class="relative aspect-[152/125] overflow-hidden rounded-xl bg-[#0d0f14]">
+    <canvas class="gem-canvas pixel block size-full" data-tier={tier.key} data-pal={JSON.stringify(tier.pal)}></canvas>
+    <span class="absolute bottom-2 left-2.5 rounded-full border border-white/25 px-2 py-0.5 font-mono text-[9.5px] tracking-[0.18em] text-white/75">NO. {tier.range}</span>
+  </div>
+  <div class="flex items-baseline justify-between px-1.5 pt-3.5">
+    <h3 class="text-2xl font-bold tracking-[-0.03em]">{tier.name}</h3>
+    <span class="font-mono text-lg" style={`color:${tier.ink}`}>{tier.glyph ?? '◇'}</span>
+  </div>
+  <div class="flex items-center gap-2 px-1.5 pt-1 text-[11px] font-medium uppercase tracking-[0.24em] text-muted">
+    <i class="size-2 rounded-full" style={`background:${tier.color}`}></i>{tier.rarity}
+  </div>
+  <p class="px-1.5 pb-1.5 pt-3 text-sm leading-relaxed text-ink/75">{tier.blurb}</p>
+</article>
+
+<script>
+  import { drawGem } from '../lib/gem';
+  import type { TierKey } from '../lib/site';
+  document.querySelectorAll<HTMLCanvasElement>('canvas.gem-canvas').forEach((cv) => {
+    drawGem(cv, { tier: cv.dataset.tier as TierKey, pal: JSON.parse(cv.dataset.pal!), seed: 'tile-' + cv.dataset.tier });
+  });
+</script>

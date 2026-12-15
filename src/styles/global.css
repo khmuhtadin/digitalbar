@@ -1,0 +1,74 @@
+@import "tailwindcss";
+@import "@fontsource/space-grotesk/400.css";
+@import "@fontsource/space-grotesk/500.css";
+@import "@fontsource/space-grotesk/700.css";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/600.css";
+
+@theme {
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-paper: #efece4;
+  --color-paper-2: #e4e0d5;
+  --color-ink: #15161a;
+  --color-muted: #6b6a66;
+  --color-night: #0b0c11;
+  --color-night-2: #1d1f2a;
+  --color-bone: #e9e7e1;
+  --color-diamond: #6fa8f5;
+  --color-ruby: #e0314f;
+  --color-sapphire: #2f6bff;
+  --color-emerald: #1fbf6a;
+  --color-quartz: #8b7cf6;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-night text-bone font-sans antialiased;
+    background-image: radial-gradient(1200px 700px at 50% -10%, #1d1f2a 0%, #0b0c11 60%, #07080b 100%);
+    background-attachment: fixed;
+  }
+  ::selection { background: #efece4; color: #15161a; }
+}
+
+@layer components {
+  /* Permukaan kertas dengan bintik halus, seperti kartu. */
+  .paper {
+    @apply relative bg-paper text-ink;
+    box-shadow: 0 30px 60px -24px rgba(0, 0, 0, 0.7), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  }
+  .paper::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0.35;
+    background-image: radial-gradient(rgba(0, 0, 0, 0.08) 1px, transparent 1px);
+    background-size: 3px 3px;
+  }
+  .paper > * { position: relative; }
+
+  .hatch {
+    background: repeating-linear-gradient(45deg, currentColor 0 1.5px, transparent 1.5px 4px);
+  }
+  .stamp { mix-blend-mode: multiply; }
+  .pixel { image-rendering: pixelated; }
+}
+
+@utility pill {
+  @apply inline-flex items-center gap-2 rounded-full border px-3 py-1 font-mono text-[11px] uppercase tracking-[0.18em];
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition;
+}
+@utility btn-light {
+  @apply btn bg-paper text-ink hover:bg-white;
+}
+@utility btn-ghost {
+  @apply btn border border-white/15 bg-white/5 text-bone hover:bg-white/10;
+}
+@utility btn-ink {
+  @apply btn bg-ink text-paper hover:bg-black;
+}
