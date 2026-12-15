@@ -8,10 +8,11 @@ padding: 32px 16px; color: #e9e7e1; font-family: 'Space Grotesk', system-ui, san
 background: radial-gradient(1200px 700px at 50% 30%, #1d1f2a 0%, #0b0c11 60%, #07080b 100%);
 }
 .scene { position: relative; perspective: 1400px; }
-.flipbtn { position: absolute; right: -18px; top: 50%; z-index: 5; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 999px; cursor: pointer; background: #15161a; color: #efece4; border: 1.5px solid rgba(239,236,228,.25); box-shadow: 0 10px 24px -8px rgba(0,0,0,.6); opacity: 0; transform: translateY(-50%) scale(.8); pointer-events: none; transition: opacity .25s, transform .25s; }
-.flipbtn svg { width: 18px; height: 18px; }
+.flipbtn { position: absolute; right: 12px; top: 50%; z-index: 5; display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px 0 10px; border-radius: 999px; cursor: pointer; font: 600 12px/1 'Space Grotesk', sans-serif; letter-spacing: .02em; background: rgba(21,22,26,.55); color: #efece4; border: 1px solid rgba(239,236,228,.22); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: 0 8px 20px -8px rgba(0,0,0,.5); opacity: 0; transform: translateY(-50%) scale(.9); pointer-events: none; transition: opacity .25s, transform .25s, background .2s; }
+.flipbtn svg { width: 14px; height: 14px; }
+.flipbtn:hover { background: rgba(21,22,26,.8); }
 .flipbtn.show { opacity: 1; transform: translateY(-50%) scale(1); pointer-events: auto; }
-@media (hover: none) { .flipbtn { opacity: 1; transform: translateY(-50%) scale(1); pointer-events: auto; right: 10px; } }
+@media (hover: none) { .flipbtn { opacity: 1; transform: translateY(-50%) scale(1); pointer-events: auto; } }
 .invite { width: 340px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.1); border-radius: 18px; padding: 16px; }
 .invite h2 { font-size: 15px; font-weight: 700; letter-spacing: -.01em; }
 .invite p { margin-top: 4px; font-size: 12.5px; color: rgba(233,231,225,.6); line-height: 1.45; }
