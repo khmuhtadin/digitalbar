@@ -161,9 +161,51 @@ const input = 'mt-1.5 w-full rounded-xl border-[1.5px] border-ink/20 bg-white/70
   const scene = document.querySelector<HTMLElement>('.mcard-scene')!;
   const ROLE_CODE: Record<string, string> = { 'Networking & belajar': 'NET', 'Berbagi & bikin konten': 'MAKE', 'Bangun produk / bisnis': 'BUILD', 'Jualan / marketplace': 'SELL', 'Pencari kerja': 'SEEK', 'Rekruter / HR': 'HIRE', 'Freelance / cari proyek': 'FREE' };
 
-  // Isi "Diajak oleh" dari ?ref=
+  // Draf disimpan di browser, jadi isian tidak hilang saat halaman di-refresh atau koneksi putus.
+  const DRAFT_KEY = 'digitalbar:daftar';
+  const SKIP = new Set(['website']);
+  function saveDraft() {
+    const data: Record<string, string | string[] | boolean> = {};
+    for (const el of form.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input[name], select[name]')) {
+      if (SKIP.has(el.name)) continue;
+      if (el instanceof HTMLInputElement && el.type === 'checkbox') {
+        if (el.name === 'roles') data.roles = [...((data.roles as string[]) ?? []), ...(el.checked ? [el.value] : [])];
+        else data[el.name] = el.checked;
+      } else if (el instanceof HTMLInputElement && el.type === 'radio') {
+        if (el.checked) data[el.name] = el.value;
+      } else data[el.name] = el.value;
+    }
+    try { localStorage.setItem(DRAFT_KEY, JSON.stringify(data)); } catch { /* mode privat / penyimpanan penuh */ }
+  }
+  function loadDraft() {
+    let data: Record<string, unknown> | null = null;
+    try { data = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null'); } catch { data = null; }
+    if (!data) return false;
+    for (const el of form.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input[name], select[name]')) {
+      if (SKIP.has(el.name) || !(el.name in data)) continue;
+      const v = data[el.name];
+      if (el instanceof HTMLInputElement && el.type === 'checkbox') el.checked = el.name === 'roles' ? (v as string[]).includes(el.value) : Boolean(v);
+      else if (el instanceof HTMLInputElement && el.type === 'radio') el.checked = el.value === v;
+      else if (typeof v === 'string') el.value = v;
+    }
+    return true;
+  }
+  const clearDraft = () => { try { localStorage.removeItem(DRAFT_KEY); } catch { /* abaikan */ } };
+  const restored = loadDraft();
+
+  // Isi "Diajak oleh" dari ?ref= (kalau belum diisi)
   const ref = new URLSearchParams(location.search).get('ref') ?? '';
-  if (ref) (form.elements.namedItem('referred_by') as HTMLInputElement).value = ref.slice(0, 40);
+  const refInput = form.elements.namedItem('referred_by') as HTMLInputElement;
+  if (ref && !refInput.value) refInput.value = ref.slice(0, 40);
+  form.addEventListener('input', saveDraft);
+  form.addEventListener('change', saveDraft);
+  if (restored) {
+    const note = document.createElement('p');
+    note.className = 'rounded-xl bg-ink/5 px-4 py-3 text-sm text-ink/70';
+    note.innerHTML = 'Isian sebelumnya dipulihkan. <button type="button" class="underline">Kosongkan form</button>';
+    note.querySelector('button')!.addEventListener('click', () => { clearDraft(); form.reset(); note.remove(); preview(); });
+    form.prepend(note);
+  }
 
   const val = (n: string) => ((form.elements.namedItem(n) as HTMLInputElement | null)?.value ?? '').trim();
   const roles = () => [...form.querySelectorAll<HTMLInputElement>('input[name=roles]:checked')].map((i) => i.value);
@@ -214,6 +256,7 @@ const input = 'mt-1.5 w-full rounded-xl border-[1.5px] border-ink/20 bg-white/70
     try {
       const res = await fetch(SITE.webhookUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
       if (!res.ok) throw new Error(String(res.status));
+      clearDraft();
       form.classList.add('hidden');
       done.classList.remove('hidden');
       done.scrollIntoView({ block: 'center', behavior: 'smooth' });
