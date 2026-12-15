@@ -108,7 +108,7 @@ export function drawGem(cv: HTMLCanvasElement, opts: { tier: TierKey; pal: strin
   const isGem = (x: number, y: number) => x >= 0 && y >= 0 && x < W && y < H && gd[(y * W + x) * 4 + 3] > 110;
 
   const bgDark = hex('#0b0c10'), bgTint = mix(bgDark, pal[1], 0.35), glowCol = mix(bgTint, pal[2], 0.45);
-  const rays = opts.tier === 'diamond' || opts.tier === 'ruby', rayOff = R() * 6.28, nRays = 6 + Math.floor(R() * 4);
+  const rays = opts.tier === 'ruby' || opts.tier === 'emerald', rayOff = R() * 6.28, nRays = 6 + Math.floor(R() * 4);
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
     const i4 = (y * W + x) * 4, th = (BAYER[(y % 4) * 4 + (x % 4)] + 0.5) / 16;
     let col: RGB;

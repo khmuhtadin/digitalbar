@@ -4,7 +4,7 @@
 import Logo from './Logo.astro';
 import { TIERS, SITE } from '../lib/site';
 interface Props { tier?: string; name?: string; no?: number }
-const { tier = 'diamond', name = 'Kamu', no = 1 } = Astro.props;
+const { tier = 'ruby', name = 'Kamu', no = 1 } = Astro.props;
 ---
 <div class="mcard-scene [perspective:1400px]" data-tiers={JSON.stringify(TIERS)} data-tier={tier} data-name={name} data-no={no} data-code={SITE.code} data-url={SITE.url}>
   <div class="mcard relative h-[540px] w-[340px] cursor-pointer [transform-style:preserve-3d]" role="button" tabindex="0" aria-label="Kartu member contoh. Tekan untuk membalik.">
@@ -99,7 +99,7 @@ const { tier = 'diamond', name = 'Kamu', no = 1 } = Astro.props;
   }
 
   const MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MEI', 'JUN', 'JUL', 'AGU', 'SEP', 'OKT', 'NOV', 'DES'];
-  const SAMPLE_NO: Record<string, number> = { diamond: 1, ruby: 42, sapphire: 121, emerald: 321, quartz: 812 };
+  const SAMPLE_NO: Record<string, number> = { ruby: 1, emerald: 42, diamond: 121, sapphire: 321, quartz: 812 };
 
   document.querySelectorAll<HTMLElement>('.mcard-scene').forEach((scene) => {
     const tiers: Tier[] = JSON.parse(scene.dataset.tiers!);

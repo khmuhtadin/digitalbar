@@ -29,7 +29,8 @@ const stamps = [
 const faqs = [
   { q: 'Apakah gratis?', a: 'Ya. Bergabung dan mendapatkan kartu member tidak dipungut biaya.' },
   { q: 'Kenapa nomornya diberikan setelah konfirmasi email?', a: 'Supaya nomor awal tidak habis dipakai pendaftaran asal-asalan. Siapa yang lebih dulu mengonfirmasi, dia yang dapat nomor lebih kecil.' },
-  { q: 'Bagaimana tier ditentukan?', a: 'Otomatis dari nomor member. No. 001–010 Diamond, 011–050 Ruby, 051–150 Sapphire, 151–500 Emerald, dan setelahnya Quartz dengan stempel cohort per kuartal.' },
+  { q: 'Kenapa Ruby di atas Diamond?', a: 'Urutannya mengikuti kelangkaan nyata. Ruby berkualitas adalah batu mulia paling langka dan per karatnya bisa lebih mahal dari diamond. Emerald berkualitas juga lebih langka dari diamond, sedangkan diamond paling mahal di pasaran tapi lebih banyak ditemukan.' },
+  { q: 'Bagaimana tier ditentukan?', a: 'Otomatis dari nomor member. No. 001–010 Ruby, 011–050 Emerald, 051–150 Diamond, 151–500 Sapphire, dan setelahnya Quartz dengan stempel cohort per kuartal.' },
   { q: 'Apakah email dan nomor WhatsApp saya ikut tampil di kartu?', a: 'Tidak. Halaman kartu hanya menampilkan nama panggilan, nomor, tier, peran, bidang, pengalaman, dan kota. Data kontak hanya dipakai pengurus komunitas.' },
   { q: 'Saya kehilangan link kartu. Bagaimana?', a: 'Daftar ulang dengan email yang sama. Kami akan mengirim ulang link kartumu tanpa membuat nomor baru.' },
 ];
@@ -55,7 +56,7 @@ const faqs = [
       <div>
         <span class="pill border-white/20 text-bone/70"><span class="size-1.5 rounded-full bg-emerald"></span>Pendaftaran member dibuka</span>
         <h1 class="mt-6 text-[clamp(2.6rem,6vw,4.6rem)] font-bold leading-[0.98] tracking-[-0.04em]">
-          Masuk lebih awal.<br />Dapat kartu yang<br /><span class="bg-gradient-to-r from-diamond via-[#c49aff] to-ruby bg-clip-text text-transparent">makin langka.</span>
+          Masuk lebih awal.<br />Dapat kartu yang<br /><span class="bg-gradient-to-r from-ruby via-[#f59e8b] to-emerald bg-clip-text text-transparent">makin langka.</span>
         </h1>
         <p class="mt-6 max-w-xl text-lg leading-relaxed text-bone/65">{SITE.tagline} Setiap member dapat kartu digital bernomor urut. Makin awal bergabung, makin tinggi tiernya.</p>
         <div class="mt-8 flex flex-wrap gap-3">
@@ -75,7 +76,7 @@ const faqs = [
       </div>
       <div class="flex flex-col items-center gap-4 justify-self-center">
         <div class="origin-top scale-[0.86] sm:scale-100 max-sm:-mb-[76px]">
-          <MemberCard tier="diamond" name="Kamu" />
+          <MemberCard tier="ruby" name="Kamu" />
         </div>
         <p class="text-xs text-bone/40">Gerakkan kursor di atas kartu · ketuk untuk membalik</p>
       </div>
@@ -84,7 +85,7 @@ const faqs = [
     <!-- Strip -->
     <div class="border-y border-white/5 bg-white/[0.02]">
       <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-8 gap-y-3 px-5 py-5 font-mono text-[11px] uppercase tracking-[0.2em] text-bone/45">
-        <span>✦ Diamond 001–010</span><span>◆ Ruby 011–050</span><span>● Sapphire 051–150</span><span>▲ Emerald 151–500</span><span>◇ Quartz 501+</span>
+        <span>✦ Ruby 001–010</span><span>◆ Emerald 011–050</span><span>● Diamond 051–150</span><span>▲ Sapphire 151–500</span><span>◇ Quartz 501+</span>
       </div>
     </div>
 
@@ -182,9 +183,9 @@ const faqs = [
     <!-- CTA -->
     <section class="mx-auto max-w-6xl px-5 pb-24">
       <div class="paper relative overflow-hidden rounded-[28px] px-8 py-14 text-center md:py-20">
-        <Stamp top="DIAMOND" center="✦" bottom="LEGENDARY" color="#3567b0" rot={-12} size={120} class="absolute -left-4 -top-4 opacity-80 max-md:hidden" />
+        <Stamp top="RUBY" center="✦" bottom="LEGENDARY" color="#b01e3c" rot={-12} size={120} class="absolute -left-4 -top-4 opacity-80 max-md:hidden" />
         <Stamp top="JOINED" center={['JAN','FEB','MAR','APR','MEI','JUN','JUL','AGU','SEP','OKT','NOV','DES'][new Date().getMonth()]} bottom={String(new Date().getFullYear())} color="#2b2b2f" rot={9} size={110} class="absolute -bottom-3 -right-3 opacity-80 max-md:hidden" />
-        <p class="font-mono text-xs uppercase tracking-[0.24em] text-muted">Slot Diamond hanya 10</p>
+        <p class="font-mono text-xs uppercase tracking-[0.24em] text-muted">Slot Ruby hanya 10</p>
         <h2 class="mx-auto mt-4 max-w-2xl text-4xl font-bold tracking-[-0.04em] md:text-6xl">Ambil nomormu sebelum tiernya tertutup.</h2>
         <a href={SITE.formUrl} class="btn-ink mt-9 !px-7 !py-4 text-base">Daftar sekarang →</a>
         <p class="mt-4 text-sm text-muted">Gratis · kurang dari 2 menit · kartu langsung jadi setelah konfirmasi email</p>
