@@ -23,7 +23,7 @@
 }
 
 @layer base {
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; overflow-x: clip; }
   body {
     @apply bg-night text-bone font-sans antialiased;
     background-image: radial-gradient(1200px 700px at 50% -10%, #1d1f2a 0%, #0b0c11 60%, #07080b 100%);
