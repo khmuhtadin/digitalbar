@@ -201,8 +201,8 @@ const input = 'mt-1.5 w-full rounded-xl border-[1.5px] border-ink/20 bg-white/70
   if (ref && !refInput.value) refInput.value = ref.slice(0, 40);
   if (ref) {
     const badge = document.createElement('p');
-    badge.className = 'inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-sm text-bone/75';
-    badge.textContent = `🙌 Kamu diajak oleh ${ref.slice(0, 40).toUpperCase()}`;
+    badge.className = 'mt-4 inline-flex items-center gap-2 rounded-full border border-white/15 px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-bone/70';
+    badge.textContent = `Diajak oleh ${ref.slice(0, 40).toUpperCase()}`;
     document.querySelector('h1')?.after(badge);
     badge.style.marginTop = '0.9rem';
   }

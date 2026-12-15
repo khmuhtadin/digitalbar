@@ -99,16 +99,20 @@ padding: 9px 14px; border-radius: 999px; cursor: pointer; transition: background
 .toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); background: #e9e7e1; color: #111; font-size: 13px; padding: 8px 14px; border-radius: 999px; opacity: 0; transition: opacity .3s; pointer-events: none; }
 .toast.show { opacity: 1; }
 @media (max-width: 380px) { .scene { transform: scale(.9); } }
-.welcome { max-width: 380px; text-align: center; padding: 14px 18px; border-radius: 16px; background: rgba(52,211,153,.1); border: 1px solid rgba(52,211,153,.35); }
-.welcome b { display: block; font-size: 17px; margin-bottom: 2px; }
-.welcome span { display: block; font-size: 13px; color: rgba(233,231,225,.7); }
 body.missing { justify-content: center; text-align: center; }
 .missing-box { max-width: 340px; }
 .missing-ico { font-size: 44px; }
 .missing-box h1 { font-size: 22px; margin: 12px 0 8px; }
 .missing-box p { opacity: .6; font-size: 14px; line-height: 1.5; margin-bottom: 22px; }
 .missing-box a { display: inline-block; background: #e9e7e1; color: #0b0c11; padding: 12px 22px; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: 14px; }
-.welcome .btn-wa { display: inline-block; margin-top: 12px; padding: 9px 16px; border-radius: 999px; background: #25d366; color: #07240f; font-size: 13px; font-weight: 700; text-decoration: none; }
-.welcome .btn-wa:hover { background: #3ee07a; }
-.actions .act-wa { font-size: 13px; color: #e9e7e1; background: rgba(37,211,102,.12); border: 1px solid rgba(37,211,102,.4); padding: 9px 14px; border-radius: 999px; text-decoration: none; transition: background .2s; }
-.actions .act-wa:hover { background: rgba(37,211,102,.22); }
+.welcome { max-width: 420px; text-align: center; margin-bottom: 6px; }
+.w-eyebrow { display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: rgba(233,231,225,.5); }
+.w-eyebrow i { position: relative; width: 40px; height: 1px; background: rgba(233,231,225,.25); }
+.w-eyebrow i::after { content: ""; position: absolute; left: 50%; top: -3px; width: 7px; height: 7px; margin-left: -3.5px; border-radius: 50%; border: 1px solid rgba(233,231,225,.5); background: #0b0c11; }
+.welcome h1 { margin-top: 14px; font-size: clamp(28px, 6vw, 36px); line-height: 1.05; font-weight: 700; letter-spacing: -.035em; color: #e9e7e1; }
+.welcome .grad { background: linear-gradient(90deg, #e0314f, #f59e8b, #1fbf6a); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.w-sub { margin: 12px auto 0; max-width: 340px; font-size: 14px; line-height: 1.55; color: rgba(233,231,225,.6); }
+.btn-light { display: inline-flex; align-items: center; justify-content: center; gap: 8px; margin-top: 18px; padding: 12px 20px; border-radius: 999px; background: #efece4; color: #15161a; font-size: 14px; font-weight: 600; text-decoration: none; transition: background .2s; }
+.btn-light:hover { background: #fff; }
+.actions .act-wa { font: inherit; font-size: 13px; color: #e9e7e1; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); padding: 9px 14px; border-radius: 999px; text-decoration: none; transition: background .2s; }
+.actions .act-wa:hover { background: rgba(255,255,255,.14); }

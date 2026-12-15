@@ -9,7 +9,7 @@ if (!D || !D.member_code) {
 }
 if (/[?&]baru=1/.test(location.search)) {
   var wb = document.getElementById('welcome');
-  if (wb) wb.hidden = false;
+  if (wb) { wb.hidden = false; var wc = document.getElementById('welcomeCode'); if (wc) wc.textContent = 'Terverifikasi · ' + D.member_code; }
   try { history.replaceState(null, '', location.pathname + '?id=' + encodeURIComponent(D.token)); } catch (e) {}
 }
 var ACCENTS = { 'Ungu Nebula': '#8b7cf6', 'Biru Samudra': '#38bdf8', 'Hijau Aurora': '#34d399', 'Oranye Senja': '#fb923c' };
