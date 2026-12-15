@@ -3,6 +3,11 @@
 //   POST /api/daftar        -> n8n /webhook/daftar-member-web
 //   GET  /api/konfirmasi?t= -> n8n /webhook/konfirmasi-member  (JSON)
 //   GET  /kartu?id=         -> halaman kartu + data dari n8n /webhook/kartu (disisipkan di server)
+//   GET  /join-komunitas    -> grup WhatsApp komunitas (ubah tautannya di REDIRECTS)
+
+const REDIRECTS = {
+  '/join-komunitas': 'https://chat.whatsapp.com/DVZlZANj5yNDHrhzqzpGFZ',
+};
 
 const json = (data, status = 200) =>
   new Response(JSON.stringify(data), { status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' } });
@@ -19,6 +24,9 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
+    const to = REDIRECTS[url.pathname.replace(/\/$/, '')];
+    if (to) return new Response(null, { status: 302, headers: { Location: to, 'Cache-Control': 'no-store' } });
+
     const n8n = (env.N8N_WEBHOOK_BASE || 'https://n8n.atlr.dev/webhook').replace(/\/$/, '');
 
     if (url.pathname === '/api/daftar') {
