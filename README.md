@@ -12,7 +12,7 @@ npm run build    # hasil di dist/
 
 ## Deploy otomatis (Cloudflare Workers Builds)
 
-Situs ini jalan sebagai Worker `digitalbar` (static assets, config di `wrangler.jsonc`) dengan custom domain `digitalbar.khaisa.studio`.
+Situs ini jalan sebagai Worker `digitalbar` (static assets, config di `wrangler.jsonc`) dengan custom domain `digitalbar.atlr.dev`.
 
 Repo ini sudah tersambung ke Workers Builds, jadi setiap push ke `main` otomatis di-build (`npm run build`) lalu di-deploy (`npx wrangler deploy`). Branch lain dan pull request dapat preview URL sendiri.
 

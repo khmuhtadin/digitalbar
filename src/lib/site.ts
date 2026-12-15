@@ -2,7 +2,7 @@
 export const SITE = {
   name: 'digitalbar',
   code: 'DGB',
-  url: 'https://digitalbar.khaisa.studio',
+  url: 'https://digitalbar.atlr.dev',
   // Halaman form di situs ini. Isinya dikirim ke webhook n8n di bawah.
   formUrl: '/daftar',
   // Webhook di workflow n8n "Kartu Member: Pendaftaran & Verifikasi".
