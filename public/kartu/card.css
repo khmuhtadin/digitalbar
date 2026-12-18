@@ -43,7 +43,7 @@ background-image: radial-gradient(rgba(0,0,0,.08) 1px, transparent 1px); backgro
 }
 .top { position: relative; display: flex; justify-content: space-between; align-items: center; padding: 20px 22px 14px; }
 .brand { display: flex; align-items: center; gap: 7px; font-weight: 700; font-size: 16px; letter-spacing: -.03em; text-transform: lowercase; }
-.brand svg { width: 17px; height: 17px; }
+.brand svg { width: auto; height: 24px; }
 .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
 .no { font-size: 13px; color: var(--muted); letter-spacing: .04em; }
 .art { position: relative; margin: 0 18px; height: 250px; border-radius: 16px; overflow: hidden; background: #0d0f14; }
