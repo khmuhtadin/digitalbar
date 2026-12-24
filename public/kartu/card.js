@@ -218,6 +218,16 @@ function shareInvite() {
   if (navigator.share) { navigator.share({ title: 'Gabung digitalbar', text: text, url: refUrl }).catch(function () {}); }
   else if (navigator.clipboard) { navigator.clipboard.writeText(text + ' ' + refUrl).then(function () { toast('Link ajakan disalin'); }); }
 }
+if (D.profile_url) {
+  try {
+    var profile = new URL(D.profile_url);
+    if (profile.protocol === 'http:' || profile.protocol === 'https:') {
+      $('profileLink').href = profile.href;
+      $('profileLink').textContent = '↗ ' + profile.hostname;
+      $('profileLink').hidden = false;
+    }
+  } catch (e) {}
+}
 $('btnEvent').href = '/event?k=' + encodeURIComponent(D.token);
 $('btnInvite').addEventListener('click', shareInvite);
 $('refLink').addEventListener('focus', function () { this.select(); });

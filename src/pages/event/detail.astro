@@ -151,7 +151,7 @@ import { SITE } from '../../lib/site';
       const k = kartuTersimpan()!;
       const ok = status === 'terdaftar';
       $('.d-ok').textContent = ok ? `Kamu terdaftar${k.nama ? `, ${k.nama}` : ''}.` : 'Kamu masuk daftar tunggu.';
-      $('.d-oktext').textContent = ok && link ? 'Link acara juga sudah dikirim ke WhatsApp dan email-mu. Jangan dibagikan, ya.' : ok && online ? 'Link acara akan muncul di halaman ini.' : ok ? 'Tunjukkan QR di balik kartu member saat datang. Itu tiketmu.' : 'Kuota sedang penuh. Kami kabari lewat WhatsApp kalau ada tempat kosong.';
+      $('.d-oktext').textContent = ok && link ? 'Link acara juga sudah dikirim ke WhatsApp dan email-mu. Jangan dibagikan, ya.' : ok && online ? 'Link acara akan muncul di halaman ini.' : ok ? 'Tunjukkan QR di balik kartu member saat datang. Itu tiketmu.' : 'Kuota penuh. Tempat kosong didahulukan untuk member dengan stempel lebih banyak. Kami kabari lewat WhatsApp.';
       $<HTMLAnchorElement>('.d-tiket').href = `/kartu?id=${encodeURIComponent(k.token)}`;
       $('.d-tiket').classList.toggle('hidden', ok && online);
       $('.d-link').classList.toggle('hidden', !link);

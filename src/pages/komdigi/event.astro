@@ -148,7 +148,7 @@ const lbl = 'block text-[13px] text-bone/60';
   import { bulan, esc, hari, jam, scanKamera, tanggal, waktu, type Sponsor } from '../../lib/event';
 
   interface Ev { slug: string; title: string; description: string; starts_at: string; ends_at: string; type: string; meeting_url: string; location: string; location_url: string; cover_url: string; speaker: string; sponsors: string; capacity: number; status: string }
-  interface Peserta { id: number; event_slug: string; member_code: string; status: string; checked_in_at: string; registered_at: string; source: string; card_name: string; full_name: string; email: string; whatsapp: string; tier: string }
+  interface Peserta { id: number; event_slug: string; member_code: string; status: string; checked_in_at: string; registered_at: string; source: string; card_name: string; full_name: string; email: string; whatsapp: string; tier: string; stamp_count: number }
 
   const KEY = 'digitalbar:komdigi'; // sama dengan halaman member, jadi cukup masuk sekali
   const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!;
@@ -195,13 +195,18 @@ const lbl = 'block text-[13px] text-bone/60';
       : p.status === 'terdaftar' ? `<button type="button" data-ke="batal" class="px-2 py-3 text-sm text-bone/60 hover:text-bone">Batalkan</button>${tombol('hadir', 'Check-in')}`
       : `<span class="text-sm text-bone/60">${LABEL[p.status]}</span>${tombol('terdaftar', p.status === 'antre' ? 'Beri tempat' : 'Daftarkan lagi')}`;
     return `<li data-id="${p.id}" class="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-4">
-      <div class="min-w-0"><p><b>${esc(p.full_name || p.card_name)}</b> <span class="ml-1 font-mono text-xs text-bone/60">${esc(p.member_code)}</span></p>
+      <div class="min-w-0"><p><b>${esc(p.full_name || p.card_name)}</b> <span class="ml-1 font-mono text-xs text-bone/60">${esc(p.member_code)}</span> <span class="ml-1 text-xs text-bone/60">${p.stamp_count} stempel</span></p>
         <p class="mt-0.5 flex flex-wrap gap-x-4 text-sm text-bone/60">${wa ? `<a class="hover:text-bone" href="https://wa.me/${wa}" target="_blank" rel="noopener">+${wa}</a>` : ''}<span class="break-all">${esc(p.email)}</span></p></div>
       <div class="ml-auto flex items-center gap-2">${aksi}</div></li>`;
   }
 
   function gambarPeserta() {
-    const semua = milik(aktif).sort((a, b) => a.registered_at.localeCompare(b.registered_at));
+    const semua = milik(aktif).sort((a, b) => {
+      if (a.status === 'antre' && b.status === 'antre') return b.stamp_count - a.stamp_count || a.registered_at.localeCompare(b.registered_at) || a.id - b.id;
+      if (a.status === 'antre') return 1;
+      if (b.status === 'antre') return -1;
+      return a.registered_at.localeCompare(b.registered_at) || a.id - b.id;
+    });
     const pilih = $<HTMLSelectElement>('.saring'), nilai = pilih.value || 'semua';
     pilih.innerHTML = Object.entries(SARING).map(([k, [teks, cocok]]) => `<option value="${k}">${teks} (${semua.filter(cocok).length})</option>`).join('');
     pilih.value = nilai;

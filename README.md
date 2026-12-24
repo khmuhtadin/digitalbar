@@ -55,6 +55,31 @@ Alamat n8n bisa diganti lewat variabel `N8N_WEBHOOK_BASE` (bawaan: `https://n8n.
 - **Member** membuka `/event/<slug>`, scan QR kartunya (atau pilih screenshot QR), dan langsung terdaftar. Kartu diingat di perangkat itu, jadi event berikutnya cukup satu ketukan.
 - **Bukan member** lewat `/gabung?event=<slug>`. Setelah konfirmasi, otomatis terdaftar di event itu.
 - **Hari H**: scan QR peserta di `/komdigi/event`. Member yang belum mendaftar langsung didaftarkan. Kartunya dapat stempel HADIR.
-- Kuota penuh: pendaftar berikutnya masuk daftar tunggu, lalu pengurus menekan *Beri tempat*.
+- Kuota tersedia: tetap urutan daftar. Kuota penuh: pendaftar berikutnya masuk daftar tunggu. Pengurus menekan *Beri tempat*, dengan antrean diurutkan dari jumlah stempel terbanyak, lalu waktu daftar paling awal. Jumlah stempel terlihat di tiap peserta.
+- Hitungan memakai `community_members.stamps`: `meetup-5` bernilai 5, `ajak-3` bernilai 3, stempel lain bernilai 1. Stempel bawaan desain, tahun bergabung, dan minat tidak dihitung.
+- Halaman event menjelaskan prioritas stempel saat member masuk daftar tunggu. Pesan WhatsApp dan email daftar tunggu belum menyebutnya.
 
 Di n8n: workflow *Event: Pendaftaran*, *Event: Admin & Check-in*, dan *Event: Kabari Peserta*, tabel `community_events` dan `community_event_registrations`.
+
+## Form dan kartu member
+
+`/gabung` menerima satu `profile_url` opsional berlabel **Link kamu** untuk LinkedIn, Instagram, portofolio, atau situs lain. URL wajib lengkap dengan `http://` atau `https://`; browser, Worker, dan n8n memeriksanya. Field LinkedIn lama tetap untuk data pengurus.
+
+Worker meneruskan `profile_url` lewat `POST /api/daftar`. n8n menyimpannya di `community_registrations`, lalu `community_members` setelah konfirmasi. Data publik `/kartu?id=` menyertakan link itu. Tombol menampilkan hostname dan membuka tab baru dengan `noopener noreferrer`; nilai dipasang lewat properti DOM dan `textContent`. Email dan WhatsApp tetap tersembunyi. Tanpa link, tombol tidak tampil.
+
+`id` adalah token member. QR mengarah ke URL kartu yang sama. Pemilik dan pemindai menerima data publik yang sama; token kartu tidak memberi izin mengubah link.
+
+Member lama mengisi ulang `/gabung` dengan email yang sama untuk menerima ulang link kartu. `profile_url` kosong atau sama mempertahankan link lama. Jika link baru berbeda, email ke alamat member yang tersimpan menampilkan link baru dan tombol konfirmasi, dengan token yang terpisah dari token kartu. Konfirmasi berlaku 48 jam dan sekali pakai. Link kartu hanya diperbarui setelah konfirmasi.
+
+## n8n untuk link kartu dan daftar tunggu
+
+| Workflow | Node yang terkait |
+|---|---|
+| [Kartu Member: Pendaftaran & Verifikasi](https://n8n.atlr.dev/workflow/KajM41koxSJbKoYz) | `Form Pendaftaran Member`, `Data dari Website`, `Rapikan Data Form`, `Simpan Pendaftaran`: `profile_url`; `Kirim Ulang Link Kartu` dan `WA Kirim Ulang Link Kartu`: tombol konfirmasi hanya saat link berbeda |
+| [Kartu Member: Konfirmasi Email](https://n8n.atlr.dev/workflow/9f0hacNSEgPTLDkj) | `Daftarkan Member`: simpan link; cabang member lama melewati `Perubahan Link Masih Berlaku?` → `Simpan Link Member` → `Tandai Perubahan Link` → `Jawab: Sudah Member` |
+| [Kartu Member: Halaman Kartu & Verifikasi](https://n8n.atlr.dev/workflow/nfpmbFHmwgpoT9V3) | `Siapkan Data Kartu (Publik)`: kirim `profile_url` |
+| [Event: Admin & Check-in](https://n8n.atlr.dev/workflow/puAv4Vfiq2CSehe4) | `Gabungkan Data`: hitung `stamp_count` dari stempel dan urutkan daftar tunggu |
+
+Kolom `profile_url` ada di `community_registrations` dan `community_members`. Pengurus tetap memilih peserta lewat **Beri tempat**; promosi tidak otomatis.
+
+Tes lokal: `npm run build`, `node --test test/membership.test.mjs`.

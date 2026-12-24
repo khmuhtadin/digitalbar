@@ -131,3 +131,6 @@ button, .act-wa, .btn-light { user-select: none; -webkit-user-select: none; }
 .actions button, .actions .act-wa, .btn-light, .btn-main { min-height: 44px; display: inline-flex; align-items: center; }
 }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
+
+#profileLink { overflow-wrap: anywhere; min-width: 0; }
+#profileLink[hidden] { display: none; }

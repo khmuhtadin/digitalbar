@@ -33,6 +33,7 @@ const input = 'mt-1.5 w-full rounded-xl border-[1.5px] border-ink/20 bg-white/70
 
     <!-- Form -->
     <section class="lg:col-start-1 lg:row-start-2">
+      <p class="mb-4 text-sm text-bone/60">Sudah member? Isi ulang dengan email yang sama untuk menerima link kartu. Isi link baru kalau ingin menggantinya, lalu konfirmasi lewat email. Link kosong tetap seperti semula.</p>
       <form id="daftar" class="paper space-y-5 rounded-[22px] p-5 text-ink md:p-7" novalidate>
         <div class="grid gap-5 sm:grid-cols-2">
           <label class="block text-sm font-medium">Nama lengkap
@@ -81,6 +82,10 @@ const input = 'mt-1.5 w-full rounded-xl border-[1.5px] border-ink/20 bg-white/70
           </label>
           <label class="block text-sm font-medium">LinkedIn <span class="font-normal text-muted">(opsional)</span>
             <input name="linkedin" type="text" inputmode="url" autocapitalize="off" spellcheck="false" class={input} placeholder="linkedin.com/in/username" />
+          </label>
+          <label class="block text-sm font-medium sm:col-span-2">Link kamu <span class="font-normal text-muted">(opsional)</span>
+            <input name="profile_url" type="url" inputmode="url" autocapitalize="off" spellcheck="false" class={input} placeholder="https://…" />
+            <span class="mt-1 block text-xs font-normal text-muted">LinkedIn, Instagram, atau portofolio. Tampil di kartu publik.</span>
           </label>
           <label class="block text-sm font-medium sm:col-span-2">Diajak oleh <span class="font-normal text-muted">(opsional, kode member atau nama)</span>
             <input name="referred_by" autocomplete="off" spellcheck="false" class={input} placeholder="DGB-0001" />
@@ -264,11 +269,17 @@ const input = 'mt-1.5 w-full rounded-xl border-[1.5px] border-ink/20 bg-white/70
     if (missing.length) return salah(missing, 'Wajib diisi.');
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return salah(['email'], 'Format email belum benar, contohnya nama@email.com.');
     if (wa.replace(/\D/g, '').length < 9) return salah(['whatsapp'], 'Nomor WhatsApp terlalu pendek.');
+    if (val('profile_url')) {
+      try {
+        if (!['http:', 'https:'].includes(new URL(val('profile_url')).protocol)) throw new Error();
+      } catch { return salah(['profile_url'], 'Pakai link lengkap dengan http:// atau https://.'); }
+    }
     if (!roles().length) return fail('Pilih minimal satu minat.');
     if (!(form.elements.namedItem('consent') as HTMLInputElement).checked) return fail('Centang persetujuan data dulu, ya.');
 
     const payload = {
       full_name: val('full_name'), card_name: val('card_name'), email, whatsapp: wa,
+      profile_url: val('profile_url'),
       roles: roles(), field: val('field'), experience: val('experience'), city: val('city'),
       linkedin: val('linkedin') && !/^https?:\/\//i.test(val('linkedin')) ? `https://${val('linkedin')}` : val('linkedin'), referred_by: val('referred_by'),
       card_color: form.querySelector<HTMLInputElement>('input[name=card_color]:checked')?.value ?? '',

@@ -38,11 +38,26 @@ export default {
       if (req.method !== 'POST') return json({ ok: false }, 405);
       const body = await req.text();
       if (body.length > 20000) return json({ ok: false }, 413);
+      let data;
+      try {
+        data = JSON.parse(body);
+      } catch {
+        return json({ ok: false }, 400);
+      }
+      if (!data || typeof data !== 'object' || Array.isArray(data)) return json({ ok: false }, 400);
+      try {
+        if (data.profile_url !== undefined && typeof data.profile_url !== 'string') throw new Error();
+        const link = (data.profile_url || '').trim();
+        if (link && !['http:', 'https:'].includes(new URL(link).protocol)) throw new Error();
+        data.profile_url = link;
+      } catch {
+        return json({ ok: false, message: 'Pakai link lengkap dengan http:// atau https://.' }, 400);
+      }
       try {
         const r = await fetch(`${n8n}/daftar-member-web`, {
           method: 'POST',
           headers: upstreamHeaders(req, { 'Content-Type': 'application/json', Origin: url.origin }),
-          body,
+          body: JSON.stringify(data),
         });
         return json({ ok: r.ok }, r.ok ? 200 : 502);
       } catch {
