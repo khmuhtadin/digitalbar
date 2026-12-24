@@ -260,6 +260,7 @@ const input = 'mt-1.5 w-full rounded-xl border-[1.5px] border-ink/20 bg-white/70
     try {
       const res = await fetch(SITE.webhookUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
       if (!res.ok) throw new Error(String(res.status));
+      (window as any).op?.('track', 'pendaftaran_terkirim');
       clearDraft();
       form.classList.add('hidden');
       done.classList.remove('hidden');

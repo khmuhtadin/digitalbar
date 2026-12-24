@@ -1,0 +1,26 @@
+---
+// Analytics OpenPanel self-host (dashboard: https://analytics.khaisa.studio).
+// Client ID memang publik: server hanya menerima event dari domain situs ini.
+// Hanya aktif di build produksi.
+const clientId = '663f4c7f-7c0a-490d-9d4b-5fcc5692e811';
+---
+
+{
+  import.meta.env.PROD && (
+    <>
+      <script is:inline define:vars={{ clientId }}>
+        window.op = window.op || function () { (window.op.q = window.op.q || []).push([].slice.call(arguments)); };
+        window.op('init', { apiUrl: 'https://o.khaisa.studio/in', clientId, trackOutgoingLinks: true });
+
+        // URL bisa berisi token konfirmasi (?t=) atau kode undangan (?undangan=),
+        // jadi hanya utm_* dan ref yang ikut dikirim.
+        const url = new URL(location.origin + location.pathname);
+        new URLSearchParams(location.search).forEach((v, k) => {
+          if (k === 'ref' || k.startsWith('utm_')) url.searchParams.set(k, v);
+        });
+        window.op('screenView', url.href);
+      </script>
+      <script is:inline src="https://o.khaisa.studio/s.js" defer async />
+    </>
+  )
+}

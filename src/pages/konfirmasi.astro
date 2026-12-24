@@ -59,6 +59,7 @@ import { SITE } from '../lib/site';
       const res = await fetch(`/api/konfirmasi?t=${encodeURIComponent(t)}`, { headers: { Accept: 'application/json' } });
       const data = await res.json().catch(() => ({}));
       if (data.status === 'ok' && data.token) {
+        if (data.baru) (window as any).op?.('track', 'konfirmasi_berhasil');
         location.replace(`/kartu?id=${encodeURIComponent(data.token)}${data.baru ? '&baru=1' : ''}`);
       } else if (data.status === 'expired') show('expired');
       else if (data.status === 'invalid' || res.status === 404) show('invalid');
