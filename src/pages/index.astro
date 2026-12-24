@@ -108,14 +108,32 @@ const faqs = [
     <!-- Tier -->
     <section id="tier" class="scroll-mt-20 border-t border-white/5 bg-gradient-to-b from-white/[0.02] to-transparent">
       <div class="mx-auto max-w-6xl px-5 py-20">
-        <div class="flex flex-wrap items-end justify-between gap-6">
-          <div>
-            <p class="font-mono text-xs uppercase tracking-[0.24em] text-bone/60">Desain kartu</p>
-            <h2 class="mt-3 max-w-2xl text-4xl font-bold tracking-[-0.03em] md:text-5xl">Lima desain permata.</h2>
+        <p class="font-mono text-xs uppercase tracking-[0.24em] text-bone/60">Kartu member</p>
+        <h2 class="mt-3 max-w-2xl text-4xl font-bold tracking-[-0.03em] md:text-5xl">Bukan kartu pajangan.</h2>
+        <div class="paper mt-10 grid rounded-[24px] md:grid-cols-2">
+          <div class="flex items-start justify-between gap-5 p-6 md:p-8">
+            <div>
+              <h3 class="text-2xl font-bold tracking-[-0.02em]">Daftar event tinggal scan</h3>
+              <p class="mt-2 leading-relaxed text-ink/70">Scan QR di kartumu, langsung terdaftar. Tanpa isi form lagi.</p>
+              <a href="/event" class="tap mt-4 inline-block font-semibold underline underline-offset-4">Lihat event</a>
+            </div>
+            <Stamp top="HADIR" center="#1" bottom="MEETUP" color="#b4472f" rot={8} size={84} class="shrink-0" />
           </div>
+          <div class="flex items-start justify-between gap-5 border-t border-dashed border-ink/25 p-6 md:border-l md:border-t-0 md:p-8">
+            <div>
+              <h3 class="text-2xl font-bold tracking-[-0.02em]">Dicocokkan dengan lowongan</h3>
+              <p class="mt-2 leading-relaxed text-ink/70">Lagi cari kerja? Kalau ada lowongan yang cocok, kami tawarkan ke kamu.</p>
+              <p class="mt-4 font-semibold text-muted">Segera hadir</p>
+            </div>
+            <Stamp top="LOWONGAN" center="★" bottom="COCOK" color="#2f6db4" dash rot={-7} size={84} class="shrink-0" />
+          </div>
+        </div>
+
+        <div class="mt-16 flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+          <h3 class="text-2xl font-bold tracking-[-0.02em] md:text-3xl">Lima desain permata</h3>
           <p class="max-w-sm text-bone/60">Ruby khusus undangan, sisanya mengikuti urutan bergabung. Cuma soal tampilan, semua member setara.</p>
         </div>
-        <div class="swipe mt-10 md:mx-0 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:px-0 lg:grid-cols-5 [&>*]:basis-[64%]">
+        <div class="swipe mt-8 md:mx-0 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:px-0 lg:grid-cols-5 [&>*]:basis-[64%]">
           {TIERS.map((t) => <GemTile tier={t} />)}
         </div>
       </div>
