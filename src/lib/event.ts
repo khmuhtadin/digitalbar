@@ -7,7 +7,7 @@ export interface Avatar { inisial: string; warna: string }
 export interface EventItem {
   slug: string; title: string; description: string; starts_at: string; ends_at: string;
   location: string; location_url: string; cover_url: string;
-  capacity: number; registered: number; ended: boolean; open: boolean; full: boolean; avatar: Avatar[];
+  capacity: number; registered: number; ended: boolean; open: boolean; soon: boolean; full: boolean; avatar: Avatar[];
 }
 export interface Kartu { token: string; nama?: string; kode?: string }
 export interface Hasil { status: 'terdaftar' | 'antre' | 'tutup' | 'bukan_member' | 'event_tidak_ada'; nama: string; kode: string; baru?: boolean }

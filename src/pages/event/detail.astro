@@ -148,7 +148,7 @@ import { SITE } from '../../lib/site';
       tampil('selesai');
     }
     function tutup() {
-      $('.d-tutup').textContent = ev.ended ? 'Event ini sudah selesai.' : 'Pendaftaran sudah ditutup.';
+      $('.d-tutup').textContent = ev.ended ? 'Event ini sudah selesai.' : ev.soon ? 'Pendaftaran segera dibuka.' : 'Pendaftaran sudah ditutup.';
       tampil('tutup');
     }
     async function daftar(token: string) {

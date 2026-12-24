@@ -101,7 +101,7 @@ const lbl = 'block text-[13px] text-bone/60';
         <label class={`${lbl} col-span-2`}>Link gambar sampul, sebaiknya persegi (opsional)<input name="cover_url" type="url" class={inp} /></label>
         <label class={lbl}>Kuota (0 = tanpa batas)<input name="capacity" type="number" min="0" value="0" required class={inp} /></label>
         <label class={lbl}>Status<select name="status" class={inp}>
-          <option value="draf">Draf (belum tampil)</option><option value="terbit">Terbit, terima pendaftaran</option><option value="tutup">Tampil, pendaftaran ditutup</option>
+          <option value="draf">Draf (belum tampil)</option><option value="segera">Tampil, pendaftaran segera dibuka</option><option value="terbit">Terbit, terima pendaftaran</option><option value="tutup">Tampil, pendaftaran ditutup</option>
         </select></label>
       </div>
       <div class="flex items-center justify-between gap-3 border-t border-white/5 px-6 py-4">
@@ -142,11 +142,11 @@ const lbl = 'block text-[13px] text-bone/60';
     gambar();
   }
 
-  const LABEL: Record<string, string> = { draf: 'Draf', terbit: 'Terbit', tutup: 'Pendaftaran ditutup', terdaftar: 'Terdaftar', antre: 'Daftar tunggu', batal: 'Batal' };
+  const LABEL: Record<string, string> = { draf: 'Draf', segera: 'Segera dibuka', terbit: 'Terbit', tutup: 'Pendaftaran ditutup', terdaftar: 'Terdaftar', antre: 'Daftar tunggu', batal: 'Batal' };
   const milik = (slug: string) => peserta.filter((p) => p.event_slug === slug);
   const jumlah = (slug: string, status: string) => milik(slug).filter((p) => p.status === status).length;
 
-  const WARNA: Record<string, string> = { draf: 'text-bone/60', terbit: 'text-emerald', tutup: 'text-[#f2c14e]' };
+  const WARNA: Record<string, string> = { draf: 'text-bone/60', segera: 'text-diamond', terbit: 'text-emerald', tutup: 'text-[#f2c14e]' };
   const SARING: Record<string, [string, (p: Peserta) => boolean]> = {
     semua: ['Semua', () => true],
     belum: ['Belum hadir', (p) => p.status === 'terdaftar' && !p.checked_in_at],

@@ -26,7 +26,7 @@ import { SITE } from '../../lib/site';
   const LABEL: Record<string, string> = { terdaftar: 'Kamu terdaftar', antre: 'Daftar tunggu' };
 
   const kartu = (e: EventItem) => {
-    const status = LABEL[statusEvent(e.slug) ?? ''] ?? (e.ended ? '' : !e.open ? 'Pendaftaran ditutup' : e.full ? 'Penuh, bisa antre' : e.capacity ? `Sisa ${e.capacity - e.registered} tempat` : 'Terbuka');
+    const status = LABEL[statusEvent(e.slug) ?? ''] ?? (e.ended ? '' : e.soon ? 'Segera dibuka' : !e.open ? 'Pendaftaran ditutup' : e.full ? 'Penuh, bisa antre' : e.capacity ? `Sisa ${e.capacity - e.registered} tempat` : 'Terbuka');
     return `<article class="relative grid gap-3 border-l border-dashed border-white/20 pb-10 pl-6 last:pb-0 md:ml-32 md:pl-8">
       <span class="absolute -left-[5px] top-2 size-2.5 rounded-full bg-bone/60" aria-hidden="true"></span>
       <p class="md:absolute md:-left-32 md:top-0 md:w-24"><b class="md:block">${hari(e.starts_at)} ${bulan(e.starts_at)}</b> <span class="text-bone/60">${namaHari(e.starts_at)}</span></p>
