@@ -12,13 +12,13 @@ npm run build    # hasil di dist/
 
 ## Deploy otomatis (Cloudflare Workers Builds)
 
-Situs ini jalan sebagai Worker `digitalbar` (static assets, config di `wrangler.jsonc`) dengan custom domain `digitalbar.id`.
+Situs ini jalan sebagai Worker `digitalbar` (static assets, config di `wrangler.jsonc`) dengan custom domain `digitalbar.id`, di akun Cloudflare `bd59abf7e60d29a42afb41bff0103426`.
 
 Repo ini sudah tersambung ke Workers Builds, jadi setiap push ke `main` otomatis di-build (`npm run build`) lalu di-deploy (`npx wrangler deploy`). Branch lain dan pull request dapat preview URL sendiri.
 
 Status build: Cloudflare dashboard → Workers & Pages → `digitalbar` → Deployments.
 
-Deploy manual (kalau perlu): `npm run build && npx wrangler deploy`.
+Deploy manual (kalau perlu): `npm run build && npx wrangler deploy`, dengan wrangler login ke akun tersebut.
 
 ## Yang sering diubah
 
