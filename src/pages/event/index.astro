@@ -27,7 +27,6 @@ import { SITE } from '../../lib/site';
 
   const kartu = (e: EventItem) => {
     const [teks, warna] = STATUS[statusEvent(e.slug) ?? ''] ?? (e.ended ? ['Selesai', 'bg-ink/10 text-ink/70'] : e.soon ? ['Segera dibuka', 'bg-quartz/20 text-[#4a37b8]'] : !e.open ? ['Pendaftaran ditutup', 'bg-ink/10 text-ink/70'] : e.full ? ['Penuh, bisa antre', 'bg-[#f2c14e]/35 text-[#6b4a00]'] : [e.capacity ? `Sisa ${e.capacity - e.registered} tempat` : 'Pendaftaran dibuka', 'bg-emerald/20 text-[#0b5c32]']);
-    const online = /online|meet|zoom/i.test(e.location);
     const bulat = 'size-6 shrink-0 rounded-full border-2 border-paper';
     return `<article class="relative grid grid-cols-[minmax(0,1fr)] gap-3 border-l border-dashed border-white/20 pb-10 pl-6 last:pb-0 md:ml-32 md:pl-8">
       <span class="absolute -left-[5px] top-2 size-2.5 rounded-full bg-bone/60" aria-hidden="true"></span>
@@ -41,7 +40,7 @@ import { SITE } from '../../lib/site';
             <p class="min-w-0 break-words leading-snug">Oleh digitalbar${e.speaker ? ` &amp; ${esc(e.speaker)}` : ''}</p>
           </div>
           <div class="mt-2 flex items-center gap-2 text-ink/65">
-            <svg viewBox="0 0 24 24" class="size-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true">${online ? '<rect x="3" y="6" width="12" height="12" rx="2.5" /><path d="m15 11 6-3.5v9L15 13Z" />' : '<path d="M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.5C5 14.9 12 21 12 21Z" /><circle cx="12" cy="9.5" r="2.5" />'}</svg>
+            <svg viewBox="0 0 24 24" class="size-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true">${e.type === 'online' ? '<rect x="3" y="6" width="12" height="12" rx="2.5" /><path d="m15 11 6-3.5v9L15 13Z" />' : '<path d="M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.5C5 14.9 12 21 12 21Z" /><circle cx="12" cy="9.5" r="2.5" />'}</svg>
             <p class="min-w-0 truncate">${esc(e.location)}</p>
           </div>
           <p class="mt-3 w-fit rounded-full px-3 py-1 text-sm font-medium ${warna}">${teks}</p>

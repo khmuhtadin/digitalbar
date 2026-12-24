@@ -17,8 +17,8 @@ import { SITE } from '../../lib/site';
         <div class="min-w-0"><p class="d-date font-medium"></p><p class="d-time text-sm text-bone/65"></p></div>
       </div>
       <div class="mt-4 flex items-center gap-4">
-        <div class="grid size-12 shrink-0 place-items-center rounded-xl border border-white/15 text-bone/70" aria-hidden="true"><svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.5C5 14.9 12 21 12 21Z" /><circle cx="12" cy="9.5" r="2.5" /></svg></div>
-        <div class="min-w-0"><p class="d-loc break-words font-medium"></p><a class="d-map tap hidden text-sm text-bone/65 underline underline-offset-4 hover:text-bone" target="_blank" rel="noopener">Buka di peta</a></div>
+        <div class="grid size-12 shrink-0 place-items-center rounded-xl border border-white/15 text-bone/70" aria-hidden="true"><svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"><g class="d-pin"><path d="M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.5C5 14.9 12 21 12 21Z" /><circle cx="12" cy="9.5" r="2.5" /></g><g class="d-cam hidden"><rect x="3" y="6" width="12" height="12" rx="2.5" /><path d="m15 11 6-3.5v9L15 13Z" /></g></svg></div>
+        <div class="min-w-0"><p class="d-loc break-words font-medium"></p><a class="d-map tap hidden text-sm text-bone/65 underline underline-offset-4 hover:text-bone" target="_blank" rel="noopener">Buka di peta</a><p class="d-online hidden text-sm text-bone/65">Link acara dikirim setelah kamu terdaftar</p></div>
       </div>
         <div class="paper mt-8 rounded-[22px] p-6" aria-live="polite">
           <p class="d-quota text-sm text-muted"></p>
@@ -44,6 +44,7 @@ import { SITE } from '../../lib/site';
           <div class="d-state hidden" data-state="selesai">
             <h2 class="d-ok mt-1 text-2xl font-bold tracking-[-0.02em]"></h2>
             <p class="d-oktext mt-2 text-ink/70"></p>
+            <a class="d-link btn-ink mt-5 hidden w-full" target="_blank" rel="noopener">Buka link acara</a>
             <a class="d-tiket btn-ink mt-5 w-full">Buka kartu saya</a>
             <a class="d-kal btn mt-2 w-full border-[1.5px] border-ink/25" target="_blank" rel="noopener">Simpan ke Google Calendar</a>
             <button type="button" class="d-lain mt-2 w-full py-3 text-sm text-muted underline underline-offset-4">Daftarkan kartu lain</button>
@@ -69,7 +70,7 @@ import { SITE } from '../../lib/site';
       </section>
       <section class="d-dukung hidden">
         <h2 class="border-b border-white/10 pb-3 text-sm font-medium text-bone/70">Didukung oleh</h2>
-        <div class="d-sponsor mt-4 flex flex-wrap gap-3"></div>
+        <div class="d-sponsor mt-4 grid max-w-sm grid-cols-2 gap-3"></div>
       </section>
     </div>
 
@@ -88,7 +89,7 @@ import { SITE } from '../../lib/site';
 </Base>
 
 <script>
-  import { avatarHtml, bulan, daftarEvent, dataHalaman, esc, hari, kartuDariAlamat, kartuTersimpan, lupakanKartu, pasangSampul, scanGambar, scanKamera, statusEvent, tanggal, waktu, type EventItem } from '../../lib/event';
+  import { avatarHtml, bulan, cekEvent, daftarEvent, dataHalaman, esc, hari, kartuDariAlamat, kartuTersimpan, lupakanKartu, pasangSampul, scanGambar, scanKamera, statusEvent, tanggal, waktu, type EventItem } from '../../lib/event';
 
   const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!;
   const e = dataHalaman<EventItem | null>();
@@ -109,7 +110,9 @@ import { SITE } from '../../lib/site';
     $('.d-tentang').classList.toggle('hidden', !ev.description);
     pasangSampul($('.d-cover'), ev);
     $('.d-dukung').classList.toggle('hidden', !ev.sponsors.length);
-    $('.d-sponsor').innerHTML = ev.sponsors.map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener sponsored" title="${esc(s.nama)}" class="grid h-16 min-w-24 place-items-center rounded-xl bg-white px-4 text-sm font-semibold text-ink transition-[background-color,scale] duration-150 ease-out hover:bg-paper active:scale-[0.97]"><img src="${esc(s.logo)}" alt="${esc(s.nama)}" class="max-h-9 max-w-32 object-contain" /></a>`).join('');
+    $('.d-sponsor').innerHTML = ev.sponsors.map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener sponsored" title="${esc(s.nama)}" class="block aspect-[5/2] overflow-hidden rounded-xl bg-white transition-[background-color,scale] duration-150 ease-out hover:bg-paper active:scale-[0.97]"><img src="${esc(s.logo)}" alt="${esc(s.nama)}" width="480" height="192" class="size-full object-contain" /></a>`).join('');
+    const online = ev.type === 'online';
+    $('.d-online').classList.toggle('hidden', !online); $('.d-cam').classList.toggle('hidden', !online); $('.d-pin').classList.toggle('hidden', online);
     if (ev.location_url) { const a = $<HTMLAnchorElement>('.d-map'); a.href = ev.location_url; a.classList.remove('hidden'); }
     const peserta = () => {
       $('.d-quota').textContent = !ev.capacity ? 'Gratis untuk member' : ev.full ? 'Kuota penuh, kamu bisa masuk daftar tunggu' : `Sisa ${ev.capacity - ev.registered} dari ${ev.capacity} tempat`;
@@ -144,12 +147,15 @@ import { SITE } from '../../lib/site';
       $('.d-galeri').classList.toggle('hidden', !!k);
       tampil('pilih');
     }
-    function selesai(status: string) {
+    function selesai(status: string, link = '') {
       const k = kartuTersimpan()!;
       const ok = status === 'terdaftar';
       $('.d-ok').textContent = ok ? `Kamu terdaftar${k.nama ? `, ${k.nama}` : ''}.` : 'Kamu masuk daftar tunggu.';
-      $('.d-oktext').textContent = ok ? 'Tunjukkan QR di balik kartu member saat datang. Itu tiketmu.' : 'Kuota sedang penuh. Kami kabari lewat WhatsApp kalau ada tempat kosong.';
+      $('.d-oktext').textContent = ok && link ? 'Link acara juga sudah dikirim ke WhatsApp dan email-mu. Jangan dibagikan, ya.' : ok && online ? 'Link acara akan muncul di halaman ini.' : ok ? 'Tunjukkan QR di balik kartu member saat datang. Itu tiketmu.' : 'Kuota sedang penuh. Kami kabari lewat WhatsApp kalau ada tempat kosong.';
       $<HTMLAnchorElement>('.d-tiket').href = `/kartu?id=${encodeURIComponent(k.token)}`;
+      $('.d-tiket').classList.toggle('hidden', ok && online);
+      $('.d-link').classList.toggle('hidden', !link);
+      if (link) $<HTMLAnchorElement>('.d-link').href = link;
       $('.d-kal').classList.toggle('hidden', !ok);
       tampil('selesai');
     }
@@ -166,7 +172,7 @@ import { SITE } from '../../lib/site';
           ev.avatar.unshift({ inisial: h.nama.slice(0, 1).toUpperCase(), warna: '' });
           peserta();
         }
-        if (h.status === 'terdaftar' || h.status === 'antre') return selesai(h.status);
+        if (h.status === 'terdaftar' || h.status === 'antre') return selesai(h.status, h.meeting_url);
         if (h.status === 'bukan_member') { if (kartuTersimpan()?.token === token) lupakanKartu(); return gagal('QR ini bukan kartu member yang terdaftar.'); }
         tutup();
       } catch {
@@ -197,8 +203,12 @@ import { SITE } from '../../lib/site';
     const status = statusEvent(ev.slug);
     if (status) {
       selesai(status);
-      // Mungkin sudah naik dari daftar tunggu.
-      if (status === 'antre' && ev.open) daftarEvent(ev.slug, kartuTersimpan()!.token).then((h) => { if (h.status === 'terdaftar') selesai(h.status); }).catch(() => {});
+      // Statusnya bisa sudah diubah pengurus, dan link acara online hanya datang dari sini.
+      cekEvent(ev.slug, kartuTersimpan()!.token).then((h) => {
+        if (h.status === 'terdaftar' || h.status === 'antre') selesai(h.status, h.meeting_url);
+        else if (ev.open) pilih();
+        else tutup();
+      }).catch(() => {});
     }
     else if (!ev.open) tutup();
     else pilih();

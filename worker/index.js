@@ -4,6 +4,8 @@
 //   GET  /api/konfirmasi?t= -> n8n /webhook/konfirmasi-member  (JSON)
 //   GET  /kartu?id=         -> halaman kartu + data dari n8n /webhook/kartu (disisipkan di server)
 //   POST /api/komdigi       -> n8n /webhook/komdigi-members (halaman admin, berpassword)
+//   POST /api/komdigi/logo  -> simpan logo sponsor (PNG hasil crop) ke KV
+//   GET  /logo/<id>.png     -> logo sponsor dari KV
 //   GET  /event, /event/<slug> -> halaman event + data dari n8n /webhook/event-publik
 //   POST /api/event/daftar  -> n8n /webhook/event-daftar (daftar event pakai token kartu)
 //   GET  /join-komunitas    -> grup WhatsApp komunitas (ubah tautannya di REDIRECTS)
@@ -46,6 +48,30 @@ export default {
       } catch {
         return json({ ok: false }, 502);
       }
+    }
+
+    if (url.pathname === '/api/komdigi/logo') {
+      if (req.method !== 'POST') return json({ status: 'error' }, 405);
+      if (Number(req.headers.get('Content-Length')) > 600000) return json({ status: 'error' }, 413);
+      const form = await req.formData();
+      const logo = await form.get('logo').arrayBuffer();
+      const png = [137, 80, 78, 71].every((b, i) => new Uint8Array(logo)[i] === b);
+      if (!png || logo.byteLength > 500000) return json({ status: 'error' }, 400);
+      // Event kosong tidak disimpan n8n. Panggilan ini hanya memeriksa password.
+      const cek = await fetch(`${n8n}/komdigi-members`, {
+        method: 'POST', headers: upstreamHeaders(req, { 'Content-Type': 'application/json' }),
+        body: JSON.stringify({ password: form.get('password'), action: 'event-simpan', data: {} }),
+      });
+      if (!cek.ok) return json({ status: 'error' }, cek.status === 401 ? 401 : 502);
+      const nama = `${crypto.randomUUID()}.png`;
+      await env.LOGO.put(nama, logo);
+      return json({ status: 'ok', url: `https://digitalbar.id/logo/${nama}` });
+    }
+
+    if (url.pathname.startsWith('/logo/')) {
+      const logo = await env.LOGO.get(url.pathname.slice(6), 'stream');
+      if (!logo) return new Response('Logo tidak ditemukan', { status: 404 });
+      return new Response(logo, { headers: { 'Content-Type': 'image/png', 'Cache-Control': 'public, max-age=31536000, immutable' } });
     }
 
     if (url.pathname === '/api/komdigi') {

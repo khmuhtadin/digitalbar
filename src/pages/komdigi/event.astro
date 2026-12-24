@@ -92,22 +92,24 @@ const lbl = 'block text-[13px] text-bone/60';
     <form class="form">
       <h2 class="f-title border-b border-white/5 px-6 py-5 text-xl font-bold"></h2>
       <div class="grid max-h-[65dvh] grid-cols-2 gap-4 overflow-y-auto px-6 py-5">
+        <label class={`${lbl} col-span-2`}>Jenis event<select name="type" class={inp}><option value="offline">Offline, bertemu di tempat</option><option value="online">Online, lewat link meeting</option></select></label>
         <label class={`${lbl} col-span-2`}>Judul<input name="title" required maxlength="120" class={inp} /></label>
         <label class={`${lbl} max-sm:col-span-2`}>Mulai (WIB)<input name="starts_at" type="datetime-local" required class={inp} /></label>
         <label class={`${lbl} max-sm:col-span-2`}>Selesai (WIB)<input name="ends_at" type="datetime-local" required class={inp} /></label>
         <label class={`${lbl} col-span-2`}>Pemateri (opsional)<input name="speaker" maxlength="120" placeholder="Nama pemateri" class={inp} /></label>
-        <label class={`${lbl} col-span-2`}>Tempat<input name="location" required maxlength="200" class={inp} /></label>
-        <label class={`${lbl} col-span-2`}>Link peta (tampil untuk umum)<input name="location_url" type="url" placeholder="https://maps.app.goo.gl/…" class={inp} /></label>
+        <label class={`${lbl} f-online col-span-2`}>Link meeting<input name="meeting_url" type="url" pattern="https?://.+" maxlength="500" placeholder="https://meet.google.com/…" class={inp} /><span class="mt-1 block">Tidak tampil untuk umum. Dikirim ke peserta lewat WhatsApp dan email setelah terdaftar.</span></label>
+        <label class={`${lbl} f-offline col-span-2`}>Tempat<input name="location" required maxlength="200" class={inp} /></label>
+        <label class={`${lbl} f-offline col-span-2`}>Link peta (tampil untuk umum)<input name="location_url" type="url" placeholder="https://maps.app.goo.gl/…" class={inp} /></label>
         <label class={`${lbl} col-span-2`}>Deskripsi<textarea name="description" rows="5" maxlength="5000" class={inp}></textarea></label>
         <label class={`${lbl} col-span-2`}>Link gambar sampul, sebaiknya persegi (opsional)<input name="cover_url" type="url" class={inp} /></label>
         <label class={lbl}>Kuota (0 = tanpa batas)<input name="capacity" type="number" min="0" value="0" required class={inp} /></label>
         <label class={lbl}>Status<select name="status" class={inp}>
           <option value="draf">Draf (belum tampil)</option><option value="segera">Tampil, pendaftaran segera dibuka</option><option value="terbit">Terbit, terima pendaftaran</option><option value="tutup">Tampil, pendaftaran ditutup</option>
         </select></label>
-        <fieldset class="col-span-2 border-t border-white/10 pt-4">
+        <fieldset class="relative col-span-2 border-t border-white/10 pt-4">
           <legend class="sr-only">Sponsor</legend>
           <p class="font-semibold">Didukung oleh</p>
-          <p class="mt-1 text-[13px] text-bone/60">Logo tampil di halaman event dan bisa diklik. Paling pas logo berlatar transparan atau putih.</p>
+          <p class="mt-1 text-[13px] text-bone/60">Logo tampil di halaman event dan bisa diklik. Latarnya putih, jadi pakai logo versi gelap atau berwarna.</p>
           <div class="sponsor mt-3 space-y-3"></div>
           <button type="button" class="tambah-sponsor btn-ghost mt-3 !px-4 !py-2">Tambah sponsor</button>
         </fieldset>
@@ -118,11 +120,25 @@ const lbl = 'block text-[13px] text-bone/60';
       </div>
     </form>
   </dialog>
+  <dialog class="crop m-auto w-[min(520px,calc(100vw-2rem))] rounded-[22px] border border-white/10 bg-[#111217] p-0 text-bone backdrop:bg-black/70">
+    <form class="crop-form p-6">
+      <h2 class="text-xl font-bold">Atur logo</h2>
+      <p class="mt-1 text-[13px] text-bone/60">Geser logo dan atur besarnya. Semua logo sponsor tampil dalam kotak berukuran sama.</p>
+      <canvas class="crop-area mt-5 aspect-[5/2] w-full cursor-grab touch-none rounded-xl bg-white active:cursor-grabbing" width="480" height="192" tabindex="0" aria-label="Posisi logo. Geser, atau pakai tombol panah."></canvas>
+      <label class={`${lbl} mt-5`}>Ukuran<input class="crop-besar mt-3 w-full accent-paper" type="range" min="0.3" max="4" step="0.01" /></label>
+      <p class="crop-err mt-3 text-sm text-ruby" role="alert"></p>
+      <div class="mt-4 flex justify-end gap-2"><button type="button" class="crop-batal btn-ghost !px-4 !py-2">Batal</button><button type="submit" class="crop-pakai btn-light !px-4 !py-2">Pakai logo</button></div>
+    </form>
+  </dialog>
   <template class="t-sponsor">
     <div class="baris-sponsor grid grid-cols-2 gap-3 rounded-xl border border-white/10 p-4">
+      <div class="col-span-2 flex flex-wrap items-center gap-4">
+        <img alt="" width="480" height="192" class="lihat-logo hidden h-16 w-40 rounded-lg bg-white" />
+        <label class="btn-ghost relative cursor-pointer !px-4 !py-2 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2"><span class="teks-logo">Upload logo</span><input type="file" accept="image/*" class="pilih-logo sr-only" /></label>
+        <input data-s="logo" type="hidden" />
+      </div>
       <label class={`${lbl} col-span-2`}>Nama<input data-s="nama" required maxlength="80" class={inp} /></label>
-      <label class={`${lbl} max-sm:col-span-2`}>Link logo<input data-s="logo" type="url" pattern="https?://.+" required maxlength="500" placeholder="https://…/logo.png" class={inp} /></label>
-      <label class={`${lbl} max-sm:col-span-2`}>Link saat diklik<input data-s="url" type="url" pattern="https?://.+" required maxlength="500" placeholder="https://…" class={inp} /></label>
+      <label class={`${lbl} col-span-2`}>Link saat diklik<input data-s="url" type="url" pattern="https?://.+" required maxlength="500" placeholder="https://…" class={inp} /></label>
       <button type="button" class="hapus-sponsor col-span-2 w-fit py-2 text-sm text-bone/70 underline underline-offset-4 hover:text-bone">Hapus sponsor ini</button>
     </div>
   </template>
@@ -131,7 +147,7 @@ const lbl = 'block text-[13px] text-bone/60';
 <script>
   import { bulan, esc, hari, jam, scanKamera, tanggal, waktu, type Sponsor } from '../../lib/event';
 
-  interface Ev { slug: string; title: string; description: string; starts_at: string; ends_at: string; location: string; location_url: string; cover_url: string; speaker: string; sponsors: string; capacity: number; status: string }
+  interface Ev { slug: string; title: string; description: string; starts_at: string; ends_at: string; type: string; meeting_url: string; location: string; location_url: string; cover_url: string; speaker: string; sponsors: string; capacity: number; status: string }
   interface Peserta { id: number; event_slug: string; member_code: string; status: string; checked_in_at: string; registered_at: string; source: string; card_name: string; full_name: string; email: string; whatsapp: string; tier: string }
 
   const KEY = 'digitalbar:komdigi'; // sama dengan halaman member, jadi cukup masuk sekali
@@ -279,7 +295,7 @@ const lbl = 'block text-[13px] text-bone/60';
 
   // Buat / ubah event
   const form = $<HTMLFormElement>('.form'), dlg = $<HTMLDialogElement>('.dlg');
-  const FIELDS = ['title', 'starts_at', 'ends_at', 'speaker', 'location', 'location_url', 'description', 'cover_url', 'capacity', 'status'] as const;
+  const FIELDS = ['type', 'title', 'starts_at', 'ends_at', 'speaker', 'meeting_url', 'location', 'location_url', 'description', 'cover_url', 'capacity', 'status'] as const;
   const field = (n: string) => form.elements.namedItem(n) as HTMLInputElement;
   const keInput = (iso: string) => (iso ? new Date(iso).toLocaleString('sv-SE', { timeZone: 'Asia/Pontianak' }).slice(0, 16).replace(' ', 'T') : '');
   let ubah: Ev | null = null;
@@ -288,10 +304,15 @@ const lbl = 'block text-[13px] text-bone/60';
   const isian = (baris: Element, k: string) => baris.querySelector<HTMLInputElement>(`[data-s=${k}]`)!;
   function tambahSponsor(s?: Sponsor) {
     const baris = $<HTMLTemplateElement>('.t-sponsor').content.firstElementChild!.cloneNode(true) as HTMLElement;
-    if (s) for (const k of KOLOM) isian(baris, k).value = s[k];
+    if (s) { for (const k of KOLOM) isian(baris, k).value = s[k]; lihatLogo(baris); }
     $('.sponsor').append(baris);
     batasSponsor();
     return baris;
+  }
+  function lihatLogo(baris: Element) {
+    const img = baris.querySelector<HTMLImageElement>('.lihat-logo')!;
+    img.src = isian(baris, 'logo').value; img.classList.remove('hidden');
+    baris.querySelector('.teks-logo')!.textContent = 'Ganti logo';
   }
   const batasSponsor = () => $('.tambah-sponsor').classList.toggle('hidden', $('.sponsor').children.length >= 12);
   const semuaSponsor = () => [...$('.sponsor').children].map((b) => Object.fromEntries(KOLOM.map((k) => [k, isian(b, k).value])));
@@ -301,10 +322,75 @@ const lbl = 'block text-[13px] text-bone/60';
     if (b) { b.closest('.baris-sponsor')!.remove(); batasSponsor(); }
   });
 
+  // Logo dipotong di browser menjadi PNG 480×192, lalu disimpan. Jadi semua logo seukuran.
+  const crop = $<HTMLDialogElement>('.crop'), area = $<HTMLCanvasElement>('.crop-area'), besar = $<HTMLInputElement>('.crop-besar');
+  const logo = new Image();
+  let geser = { x: 0, y: 0 }, barisLogo: Element;
+  function gambarLogo() {
+    const ctx = area.getContext('2d')!;
+    const skala = Math.min(area.width * 0.85 / logo.naturalWidth, area.height * 0.7 / logo.naturalHeight) * Number(besar.value);
+    const w = logo.naturalWidth * skala, h = logo.naturalHeight * skala;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.clearRect(0, 0, area.width, area.height);
+    ctx.drawImage(logo, (area.width - w) / 2 + geser.x, (area.height - h) / 2 + geser.y, w, h);
+  }
+  function geserLogo(x: number, y: number) { geser = { x: geser.x + x, y: geser.y + y }; gambarLogo(); }
+  $('.sponsor').addEventListener('change', async (x) => {
+    const input = x.target as HTMLInputElement;
+    if (!input.matches('.pilih-logo') || !input.files![0]) return;
+    barisLogo = input.closest('.baris-sponsor')!;
+    logo.src = URL.createObjectURL(input.files![0]);
+    input.value = '';
+    try { await logo.decode(); } catch { $('.f-err').textContent = 'Gambar ini tidak bisa dibuka. Coba file PNG atau JPG.'; return; }
+    $('.f-err').textContent = ''; $('.crop-err').textContent = '';
+    geser = { x: 0, y: 0 }; besar.value = '1';
+    gambarLogo(); crop.showModal();
+  });
+  besar.addEventListener('input', gambarLogo);
+  area.addEventListener('pointerdown', (x) => area.setPointerCapture(x.pointerId));
+  area.addEventListener('pointermove', (x) => {
+    if (!area.hasPointerCapture(x.pointerId)) return;
+    const rasio = area.width / area.clientWidth;
+    geserLogo(x.movementX * rasio, x.movementY * rasio);
+  });
+  area.addEventListener('keydown', (x) => {
+    const arah = { ArrowLeft: [-4, 0], ArrowRight: [4, 0], ArrowUp: [0, -4], ArrowDown: [0, 4] }[x.key];
+    if (arah) { x.preventDefault(); geserLogo(arah[0], arah[1]); }
+  });
+  $('.crop-batal').addEventListener('click', () => crop.close());
+  $('.crop-form').addEventListener('submit', async (x) => {
+    x.preventDefault();
+    const btn = $<HTMLButtonElement>('.crop-pakai');
+    btn.disabled = true; btn.textContent = 'Menyimpan…';
+    try {
+      const data = new FormData();
+      data.append('password', sessionStorage.getItem(KEY)!);
+      data.append('logo', await new Promise<Blob>((ok) => area.toBlob((b) => ok(b!), 'image/png')));
+      const res = await fetch('/api/komdigi/logo', { method: 'POST', body: data });
+      if (!res.ok) throw new Error();
+      isian(barisLogo, 'logo').value = (await res.json()).url;
+      lihatLogo(barisLogo); crop.close();
+    } catch { $('.crop-err').textContent = 'Logo belum tersimpan. Coba lagi sebentar.'; }
+    finally { btn.disabled = false; btn.textContent = 'Pakai logo'; }
+  });
+
+  // Event online butuh link meeting sebelum pendaftaran dibuka, supaya konfirmasi ke peserta selalu berisi link.
+  function jenis() {
+    const online = field('type').value === 'online';
+    document.querySelectorAll('.f-online').forEach((el) => el.classList.toggle('hidden', !online));
+    document.querySelectorAll('.f-offline').forEach((el) => el.classList.toggle('hidden', online));
+    field('location').disabled = field('location_url').disabled = online;
+    field('meeting_url').disabled = !online;
+    field('meeting_url').required = field('status').value === 'terbit';
+  }
+  field('type').addEventListener('change', jenis);
+  field('status').addEventListener('change', jenis);
+
   function buka(e: Ev | null) {
     ubah = e; form.reset(); $('.f-err').textContent = '';
     $('.f-title').textContent = e ? 'Ubah event' : 'Buat event';
     if (e) for (const n of FIELDS) field(n).value = n === 'starts_at' || n === 'ends_at' ? keInput(e[n]) : String(e[n] ?? '');
+    jenis();
     $('.sponsor').replaceChildren(); batasSponsor();
     JSON.parse(e?.sponsors || '[]').forEach((s: Sponsor) => tambahSponsor(s));
     dlg.showModal();
@@ -322,6 +408,7 @@ const lbl = 'block text-[13px] text-bone/60';
     x.preventDefault();
     const d = Object.fromEntries(FIELDS.map((n) => [n, field(n).value]));
     if (d.ends_at <= d.starts_at) { $('.f-err').textContent = 'Waktu selesai harus setelah waktu mulai.'; return; }
+    if (semuaSponsor().some((s) => !s.logo)) { $('.f-err').textContent = 'Upload logo untuk tiap sponsor dulu.'; return; }
     d.starts_at += ':00+07:00'; d.ends_at += ':00+07:00';
     const slug = ubah?.slug ?? slugBaru(d.title);
     const btn = $<HTMLButtonElement>('.f-save');

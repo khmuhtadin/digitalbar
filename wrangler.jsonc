@@ -6,10 +6,12 @@
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
-    "run_worker_first": ["/api/*", "/kartu", "/kartu/", "/event", "/event/*", "/join-komunitas", "/join-komunitas/"],
+    "run_worker_first": ["/api/*", "/kartu", "/kartu/", "/event", "/event/*", "/logo/*", "/join-komunitas", "/join-komunitas/"],
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash"
   },
+  // Logo sponsor (namespace digitalbar-logo)
+  "kv_namespaces": [{ "binding": "LOGO", "id": "62ad7498308e41439988d19922ce7172" }],
   "routes": [
     { "pattern": "digitalbar.id", "custom_domain": true }
   ],

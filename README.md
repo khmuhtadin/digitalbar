@@ -49,10 +49,12 @@ Alamat n8n bisa diganti lewat variabel `N8N_WEBHOOK_BASE` (bawaan: `https://n8n.
 ## Event
 
 - **Pengurus** membuat event di `/komdigi/event` (password sama dengan `/komdigi`). Status: *draf* belum tampil, *segera* tampil tapi pendaftaran belum dibuka, *terbit* menerima pendaftaran, *tutup* tampil tanpa pendaftaran.
-- **Pemateri dan sponsor** diisi di form event. Nama pemateri tampil di daftar event, logo sponsor tampil di halaman event sebagai "Didukung oleh" dan bisa diklik.
+- **Jenis event** dipilih di awal form. *Offline* memakai tempat dan link peta. *Online* memakai link meeting, yang wajib diisi sebelum status *terbit*. Link meeting tidak pernah ada di `event-publik`; hanya dikirim lewat WhatsApp, email, dan balasan `event-daftar` untuk member yang sudah terdaftar.
+- **Pemateri dan sponsor** diisi di form event. Logo sponsor diupload dan dipotong di browser menjadi PNG 480×192, lalu disimpan di Cloudflare KV (`LOGO`) dan tampil di `/logo/<id>.png`.
+- **Pesan peserta** (WhatsApp dan email HTML) disusun di workflow *Event: Kabari Peserta*, berbeda untuk: terdaftar offline, terdaftar online, daftar tunggu, dan dapat tempat.
 - **Member** membuka `/event/<slug>`, scan QR kartunya (atau pilih screenshot QR), dan langsung terdaftar. Kartu diingat di perangkat itu, jadi event berikutnya cukup satu ketukan.
 - **Bukan member** lewat `/gabung?event=<slug>`. Setelah konfirmasi, otomatis terdaftar di event itu.
 - **Hari H**: scan QR peserta di `/komdigi/event`. Member yang belum mendaftar langsung didaftarkan. Kartunya dapat stempel HADIR.
 - Kuota penuh: pendaftar berikutnya masuk daftar tunggu, lalu pengurus menekan *Beri tempat*.
 
-Di n8n: workflow *Event: Pendaftaran* dan *Event: Admin & Check-in*, tabel `community_events` dan `community_event_registrations`.
+Di n8n: workflow *Event: Pendaftaran*, *Event: Admin & Check-in*, dan *Event: Kabari Peserta*, tabel `community_events` dan `community_event_registrations`.

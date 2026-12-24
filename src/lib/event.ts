@@ -7,11 +7,11 @@ export interface Avatar { inisial: string; warna: string }
 export interface Sponsor { nama: string; logo: string; url: string }
 export interface EventItem {
   slug: string; title: string; description: string; starts_at: string; ends_at: string;
-  location: string; location_url: string; cover_url: string; speaker: string; sponsors: Sponsor[];
+  type: 'online' | 'offline'; location: string; location_url: string; cover_url: string; speaker: string; sponsors: Sponsor[];
   capacity: number; registered: number; ended: boolean; open: boolean; soon: boolean; full: boolean; avatar: Avatar[];
 }
 export interface Kartu { token: string; nama?: string; kode?: string }
-export interface Hasil { status: 'terdaftar' | 'antre' | 'tutup' | 'bukan_member' | 'event_tidak_ada'; nama: string; kode: string; baru?: boolean }
+export interface Hasil { status: 'terdaftar' | 'antre' | 'tutup' | 'bukan_member' | 'event_tidak_ada' | 'belum'; nama: string; kode: string; baru?: boolean; meeting_url?: string }
 
 const TZ = 'Asia/Pontianak';
 const fmt = (iso: string, opts: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat('id-ID', { timeZone: TZ, ...opts }).format(new Date(iso));
@@ -81,6 +81,15 @@ export async function daftarEvent(slug: string, token: string, sumber = 'web'): 
     localStorage.setItem(STATUS, JSON.stringify({ ...semuaStatus(), [slug]: hasil.status }));
     if (hasil.baru) (window as any).op?.('track', 'event_terdaftar', { event: slug, status: hasil.status });
   }
+  return hasil;
+}
+
+// Pendaftaran yang sudah ada: status terbaru dan link acara online. Tidak mendaftarkan siapa pun.
+export async function cekEvent(slug: string, token: string): Promise<Hasil> {
+  const res = await fetch('/api/event/daftar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ slug, token, cek: true }) });
+  if (!res.ok) throw new Error(String(res.status));
+  const hasil: Hasil = await res.json();
+  localStorage.setItem(STATUS, JSON.stringify({ ...semuaStatus(), [slug]: hasil.status === 'terdaftar' || hasil.status === 'antre' ? hasil.status : undefined }));
   return hasil;
 }
 
