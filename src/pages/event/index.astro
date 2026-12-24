@@ -38,7 +38,7 @@ import { SITE } from '../../lib/site';
           <h3 class="mt-1 break-words text-xl font-semibold leading-tight tracking-[-0.02em]">${esc(e.title)}</h3>
           <div class="mt-3 flex items-center gap-2 text-bone/60">
             <span class="flex" aria-hidden="true"><img src="/favicon.svg" alt="" class="${bulat}" />${e.speaker ? `<span class="${bulat} -ml-2 grid place-items-center bg-diamond text-[11px] font-bold text-ink">${esc(e.speaker[0].toUpperCase())}</span>` : ''}</span>
-            <p class="min-w-0 truncate">Oleh digitalbar${e.speaker ? ` &amp; ${esc(e.speaker)}` : ''}</p>
+            <p class="min-w-0 break-words leading-snug">Oleh digitalbar${e.speaker ? ` &amp; ${esc(e.speaker)}` : ''}</p>
           </div>
           <div class="mt-2 flex items-center gap-2 text-bone/60">
             <svg viewBox="0 0 24 24" class="size-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true">${online ? '<rect x="3" y="6" width="12" height="12" rx="2.5" /><path d="m15 11 6-3.5v9L15 13Z" />' : '<path d="M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.5C5 14.9 12 21 12 21Z" /><circle cx="12" cy="9.5" r="2.5" />'}</svg>
