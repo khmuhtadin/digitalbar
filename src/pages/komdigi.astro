@@ -3,23 +3,23 @@ import Base from '../layouts/Base.astro';
 import Logo from '../components/Logo.astro';
 import { TIERS } from '../lib/site';
 import { ROLES, FIELDS, REGIONS, EXPERIENCES, COLORS } from '../lib/options';
-const inp = 'mt-1 w-full rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-[14px] text-bone outline-none transition focus:border-bone/60';
-const lbl = 'block text-[12px] text-bone/55';
+const inp = 'mt-1 w-full rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-bone transition-colors focus:border-bone/60';
+const lbl = 'block text-[13px] text-bone/65';
 ---
 <Base title="Admin — digitalbar" noindex>
   <header class="border-b border-white/5">
     <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4">
-      <a href="/" class="text-lg text-bone"><Logo /></a>
-      <div class="flex items-center gap-3">
-        <span class="font-mono text-[11px] uppercase tracking-[0.22em] text-bone/45">Admin</span>
-        <a href="/komdigi/event" class="text-sm text-bone/60 hover:text-bone">Event</a>
-        <button type="button" class="a-logout hidden text-sm text-bone/60 hover:text-bone">Keluar</button>
+      <a href="/" class="tap text-lg text-bone"><Logo /></a>
+      <div class="flex items-center gap-5">
+        <span class="font-mono text-[11px] uppercase tracking-[0.22em] text-bone/60">Admin</span>
+        <a href="/komdigi/event" class="tap text-sm text-bone/60 hover:text-bone">Event</a>
+        <button type="button" class="a-logout tap hidden text-sm text-bone/60 hover:text-bone">Keluar</button>
       </div>
     </nav>
   </header>
 
   <!-- Masuk -->
-  <main class="a-login mx-auto grid min-h-[70vh] max-w-sm place-items-center px-5">
+  <main class="a-login mx-auto grid min-h-[70svh] max-w-sm place-items-center px-5">
     <form class="w-full">
       <p class="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.22em] text-bone/50">
         <span class="relative h-px w-10 bg-bone/25"><i class="absolute -top-[3px] left-1/2 size-[7px] -translate-x-1/2 rounded-full border border-bone/50 bg-ink"></i></span>
@@ -27,8 +27,8 @@ const lbl = 'block text-[12px] text-bone/55';
       </p>
       <h1 class="mt-4 text-3xl font-bold tracking-[-0.03em]">Daftar member</h1>
       <label class="mt-6 block text-sm text-bone/60" for="pw">Password</label>
-      <input id="pw" type="password" autocomplete="current-password" required class="mt-1.5 w-full rounded-xl border border-white/15 bg-white/5 px-3.5 py-2.5 text-[15px] text-bone outline-none transition focus:border-bone/60" />
-      <p class="a-err mt-3 hidden text-sm text-ruby"></p>
+      <input id="pw" type="password" autocomplete="current-password" required class="mt-1.5 w-full rounded-xl border border-white/15 bg-white/5 px-3.5 py-2.5 text-bone transition-colors focus:border-bone/60" />
+      <p role="alert" class="a-err mt-3 hidden text-sm text-ruby"></p>
       <button type="submit" class="a-submit btn-light mt-5 w-full">Masuk</button>
     </form>
   </main>
@@ -37,8 +37,8 @@ const lbl = 'block text-[12px] text-bone/55';
   <main class="a-app mx-auto hidden max-w-7xl px-5 pb-20 pt-8">
     <div class="flex flex-wrap items-end justify-between gap-4">
       <div>
-        <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-bone/45">Member terverifikasi</p>
-        <h1 class="mt-2 text-3xl font-bold tracking-[-0.03em]"><span class="a-total">0</span> warga digital</h1>
+        <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-bone/60">Member terverifikasi</p>
+        <h1 class="mt-2 text-3xl font-bold tracking-[-0.03em]"><span class="a-total tabular-nums">0</span> warga digital</h1>
       </div>
       <div class="flex flex-wrap gap-2">
         <button type="button" class="a-refresh btn-ghost !px-4 !py-2">Muat ulang</button>
@@ -55,8 +55,8 @@ const lbl = 'block text-[12px] text-bone/55';
     </div>
 
     <div class="mt-6 flex flex-wrap gap-3">
-      <input type="search" placeholder="Cari nama, kode, email, asal…" class="a-q min-w-[240px] flex-1 rounded-xl border border-white/15 bg-white/5 px-3.5 py-2.5 text-[15px] text-bone outline-none placeholder:text-bone/35 focus:border-bone/60" />
-      <select class="a-tier rounded-xl border border-white/15 bg-white/5 px-3.5 py-2.5 text-[15px] text-bone outline-none focus:border-bone/60">
+      <input type="search" aria-label="Cari member" autocomplete="off" spellcheck="false" placeholder="Cari nama, kode, email, asal…" class="a-q min-w-[240px] flex-1 rounded-xl border border-white/15 bg-white/5 px-3.5 py-2.5 text-bone placeholder:text-bone/50 focus:border-bone/60" />
+      <select aria-label="Saring tier" class="a-tier rounded-xl border border-white/15 bg-white/5 px-3.5 py-2.5 text-bone focus:border-bone/60">
         <option value="">Semua tier</option>
         {TIERS.map((t) => <option value={t.name}>{t.name}</option>)}
       </select>
@@ -80,7 +80,7 @@ const lbl = 'block text-[12px] text-bone/55';
         </thead>
         <tbody class="a-rows divide-y divide-white/5"></tbody>
       </table>
-      <p class="a-empty hidden px-4 py-10 text-center text-sm text-bone/45">Belum ada member yang cocok.</p>
+      <p class="a-empty hidden px-4 py-10 text-center text-sm text-bone/60">Belum ada member yang cocok.</p>
     </div>
   </main>
 
@@ -89,26 +89,26 @@ const lbl = 'block text-[12px] text-bone/55';
     <form method="dialog" class="a-edit">
       <div class="flex items-start justify-between gap-4 border-b border-white/5 px-6 py-5">
         <div>
-          <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-bone/45">Ubah data member</p>
+          <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-bone/60">Ubah data member</p>
           <h2 class="e-title mt-1 text-xl font-bold tracking-[-0.02em]"></h2>
         </div>
-        <button type="button" class="e-close text-2xl leading-none text-bone/50 hover:text-bone" aria-label="Tutup">&times;</button>
+        <button type="button" class="e-close tap text-2xl leading-none text-bone/50 hover:text-bone" aria-label="Tutup">&times;</button>
       </div>
-      <div class="grid max-h-[65vh] grid-cols-2 gap-x-4 gap-y-3.5 overflow-y-auto px-6 py-5">
+      <div class="grid max-h-[65dvh] grid-cols-2 gap-x-4 gap-y-3.5 overflow-y-auto px-6 py-5">
         <label class={lbl}>Nomor member<input name="member_no" type="number" min="1" required class={inp} /></label>
         <label class={lbl}>Tier
           <select name="tier" class={inp}>{TIERS.map((t) => <option value={t.name}>{t.name}</option>)}</select>
-          <span class="e-hint mt-1 block font-mono text-[10.5px] tracking-[0.08em] text-bone/40"></span>
+          <span class="e-hint mt-1 block font-mono text-[10.5px] tracking-[0.08em] text-bone/60"></span>
         </label>
         <label class={lbl}>Nama di kartu<input name="card_name" maxlength="16" required class={inp} /></label>
         <label class={lbl}>Nama lengkap<input name="full_name" class={inp} /></label>
         <label class={lbl}>Email<input name="email" type="email" class={inp} /></label>
-        <label class={lbl}>No. WhatsApp<input name="whatsapp" class={inp} /></label>
+        <label class={lbl}>No. WhatsApp<input name="whatsapp" type="tel" class={inp} /></label>
         <fieldset class="col-span-2">
           <legend class={lbl}>Minat</legend>
           <div class="mt-1.5 flex flex-wrap gap-1.5">
             {ROLES.map((r) => (
-              <label class="e-chip cursor-pointer rounded-full border border-white/15 px-2.5 py-1 text-[12.5px] text-bone/70 transition has-[:checked]:border-bone has-[:checked]:bg-bone has-[:checked]:text-ink">
+              <label class="e-chip cursor-pointer rounded-full border border-white/15 px-2.5 py-1 text-[12.5px] text-bone/70 transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:checked]:border-bone has-[:checked]:bg-bone has-[:checked]:text-ink">
                 <input type="checkbox" name="roles" value={r} class="sr-only" />{r}
               </label>
             ))}
@@ -120,13 +120,13 @@ const lbl = 'block text-[12px] text-bone/55';
         <label class={lbl}>Warna aksen<select name="card_color" class={inp}>{COLORS.map((c) => <option>{c.name}</option>)}</select></label>
         <label class={`${lbl} col-span-2`}>LinkedIn<input name="linkedin" class={inp} /></label>
         <label class={`${lbl} col-span-2`}>Stempel tambahan<input name="stamps" placeholder="mis. meetup-1, speaker, ajak-3" class={inp} />
-          <span class="mt-1 block text-[11px] text-bone/40">Pisahkan dengan koma. Kata kunci: meetup, hired, partner, speaker, mentor, volunteer, karya, ajak-1/3/5/10.</span>
+          <span class="mt-1 block text-[11px] text-bone/60">Pisahkan dengan koma. Kata kunci: meetup, hired, partner, speaker, mentor, volunteer, karya, ajak-1/3/5/10.</span>
         </label>
         <label class={lbl}>Diajak oleh<input name="referred_by" placeholder="DGB-0001" class={inp} /></label>
         <label class={lbl}>Jumlah teman diajak<input name="referral_count" type="number" min="0" class={inp} /></label>
       </div>
       <div class="flex items-center justify-between gap-3 border-t border-white/5 px-6 py-4">
-        <p class="e-err text-sm text-ruby"></p>
+        <p role="alert" class="e-err text-sm text-ruby"></p>
         <div class="flex gap-2">
           <button type="button" class="e-close btn-ghost !px-4 !py-2">Batal</button>
           <button type="submit" class="e-save btn-light !px-4 !py-2">Simpan</button>
@@ -134,7 +134,7 @@ const lbl = 'block text-[12px] text-bone/55';
       </div>
     </form>
   </dialog>
-  <div class="a-toast pointer-events-none fixed bottom-6 left-1/2 -translate-x-1/2 rounded-full bg-bone px-4 py-2 text-sm text-ink opacity-0 transition-opacity"></div>
+  <div class="a-toast pointer-events-none fixed bottom-[calc(1.5rem+env(safe-area-inset-bottom,0px))] left-1/2 -translate-x-1/2 rounded-full bg-bone px-4 py-2 text-sm text-ink opacity-0 transition-opacity"></div>
 </Base>
 
 <script>
@@ -171,13 +171,13 @@ const lbl = 'block text-[12px] text-bone/55';
         <td class="px-4 py-3 font-mono text-[13px] text-bone">${esc(m.member_code)}</td>
         <td class="px-4 py-3"><div class="font-semibold text-bone">${esc(m.card_name)}</div><div class="text-bone/50">${esc(m.full_name)}</div></td>
         <td class="px-4 py-3"><span class="inline-flex items-center gap-2 text-bone/80"><i class="size-2 rounded-full" style="background:${COLORS[m.tier] || '#8b7cf6'}"></i>${esc(m.tier)}</span></td>
-        <td class="px-4 py-3"><a class="block text-bone/80 hover:text-bone" href="mailto:${esc(m.email)}">${esc(m.email)}</a>${wa ? `<a class="block font-mono text-[12px] text-bone/50 hover:text-bone" href="https://wa.me/${wa}" target="_blank" rel="noopener">+${wa}</a>` : ''}</td>
+        <td class="px-4 py-3"><a class="block pointer-coarse:py-3 text-bone/80 hover:text-bone" href="mailto:${esc(m.email)}">${esc(m.email)}</a>${wa ? `<a class="block pointer-coarse:py-3 font-mono text-[12px] text-bone/50 hover:text-bone" href="https://wa.me/${wa}" target="_blank" rel="noopener">+${wa}</a>` : ''}</td>
         <td class="max-w-[220px] px-4 py-3 text-bone/70">${esc(m.roles)}</td>
-        <td class="px-4 py-3 text-bone/70">${esc(m.field)}<div class="text-bone/45">${esc(m.experience)}</div></td>
+        <td class="px-4 py-3 text-bone/70">${esc(m.field)}<div class="text-bone/60">${esc(m.experience)}</div></td>
         <td class="px-4 py-3 text-bone/70">${esc(m.city)}</td>
-        <td class="px-4 py-3 font-mono text-[13px] text-bone/70">${Number(m.referral_count || 0)}${m.referred_by ? `<div class="text-[11px] text-bone/40">dari ${esc(m.referred_by)}</div>` : ''}</td>
+        <td class="px-4 py-3 font-mono text-[13px] text-bone/70">${Number(m.referral_count || 0)}${m.referred_by ? `<div class="text-[11px] text-bone/60">dari ${esc(m.referred_by)}</div>` : ''}</td>
         <td class="whitespace-nowrap px-4 py-3 text-bone/60">${date(m.joined_at)}</td>
-        <td class="whitespace-nowrap px-4 py-3"><button type="button" data-edit="${esc(m.id)}" class="mr-3 rounded-full border border-white/15 px-3 py-1 text-[12.5px] text-bone/80 hover:bg-white/10">Ubah</button><a class="text-bone/60 underline-offset-4 hover:text-bone hover:underline" href="/kartu?id=${encodeURIComponent(m.token)}" target="_blank" rel="noopener">Kartu ↗</a></td>
+        <td class="whitespace-nowrap px-4 py-3"><button type="button" data-edit="${esc(m.id)}" class="mr-3 rounded-full border border-white/15 px-3.5 py-2 pointer-coarse:py-3 text-[13px] text-bone/80 hover:bg-white/10">Ubah</button><a class="tap text-bone/60 underline-offset-4 hover:text-bone hover:underline" href="/kartu?id=${encodeURIComponent(m.token)}" target="_blank" rel="noopener">Kartu ↗</a></td>
       </tr>`;
     }).join('');
   }

@@ -18,7 +18,7 @@ import { SITE } from '../../lib/site';
       </div>
       <div class="mt-4 flex items-center gap-4">
         <div class="grid size-12 shrink-0 place-items-center rounded-xl border border-white/15 text-bone/70" aria-hidden="true"><svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.5C5 14.9 12 21 12 21Z" /><circle cx="12" cy="9.5" r="2.5" /></svg></div>
-        <div class="min-w-0"><p class="d-loc break-words font-medium"></p><a class="d-map hidden text-sm text-bone/65 underline underline-offset-4 hover:text-bone" target="_blank" rel="noopener">Buka di peta</a></div>
+        <div class="min-w-0"><p class="d-loc break-words font-medium"></p><a class="d-map tap hidden text-sm text-bone/65 underline underline-offset-4 hover:text-bone" target="_blank" rel="noopener">Buka di peta</a></div>
       </div>
         <div class="paper mt-8 rounded-[22px] p-6" aria-live="polite">
           <p class="d-quota text-sm text-muted"></p>
@@ -27,10 +27,10 @@ import { SITE } from '../../lib/site';
             <h2 class="mt-1 text-2xl font-bold tracking-[-0.02em]">Daftar event ini</h2>
             <button type="button" class="d-pakai btn-ink mt-5 hidden w-full"></button>
             <button type="button" class="d-scan btn-ink mt-5 w-full">Scan QR kartu member</button>
-            <label class="d-galeri btn mt-2 w-full cursor-pointer border-[1.5px] border-ink/25 hover:border-ink">Pilih screenshot QR<input type="file" accept="image/*" class="sr-only" /></label>
-            <button type="button" class="d-ganti mt-4 hidden w-full text-sm text-muted underline underline-offset-4">Pakai kartu lain</button>
+            <label class="d-galeri btn mt-2 w-full cursor-pointer border-[1.5px] border-ink/25 hover:border-ink has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2">Pilih screenshot QR<input type="file" accept="image/*" class="sr-only" /></label>
+            <button type="button" class="d-ganti mt-2 hidden w-full py-3 text-sm text-muted underline underline-offset-4">Pakai kartu lain</button>
             <p class="mt-3 text-center text-sm text-muted">QR ada di balik kartu member-mu.</p>
-            <div class="mt-5 border-t border-ink/10 pt-5 text-center text-sm">Belum jadi member? <a class="d-gabung font-semibold underline underline-offset-4">Gabung dan daftar</a></div>
+            <div class="mt-5 border-t border-ink/10 pt-5 text-center text-sm">Belum jadi member? <a class="d-gabung tap font-semibold underline underline-offset-4">Gabung dan daftar</a></div>
           </div>
 
           <div class="d-state hidden" data-state="scan">
@@ -46,7 +46,7 @@ import { SITE } from '../../lib/site';
             <p class="d-oktext mt-2 text-ink/70"></p>
             <a class="d-tiket btn-ink mt-5 w-full">Buka kartu saya</a>
             <a class="d-kal btn mt-2 w-full border-[1.5px] border-ink/25" target="_blank" rel="noopener">Simpan ke Google Calendar</a>
-            <button type="button" class="d-lain mt-4 w-full text-sm text-muted underline underline-offset-4">Daftarkan kartu lain</button>
+            <button type="button" class="d-lain mt-2 w-full py-3 text-sm text-muted underline underline-offset-4">Daftarkan kartu lain</button>
           </div>
 
           <div class="d-state hidden" data-state="tutup">
@@ -65,7 +65,7 @@ import { SITE } from '../../lib/site';
       </section>
       <section>
         <h2 class="border-b border-white/10 pb-3 text-sm font-medium text-bone/70">Diselenggarakan oleh</h2>
-        <a href="/" class="mt-4 inline-block text-lg text-bone"><Logo /></a>
+        <a href="/" class="tap mt-4 inline-block text-lg text-bone"><Logo /></a>
       </section>
     </div>
 

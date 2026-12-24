@@ -1,22 +1,22 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Logo from '../../components/Logo.astro';
-const inp = 'mt-1 w-full rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-[16px] text-bone outline-none transition [color-scheme:dark] focus:border-bone/60';
+const inp = 'mt-1 w-full rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-bone transition-colors focus:border-bone/60';
 const lbl = 'block text-[13px] text-bone/60';
 ---
 <Base title="Admin event — digitalbar" noindex>
   <header class="border-b border-white/5">
     <nav class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
-      <a href="/" class="text-lg text-bone"><Logo /></a>
+      <a href="/" class="tap text-lg text-bone"><Logo /></a>
       <div class="flex items-center gap-5 text-sm">
-        <a href="/komdigi" class="text-bone/60 hover:text-bone">Member</a>
-        <a href="/komdigi/event" class="text-bone">Event</a>
-        <button type="button" class="logout hidden text-bone/60 hover:text-bone">Keluar</button>
+        <a href="/komdigi" class="tap text-bone/60 hover:text-bone">Member</a>
+        <a href="/komdigi/event" aria-current="page" class="tap text-bone">Event</a>
+        <button type="button" class="logout tap hidden text-bone/60 hover:text-bone">Keluar</button>
       </div>
     </nav>
   </header>
 
-  <main class="v-login mx-auto grid min-h-[70vh] max-w-sm place-items-center px-5">
+  <main class="v-login mx-auto grid min-h-[70svh] max-w-sm place-items-center px-5">
     <form class="w-full">
       <h1 class="text-3xl font-bold tracking-[-0.03em]">Kelola event</h1>
       <p class="mt-2 text-sm text-bone/60">Password sama dengan halaman member.</p>
@@ -36,7 +36,7 @@ const lbl = 'block text-[13px] text-bone/60';
   </main>
 
   <main class="v-event mx-auto hidden max-w-6xl px-5 pb-20 pt-8">
-    <button type="button" class="back -ml-1 px-1 py-2 text-sm text-bone/60 hover:text-bone">← Semua event</button>
+    <button type="button" class="back -ml-1 px-1 py-3 text-sm text-bone/60 hover:text-bone">← Semua event</button>
     <div class="mt-4 grid gap-x-12 gap-y-10 lg:grid-cols-[minmax(0,1fr)_360px] lg:grid-rows-[auto_1fr]">
       <header class="flex min-w-0 items-start gap-5">
         <div class="t-tile"></div>
@@ -46,8 +46,8 @@ const lbl = 'block text-[13px] text-bone/60';
           <p class="t-loc text-bone/70"></p>
           <div class="mt-3 flex flex-wrap items-center gap-x-5 text-sm">
             <span class="t-status font-semibold"></span>
-            <button type="button" class="edit py-2 text-bone/70 underline underline-offset-4 hover:text-bone">Ubah event</button>
-            <a class="t-link py-2 text-bone/70 underline underline-offset-4 hover:text-bone" target="_blank">Lihat halaman</a>
+            <button type="button" class="edit py-3 text-bone/70 underline underline-offset-4 hover:text-bone">Ubah event</button>
+            <a class="t-link py-3 text-bone/70 underline underline-offset-4 hover:text-bone" target="_blank">Lihat halaman</a>
           </div>
         </div>
       </header>
@@ -55,14 +55,14 @@ const lbl = 'block text-[13px] text-bone/60';
       <aside class="lg:col-start-2 lg:row-span-2 lg:row-start-1">
         <div class="paper rounded-[22px] p-6 lg:sticky lg:top-8">
           <p class="flex items-baseline gap-2"><b class="t-hadir text-6xl leading-none tracking-[-0.04em] tabular-nums">0</b><span class="text-ink/70">hadir dari <span class="t-daftar tabular-nums">0</span> peserta</span></p>
-          <div class="mt-4 h-2 overflow-hidden rounded-full bg-ink/10"><div class="t-bar h-full rounded-full bg-emerald transition-[width] duration-300 motion-reduce:transition-none" style="width:0"></div></div>
+          <div class="mt-4 h-2 overflow-hidden rounded-full bg-ink/10"><div class="t-bar h-full origin-left rounded-full bg-emerald transition-transform duration-200 ease-out" style="transform:scaleX(0)"></div></div>
           <div class="hasil mt-5 hidden rounded-2xl px-5 py-4" role="status" aria-live="assertive"><p class="h-judul text-xl font-bold leading-tight"></p><p class="h-teks mt-1 text-sm"></p></div>
           <video class="cam mt-5 hidden aspect-square w-full rounded-2xl bg-ink object-cover" muted playsinline></video>
           <button type="button" class="scan btn-ink mt-5 w-full">Scan QR peserta</button>
           <form class="manual mt-5 border-t border-ink/10 pt-5">
-            <label class="block text-sm text-ink/70" for="kode">Atau ketik kode member</label>
+            <label class="block text-sm text-ink/70" for="kode">Atau ketik nomor member</label>
             <div class="mt-2 flex gap-2">
-              <input id="kode" name="kode" placeholder="DGB-0007" autocomplete="off" required class="min-w-0 flex-1 rounded-xl border-[1.5px] border-ink/20 bg-white/70 px-3 py-2 text-[16px] outline-none focus:border-ink" />
+              <input id="kode" name="kode" placeholder="0007" inputmode="numeric" autocomplete="off" spellcheck="false" enterkeyhint="go" required class="min-w-0 flex-1 rounded-xl border-[1.5px] border-ink/20 bg-white/70 px-3 py-2 focus:border-ink" />
               <button type="submit" class="btn border-[1.5px] border-ink/25 !px-4 !py-2 hover:border-ink">Check-in</button>
             </div>
           </form>
@@ -74,13 +74,13 @@ const lbl = 'block text-[13px] text-bone/60';
         <div class="flex items-center justify-between gap-4">
           <h2 class="text-xl font-bold">Peserta</h2>
           <div class="flex gap-5 text-sm text-bone/70">
-            <button type="button" class="reload py-2 hover:text-bone">Muat ulang</button>
-            <button type="button" class="csv py-2 hover:text-bone">Unduh CSV</button>
+            <button type="button" class="reload py-3 hover:text-bone">Muat ulang</button>
+            <button type="button" class="csv py-3 hover:text-bone">Unduh CSV</button>
           </div>
         </div>
         <div class="alat mt-3 flex flex-col gap-3 sm:flex-row">
-          <input class="cari min-w-0 flex-1 rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-[16px] outline-none focus:border-bone/60" type="search" placeholder="Cari nama atau kode" aria-label="Cari peserta" />
-          <select class="saring rounded-xl border border-white/15 bg-night-2 px-3 py-2 text-[16px] outline-none [color-scheme:dark] focus:border-bone/60" aria-label="Saring peserta"></select>
+          <input class="cari min-w-0 flex-1 rounded-xl border border-white/15 bg-white/5 px-3 py-2 focus:border-bone/60" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="Cari nama atau kode" aria-label="Cari peserta" />
+          <select class="saring rounded-xl border border-white/15 bg-white/5 px-3 py-2 focus:border-bone/60" aria-label="Saring peserta"></select>
         </div>
         <ul class="rows mt-3 divide-y divide-white/10"></ul>
         <p class="empty mt-3 rounded-[20px] border border-dashed border-white/15 px-6 py-12 text-center text-bone/60"></p>
@@ -91,17 +91,17 @@ const lbl = 'block text-[13px] text-bone/60';
   <dialog class="dlg m-auto w-[min(620px,calc(100vw-2rem))] rounded-[22px] border border-white/10 bg-[#111217] p-0 text-bone backdrop:bg-black/70">
     <form class="form">
       <h2 class="f-title border-b border-white/5 px-6 py-5 text-xl font-bold"></h2>
-      <div class="grid max-h-[65vh] grid-cols-2 gap-4 overflow-y-auto px-6 py-5">
+      <div class="grid max-h-[65dvh] grid-cols-2 gap-4 overflow-y-auto px-6 py-5">
         <label class={`${lbl} col-span-2`}>Judul<input name="title" required maxlength="120" class={inp} /></label>
         <label class={`${lbl} max-sm:col-span-2`}>Mulai (WIB)<input name="starts_at" type="datetime-local" required class={inp} /></label>
         <label class={`${lbl} max-sm:col-span-2`}>Selesai (WIB)<input name="ends_at" type="datetime-local" required class={inp} /></label>
         <label class={`${lbl} col-span-2`}>Tempat<input name="location" required maxlength="200" class={inp} /></label>
-        <label class={`${lbl} col-span-2`}>Link peta (tampil untuk umum)<input name="location_url" type="url" placeholder="https://maps.app.goo.gl/..." class={inp} /></label>
+        <label class={`${lbl} col-span-2`}>Link peta (tampil untuk umum)<input name="location_url" type="url" placeholder="https://maps.app.goo.gl/…" class={inp} /></label>
         <label class={`${lbl} col-span-2`}>Deskripsi<textarea name="description" rows="5" maxlength="5000" class={inp}></textarea></label>
         <label class={`${lbl} col-span-2`}>Link gambar sampul, sebaiknya persegi (opsional)<input name="cover_url" type="url" class={inp} /></label>
         <label class={lbl}>Kuota (0 = tanpa batas)<input name="capacity" type="number" min="0" value="0" required class={inp} /></label>
         <label class={lbl}>Status<select name="status" class={inp}>
-          <option value="draf" class="text-ink">Draf (belum tampil)</option><option value="terbit" class="text-ink">Terbit, terima pendaftaran</option><option value="tutup" class="text-ink">Tampil, pendaftaran ditutup</option>
+          <option value="draf">Draf (belum tampil)</option><option value="terbit">Terbit, terima pendaftaran</option><option value="tutup">Tampil, pendaftaran ditutup</option>
         </select></label>
       </div>
       <div class="flex items-center justify-between gap-3 border-t border-white/5 px-6 py-4">
@@ -160,7 +160,7 @@ const lbl = 'block text-[13px] text-bone/60';
     const wa = p.whatsapp.replace(/\D/g, '');
     const tombol = (ke: string, teks: string) => `<button type="button" data-ke="${ke}" class="btn-ghost !px-4 !py-2">${teks}</button>`;
     const aksi = p.checked_in_at ? `<span class="text-sm font-semibold text-emerald">Hadir ${jam(p.checked_in_at)}</span>`
-      : p.status === 'terdaftar' ? `<button type="button" data-ke="batal" class="px-2 py-2 text-sm text-bone/60 hover:text-bone">Batalkan</button>${tombol('hadir', 'Check-in')}`
+      : p.status === 'terdaftar' ? `<button type="button" data-ke="batal" class="px-2 py-3 text-sm text-bone/60 hover:text-bone">Batalkan</button>${tombol('hadir', 'Check-in')}`
       : `<span class="text-sm text-bone/60">${LABEL[p.status]}</span>${tombol('terdaftar', p.status === 'antre' ? 'Beri tempat' : 'Daftarkan lagi')}`;
     return `<li data-id="${p.id}" class="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-4">
       <div class="min-w-0"><p><b>${esc(p.full_name || p.card_name)}</b> <span class="ml-1 font-mono text-xs text-bone/60">${esc(p.member_code)}</span></p>
@@ -182,7 +182,7 @@ const lbl = 'block text-[13px] text-bone/60';
   }
 
   function gambar() {
-    $('.events').innerHTML = events.map((e) => `<button type="button" data-slug="${esc(e.slug)}" class="paper flex w-full items-center gap-5 rounded-[20px] p-5 text-left transition-transform hover:-translate-y-0.5">
+    $('.events').innerHTML = events.map((e) => `<button type="button" data-slug="${esc(e.slug)}" class="paper flex w-full items-center gap-5 rounded-[20px] p-5 text-left transition-[translate,scale] duration-150 ease-out hover:-translate-y-0.5 active:scale-[0.99]">
       ${tile(e, 'bg-ink text-paper')}
       <span class="min-w-0 flex-1"><b class="block break-words text-xl leading-tight tracking-[-0.02em]">${esc(e.title)}</b><span class="mt-1 block text-sm text-ink/65">${tanggal(e.starts_at)} · ${waktu(e)}</span>
       <span class="mt-2 block text-sm font-semibold">${LABEL[e.status]} · ${jumlah(e.slug, 'terdaftar')}${e.capacity ? ` dari ${e.capacity}` : ''} peserta</span></span></button>`).join('')
@@ -201,7 +201,7 @@ const lbl = 'block text-[13px] text-bone/60';
     $('.t-link').classList.toggle('hidden', e.status === 'draf');
     $('.t-daftar').textContent = String(daftar);
     $('.t-hadir').textContent = String(hadir);
-    $('.t-bar').style.width = daftar ? `${(hadir / daftar) * 100}%` : '0';
+    $('.t-bar').style.transform = `scaleX(${daftar ? hadir / daftar : 0})`;
     gambarPeserta();
   }
   $('.cari').addEventListener('input', gambarPeserta);
@@ -272,6 +272,8 @@ const lbl = 'block text-[13px] text-bone/60';
     $('.f-title').textContent = e ? 'Ubah event' : 'Buat event';
     if (e) for (const n of FIELDS) field(n).value = n === 'starts_at' || n === 'ends_at' ? keInput(e[n]) : String(e[n] ?? '');
     dlg.showModal();
+    // Di HP, jangan langsung memunculkan keyboard.
+    if (matchMedia('(pointer: coarse)').matches) (document.activeElement as HTMLElement).blur();
   }
   function slugBaru(judul: string) {
     const dasar = judul.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) || 'event';
@@ -279,6 +281,7 @@ const lbl = 'block text-[13px] text-bone/60';
     for (let i = 2; events.some((e) => e.slug === slug) || slug === 'detail'; i += 1) slug = `${dasar}-${i}`;
     return slug;
   }
+  form.addEventListener('keydown', (e) => { if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') form.requestSubmit(); });
   form.addEventListener('submit', async (x) => {
     x.preventDefault();
     const d = Object.fromEntries(FIELDS.map((n) => [n, field(n).value]));
@@ -325,8 +328,11 @@ const lbl = 'block text-[13px] text-bone/60';
   });
 
   async function masuk(pw: string) {
+    const btn = $<HTMLButtonElement>('.v-login button');
+    btn.disabled = true; btn.textContent = 'Memeriksa…';
     try { await muat(pw); sessionStorage.setItem(KEY, pw); tampil('list'); }
     catch (e) { $('.login-err').textContent = (e as Error).message; $('.login-err').classList.remove('hidden'); }
+    finally { btn.disabled = false; btn.textContent = 'Masuk'; }
   }
   $('.v-login form').addEventListener('submit', (e) => { e.preventDefault(); masuk($<HTMLInputElement>('#pw').value); });
   $('.logout').addEventListener('click', () => { sessionStorage.removeItem(KEY); location.reload(); });

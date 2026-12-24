@@ -6,13 +6,13 @@ import { SITE } from '../lib/site';
 import { ROLES, FIELDS, REGIONS, EXPERIENCES, COLORS } from '../lib/options';
 
 const roles = ROLES, fields = FIELDS, regions = REGIONS, experiences = EXPERIENCES, colors = COLORS;
-const input = 'mt-1.5 w-full rounded-xl border-[1.5px] border-ink/20 bg-white/70 px-3.5 py-2.5 text-[15px] text-ink outline-none transition placeholder:text-ink/35 focus:border-ink focus:bg-white';
+const input = 'mt-1.5 w-full rounded-xl border-[1.5px] border-ink/20 bg-white/70 px-3.5 py-2.5 text-ink transition-colors placeholder:text-ink/55 focus:border-ink focus:bg-white';
 ---
 <Base title={`Gabung ${SITE.name}`} description="Isi form singkat untuk bergabung dengan digitalbar dan dapatkan kartu member.">
   <header class="border-b border-white/5">
     <nav class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
-      <a href="/" class="text-lg text-bone"><Logo /></a>
-      <a href="/" class="text-sm text-bone/60 hover:text-bone">← Kembali</a>
+      <a href="/" class="tap text-lg text-bone"><Logo /></a>
+      <a href="/" class="tap text-sm text-bone/60 hover:text-bone">← Kembali</a>
     </nav>
   </header>
 
@@ -23,11 +23,11 @@ const input = 'mt-1.5 w-full rounded-xl border-[1.5px] border-ink/20 bg-white/70
     </div>
 
     <!-- Pratinjau: atas kartu sejajar dengan atas form -->
-    <p class="-mb-3 self-end text-center font-mono lg:text-left text-[11px] uppercase tracking-[0.2em] text-bone/40 lg:col-start-2 lg:row-start-1 lg:-mb-5">Pratinjau kartu</p>
+    <p class="-mb-3 self-end text-center font-mono lg:text-left text-[11px] uppercase tracking-[0.2em] text-bone/60 lg:col-start-2 lg:row-start-1 lg:-mb-5">Pratinjau kartu</p>
     <aside class="lg:col-start-2 lg:row-start-2">
       <div class="lg:sticky lg:top-8">
         <div class="mx-auto max-w-[280px] lg:max-w-none"><MemberCard tier="quartz" name="" preview /></div>
-        <p class="mt-3 text-center text-xs text-bone/40 lg:text-left">Nomor dan desain permata diberikan setelah konfirmasi.</p>
+        <p class="mt-3 text-center text-xs text-bone/60 lg:text-left">Nomor dan desain permata diberikan setelah konfirmasi.</p>
       </div>
     </aside>
 
@@ -83,7 +83,7 @@ const input = 'mt-1.5 w-full rounded-xl border-[1.5px] border-ink/20 bg-white/70
             <input name="linkedin" type="text" inputmode="url" autocapitalize="off" spellcheck="false" class={input} placeholder="linkedin.com/in/username" />
           </label>
           <label class="block text-sm font-medium sm:col-span-2">Diajak oleh <span class="font-normal text-muted">(opsional, kode member atau nama)</span>
-            <input name="referred_by" class={input} placeholder="DGB-0001" />
+            <input name="referred_by" autocomplete="off" spellcheck="false" class={input} placeholder="DGB-0001" />
           </label>
         </div>
 
@@ -109,7 +109,7 @@ const input = 'mt-1.5 w-full rounded-xl border-[1.5px] border-ink/20 bg-white/70
           Saya setuju data saya dipakai pengurus digitalbar untuk keperluan komunitas. Email dan WhatsApp tidak ditampilkan di kartu.
         </label>
 
-        <p class="f-error hidden rounded-xl bg-ruby/10 px-4 py-3 text-sm text-ruby"></p>
+        <p role="alert" class="f-error hidden rounded-xl bg-ruby/10 px-4 py-3 text-sm text-[#9e1230]"></p>
 
         <button type="submit" class="btn-ink w-full !py-3.5 text-base">Kirim pendaftaran</button>
       </form>
@@ -125,22 +125,16 @@ const input = 'mt-1.5 w-full rounded-xl border-[1.5px] border-ink/20 bg-white/70
 </Base>
 
 <style>
-  /* Panah dropdown sendiri supaya tidak mepet ke border */
-  .sel {
-    appearance: none; -webkit-appearance: none; cursor: pointer;
-    padding-right: 2.75rem;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2315161a' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
-    background-repeat: no-repeat; background-position: right 1rem center; background-size: 16px;
-    text-overflow: ellipsis;
-  }
-  .sel:invalid { color: rgb(21 22 26 / 0.4); }
+  .sel:invalid { color: rgb(21 22 26 / 0.55); }
   .sel option { color: #15161a; }
+  [aria-invalid='true'] { border-color: #9e1230; }
   .chip {
     display: inline-flex; align-items: center; gap: 0.5rem; cursor: pointer; user-select: none;
     border: 1.5px solid rgb(21 22 26 / 0.18); border-radius: 999px; padding: 0.45rem 0.85rem;
-    font-size: 0.875rem; background: rgb(255 255 255 / 0.5); transition: all 0.15s;
+    font-size: 0.875rem; background: rgb(255 255 255 / 0.5); transition: background-color 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out;
   }
-  .chip:hover { border-color: rgb(21 22 26 / 0.45); }
+  @media (hover: hover) and (pointer: fine) { .chip:hover { border-color: rgb(21 22 26 / 0.45); } }
+  @media (pointer: coarse) { .chip { min-height: 44px; } }
   .chip:has(input:checked) { background: #15161a; color: #efece4; border-color: #15161a; }
   .chip:has(input:focus-visible) { outline: 2px solid #15161a; outline-offset: 2px; }
 </style>
@@ -244,14 +238,32 @@ const input = 'mt-1.5 w-full rounded-xl border-[1.5px] border-ink/20 bg-white/70
     errBox.scrollIntoView({ block: 'center', behavior: 'smooth' });
   }
 
+  // Tandai kolom yang salah, tampilkan pesannya di situ, lalu fokus ke yang pertama.
+  const kolom = (n: string) => form.elements.namedItem(n) as HTMLInputElement | HTMLSelectElement;
+  function beres(el: HTMLElement) {
+    if (!el.hasAttribute('aria-invalid')) return;
+    el.removeAttribute('aria-invalid'); el.removeAttribute('aria-describedby');
+    el.nextElementSibling?.remove();
+  }
+  function salah(names: string[], pesan: string) {
+    for (const n of names) {
+      const el = kolom(n);
+      beres(el);
+      el.insertAdjacentHTML('afterend', `<span id="salah-${n}" class="mt-1 block font-normal text-[#9e1230]">${pesan}</span>`);
+      el.setAttribute('aria-invalid', 'true'); el.setAttribute('aria-describedby', `salah-${n}`);
+    }
+    kolom(names[0]).focus();
+  }
+  form.addEventListener('input', (e) => beres(e.target as HTMLElement));
+
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     errBox.classList.add('hidden');
     const email = val('email'), wa = val('whatsapp').replace(/[^\d+]/g, '');
     const missing = ['full_name', 'card_name', 'email', 'whatsapp', 'field', 'experience', 'city'].filter((n) => !val(n));
-    if (missing.length) return fail('Lengkapi dulu semua kolom yang wajib, ya.');
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail('Format email belum benar.');
-    if (wa.replace(/\D/g, '').length < 9) return fail('Nomor WhatsApp belum benar.');
+    if (missing.length) return salah(missing, 'Wajib diisi.');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return salah(['email'], 'Format email belum benar, contohnya nama@email.com.');
+    if (wa.replace(/\D/g, '').length < 9) return salah(['whatsapp'], 'Nomor WhatsApp terlalu pendek.');
     if (!roles().length) return fail('Pilih minimal satu minat.');
     if (!(form.elements.namedItem('consent') as HTMLInputElement).checked) return fail('Centang persetujuan data dulu, ya.');
 

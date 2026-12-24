@@ -39,16 +39,16 @@ const faqs = [
   <!-- Navigasi -->
   <header class="sticky top-0 z-30 border-b border-white/5 bg-night/70 backdrop-blur-md">
     <nav class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
-      <a href="/" class="text-lg text-bone"><Logo /></a>
+      <a href="/" class="tap text-lg text-bone"><Logo /></a>
       <div class="hidden items-center gap-7 text-sm text-bone/60 md:flex">
-        <a href="#untuk-siapa" class="hover:text-bone">Di dalamnya</a>
-        <a href="#tier" class="hover:text-bone">Kartu</a>
-        <a href="#cara" class="hover:text-bone">Cara gabung</a>
-        <a href="/event" class="hover:text-bone">Event</a>
-        <a href="#faq" class="hover:text-bone">FAQ</a>
+        <a href="#untuk-siapa" class="tap hover:text-bone">Di dalamnya</a>
+        <a href="#tier" class="tap hover:text-bone">Kartu</a>
+        <a href="#cara" class="tap hover:text-bone">Cara gabung</a>
+        <a href="/event" class="tap hover:text-bone">Event</a>
+        <a href="#faq" class="tap hover:text-bone">FAQ</a>
       </div>
       <div class="flex items-center gap-5">
-        <a href="/event" class="text-sm text-bone/60 hover:text-bone md:hidden">Event</a>
+        <a href="/event" class="tap text-sm text-bone/60 hover:text-bone md:hidden">Event</a>
         <a href={SITE.formUrl} class="btn-light !px-4 !py-2">Gabung</a>
       </div>
     </nav>
@@ -74,22 +74,22 @@ const faqs = [
       <div class="flex w-full flex-col items-center gap-4 justify-self-center lg:w-[380px]">
         <div class="flex w-full justify-center"><MemberCard tier="ruby" name="Kamu" /></div>
         <div class="gem-switch relative flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] p-1.5" role="group" aria-label="Lihat desain tiap permata">
-          <span class="gem-ind pointer-events-none absolute left-0 top-1.5 size-10 rounded-full bg-white/12 ring-1 ring-white/25 transition-transform duration-500 ease-[cubic-bezier(.2,.8,.2,1)]" aria-hidden="true"></span>
+          <span class="gem-ind pointer-events-none absolute left-0 top-1.5 size-10 rounded-full bg-white/12 ring-1 ring-white/25 transition-transform duration-300 ease-[cubic-bezier(.2,.8,.2,1)]" aria-hidden="true"></span>
           {TIERS.map((t) => (
-            <button type="button" data-tier-switch={t.key} aria-pressed="false" aria-label={t.name} title={`${t.name} · ${t.rarity}`} class="gem-btn relative grid size-10 place-items-center rounded-full transition hover:bg-white/5">
+            <button type="button" data-tier-switch={t.key} aria-pressed="false" aria-label={t.name} title={`${t.name} · ${t.rarity}`} class="gem-btn relative grid size-10 place-items-center rounded-full transition-colors hover:bg-white/5">
               <svg viewBox="0 0 24 24" class="size-7" aria-hidden="true">
                 {gemIcon(t.key).map((f) => <path d={f.d} fill={facetFill(t.pal, f.b)} stroke={t.pal[0]} stroke-width="0.6" stroke-linejoin="round" />)}
               </svg>
             </button>
           ))}
         </div>
-        <p class="gem-label -mt-1 h-4 font-mono text-[11px] uppercase tracking-[0.2em] text-bone/45" aria-live="polite"></p>
+        <p class="gem-label -mt-1 h-4 font-mono text-[11px] uppercase tracking-[0.2em] text-bone/60" aria-live="polite"></p>
       </div>
     </section>
 
     <!-- Untuk siapa -->
     <section id="untuk-siapa" class="mx-auto max-w-6xl scroll-mt-20 px-5 py-20">
-      <p class="font-mono text-xs uppercase tracking-[0.24em] text-bone/45">Di dalamnya</p>
+      <p class="font-mono text-xs uppercase tracking-[0.24em] text-bone/60">Di dalamnya</p>
       <h2 class="mt-3 max-w-2xl text-4xl font-bold tracking-[-0.03em] md:text-5xl">Satu minat, banyak cara ikut.</h2>
       <div class="swipe mt-10 md:mx-0 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:px-0">
         {audiences.map((a, i) => (
@@ -110,7 +110,7 @@ const faqs = [
       <div class="mx-auto max-w-6xl px-5 py-20">
         <div class="flex flex-wrap items-end justify-between gap-6">
           <div>
-            <p class="font-mono text-xs uppercase tracking-[0.24em] text-bone/45">Desain kartu</p>
+            <p class="font-mono text-xs uppercase tracking-[0.24em] text-bone/60">Desain kartu</p>
             <h2 class="mt-3 max-w-2xl text-4xl font-bold tracking-[-0.03em] md:text-5xl">Lima desain permata.</h2>
           </div>
           <p class="max-w-sm text-bone/60">Ruby khusus undangan, sisanya mengikuti urutan bergabung. Cuma soal tampilan, semua member setara.</p>
@@ -123,7 +123,7 @@ const faqs = [
 
     <!-- Cara gabung -->
     <section id="cara" class="mx-auto max-w-6xl scroll-mt-20 px-5 py-20">
-      <p class="font-mono text-xs uppercase tracking-[0.24em] text-bone/45">Cara gabung</p>
+      <p class="font-mono text-xs uppercase tracking-[0.24em] text-bone/60">Cara gabung</p>
       <h2 class="mt-3 text-4xl font-bold tracking-[-0.03em] md:text-5xl">Tiga langkah, satu kartu.</h2>
       <ol class="swipe mt-10 md:mx-0 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:px-0">
         {steps.map((s) => (
@@ -163,14 +163,14 @@ const faqs = [
 
     <!-- FAQ -->
     <section id="faq" class="mx-auto max-w-3xl scroll-mt-20 px-5 pb-24">
-      <p class="font-mono text-xs uppercase tracking-[0.24em] text-bone/45">FAQ</p>
+      <p class="font-mono text-xs uppercase tracking-[0.24em] text-bone/60">FAQ</p>
       <h2 class="mt-3 text-4xl font-bold tracking-[-0.03em]">Pertanyaan yang sering muncul</h2>
       <div class="mt-10 divide-y divide-white/10 border-y border-white/10">
         {faqs.map((f) => (
           <details class="group py-5">
-            <summary class="flex cursor-pointer list-none items-center justify-between gap-6 text-lg font-medium [&::-webkit-details-marker]:hidden">
+            <summary class="-my-5 flex py-5 cursor-pointer list-none items-center justify-between gap-6 text-lg font-medium [&::-webkit-details-marker]:hidden">
               {f.q}
-              <span class="font-mono text-bone/40 transition group-open:rotate-45">+</span>
+              <span class="font-mono text-bone/60 transition-transform duration-200 ease-out group-open:rotate-45">+</span>
             </summary>
             <p class="mt-3 leading-relaxed text-bone/60">{f.a}</p>
           </details>
@@ -192,7 +192,7 @@ const faqs = [
   </main>
 
   <footer class="border-t border-white/5">
-    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-8 text-sm text-bone/45">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-8 text-sm text-bone/60">
       <Logo class="text-bone/70" />
       <span class="font-mono text-xs uppercase tracking-[0.18em]">© {new Date().getFullYear()} digitalbar · komunitas digital</span>
     </div>
@@ -200,9 +200,9 @@ const faqs = [
 </Base>
 
 <style>
-  .gem-btn svg { transition: transform .3s, filter .3s, opacity .3s; opacity: .6; }
-  .gem-btn:hover svg { opacity: .85; }
-  .gem-btn[aria-pressed='true'] svg { opacity: 1; filter: none; transform: scale(1.12); }
+  .gem-btn svg { transition: transform 200ms ease-out, opacity 200ms ease-out; opacity: .6; }
+  @media (hover: hover) and (pointer: fine) { .gem-btn:hover svg { opacity: .85; } }
+  .gem-btn[aria-pressed='true'] svg { opacity: 1; transform: scale(1.12); }
 </style>
 
 <script>

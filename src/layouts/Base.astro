@@ -11,7 +11,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 <html lang="id">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="referrer" content="strict-origin" />
@@ -32,7 +32,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta name="twitter:image" content={new URL('/og.jpg', Astro.site)} />
     {!noindex && <OpenPanel />}
   </head>
-  <body class="min-h-screen">
+  <body class="min-h-svh">
     <slot />
   </body>
 </html>
