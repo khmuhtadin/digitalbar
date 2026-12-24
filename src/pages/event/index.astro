@@ -23,31 +23,31 @@ import { SITE } from '../../lib/site';
   kartuDariAlamat();
   const data = dataHalaman<{ events: EventItem[] } | null>();
   const next = document.querySelector('.ev-next')!;
-  const STATUS: Record<string, [string, string]> = { terdaftar: ['Kamu terdaftar', 'bg-emerald/15 text-emerald'], antre: ['Daftar tunggu', 'bg-[#f2c14e]/15 text-[#f2c14e]'] };
+  const STATUS: Record<string, [string, string]> = { terdaftar: ['Kamu terdaftar', 'bg-emerald/20 text-[#0b5c32]'], antre: ['Daftar tunggu', 'bg-[#f2c14e]/35 text-[#6b4a00]'] };
 
   const kartu = (e: EventItem) => {
-    const [teks, warna] = STATUS[statusEvent(e.slug) ?? ''] ?? (e.ended ? ['Selesai', 'bg-white/10 text-bone/70'] : e.soon ? ['Segera dibuka', 'bg-quartz/20 text-[#b9aeff]'] : !e.open ? ['Pendaftaran ditutup', 'bg-white/10 text-bone/70'] : e.full ? ['Penuh, bisa antre', 'bg-[#f2c14e]/15 text-[#f2c14e]'] : [e.capacity ? `Sisa ${e.capacity - e.registered} tempat` : 'Pendaftaran dibuka', 'bg-emerald/15 text-emerald']);
+    const [teks, warna] = STATUS[statusEvent(e.slug) ?? ''] ?? (e.ended ? ['Selesai', 'bg-ink/10 text-ink/70'] : e.soon ? ['Segera dibuka', 'bg-quartz/20 text-[#4a37b8]'] : !e.open ? ['Pendaftaran ditutup', 'bg-ink/10 text-ink/70'] : e.full ? ['Penuh, bisa antre', 'bg-[#f2c14e]/35 text-[#6b4a00]'] : [e.capacity ? `Sisa ${e.capacity - e.registered} tempat` : 'Pendaftaran dibuka', 'bg-emerald/20 text-[#0b5c32]']);
     const online = /online|meet|zoom/i.test(e.location);
-    const bulat = 'size-6 shrink-0 rounded-full border-2 border-ink';
+    const bulat = 'size-6 shrink-0 rounded-full border-2 border-paper';
     return `<article class="relative grid grid-cols-[minmax(0,1fr)] gap-3 border-l border-dashed border-white/20 pb-10 pl-6 last:pb-0 md:ml-32 md:pl-8">
       <span class="absolute -left-[5px] top-2 size-2.5 rounded-full bg-bone/60" aria-hidden="true"></span>
       <p class="md:absolute md:-left-32 md:top-0 md:w-24"><b class="md:block">${hari(e.starts_at)} ${bulan(e.starts_at)}</b> <span class="text-bone/60">${namaHari(e.starts_at)}</span></p>
-      <a href="/event/${esc(e.slug)}" class="flex items-start justify-between gap-4 rounded-[20px] border border-white/15 bg-ink p-4 transition-[border-color,scale] duration-150 ease-out hover:border-white/35 active:scale-[0.99] md:p-5">
+      <a href="/event/${esc(e.slug)}" class="flex items-start justify-between gap-4 paper rounded-[20px] p-4 transition-[translate,scale] duration-150 ease-out hover:-translate-y-0.5 active:scale-[0.99] md:p-5">
         <div class="min-w-0 flex-1">
-          <p class="text-bone/60">${jam(e.starts_at)} WIB</p>
+          <p class="text-ink/65">${jam(e.starts_at)} WIB</p>
           <h3 class="mt-1 break-words text-xl font-semibold leading-tight tracking-[-0.02em]">${esc(e.title)}</h3>
-          <div class="mt-3 flex items-center gap-2 text-bone/60">
+          <div class="mt-3 flex items-center gap-2 text-ink/65">
             <span class="flex" aria-hidden="true"><img src="/favicon.svg" alt="" class="${bulat}" />${e.speaker ? `<span class="${bulat} -ml-2 grid place-items-center bg-diamond text-[11px] font-bold text-ink">${esc(e.speaker[0].toUpperCase())}</span>` : ''}</span>
             <p class="min-w-0 break-words leading-snug">Oleh digitalbar${e.speaker ? ` &amp; ${esc(e.speaker)}` : ''}</p>
           </div>
-          <div class="mt-2 flex items-center gap-2 text-bone/60">
+          <div class="mt-2 flex items-center gap-2 text-ink/65">
             <svg viewBox="0 0 24 24" class="size-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true">${online ? '<rect x="3" y="6" width="12" height="12" rx="2.5" /><path d="m15 11 6-3.5v9L15 13Z" />' : '<path d="M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.5C5 14.9 12 21 12 21Z" /><circle cx="12" cy="9.5" r="2.5" />'}</svg>
             <p class="min-w-0 truncate">${esc(e.location)}</p>
           </div>
           <p class="mt-3 w-fit rounded-full px-3 py-1 text-sm font-medium ${warna}">${teks}</p>
-          ${e.avatar.length ? `<div class="mt-3 flex">${avatarHtml(e, 5, 'border-ink')}</div>` : ''}
+          ${e.avatar.length ? `<div class="mt-3 flex">${avatarHtml(e, 5, 'border-paper')}</div>` : ''}
         </div>
-        <div class="sampul size-24 shrink-0 overflow-hidden rounded-xl border border-white/10 md:size-32" data-slug="${esc(e.slug)}"></div>
+        <div class="sampul size-24 shrink-0 overflow-hidden rounded-xl bg-ink md:size-32" data-slug="${esc(e.slug)}"></div>
       </a></article>`;
   };
 
