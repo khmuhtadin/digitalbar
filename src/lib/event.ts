@@ -4,9 +4,10 @@ import { COLORS } from './options';
 import { TIERS } from './site';
 
 export interface Avatar { inisial: string; warna: string }
+export interface Sponsor { nama: string; logo: string; url: string }
 export interface EventItem {
   slug: string; title: string; description: string; starts_at: string; ends_at: string;
-  location: string; location_url: string; cover_url: string;
+  location: string; location_url: string; cover_url: string; speaker: string; sponsors: Sponsor[];
   capacity: number; registered: number; ended: boolean; open: boolean; soon: boolean; full: boolean; avatar: Avatar[];
 }
 export interface Kartu { token: string; nama?: string; kode?: string }

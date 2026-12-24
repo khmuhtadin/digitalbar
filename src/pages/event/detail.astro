@@ -67,6 +67,10 @@ import { SITE } from '../../lib/site';
         <h2 class="border-b border-white/10 pb-3 text-sm font-medium text-bone/70">Diselenggarakan oleh</h2>
         <a href="/" class="tap mt-4 inline-block text-lg text-bone"><Logo /></a>
       </section>
+      <section class="d-dukung hidden">
+        <h2 class="border-b border-white/10 pb-3 text-sm font-medium text-bone/70">Didukung oleh</h2>
+        <div class="d-sponsor mt-4 flex flex-wrap gap-3"></div>
+      </section>
     </div>
 
     <section class="d-tentang hidden min-w-0 md:col-start-2 md:row-start-3">
@@ -84,7 +88,7 @@ import { SITE } from '../../lib/site';
 </Base>
 
 <script>
-  import { avatarHtml, bulan, daftarEvent, dataHalaman, hari, kartuDariAlamat, kartuTersimpan, lupakanKartu, pasangSampul, scanGambar, scanKamera, statusEvent, tanggal, waktu, type EventItem } from '../../lib/event';
+  import { avatarHtml, bulan, daftarEvent, dataHalaman, esc, hari, kartuDariAlamat, kartuTersimpan, lupakanKartu, pasangSampul, scanGambar, scanKamera, statusEvent, tanggal, waktu, type EventItem } from '../../lib/event';
 
   const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!;
   const e = dataHalaman<EventItem | null>();
@@ -104,6 +108,8 @@ import { SITE } from '../../lib/site';
     $('.d-desc').textContent = ev.description;
     $('.d-tentang').classList.toggle('hidden', !ev.description);
     pasangSampul($('.d-cover'), ev);
+    $('.d-dukung').classList.toggle('hidden', !ev.sponsors.length);
+    $('.d-sponsor').innerHTML = ev.sponsors.map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener sponsored" title="${esc(s.nama)}" class="grid h-16 min-w-24 place-items-center rounded-xl bg-white px-4 text-sm font-semibold text-ink transition-[background-color,scale] duration-150 ease-out hover:bg-paper active:scale-[0.97]"><img src="${esc(s.logo)}" alt="${esc(s.nama)}" class="max-h-9 max-w-32 object-contain" /></a>`).join('');
     if (ev.location_url) { const a = $<HTMLAnchorElement>('.d-map'); a.href = ev.location_url; a.classList.remove('hidden'); }
     const peserta = () => {
       $('.d-quota').textContent = !ev.capacity ? 'Gratis untuk member' : ev.full ? 'Kuota penuh, kamu bisa masuk daftar tunggu' : `Sisa ${ev.capacity - ev.registered} dari ${ev.capacity} tempat`;

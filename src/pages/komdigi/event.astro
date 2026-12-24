@@ -95,6 +95,7 @@ const lbl = 'block text-[13px] text-bone/60';
         <label class={`${lbl} col-span-2`}>Judul<input name="title" required maxlength="120" class={inp} /></label>
         <label class={`${lbl} max-sm:col-span-2`}>Mulai (WIB)<input name="starts_at" type="datetime-local" required class={inp} /></label>
         <label class={`${lbl} max-sm:col-span-2`}>Selesai (WIB)<input name="ends_at" type="datetime-local" required class={inp} /></label>
+        <label class={`${lbl} col-span-2`}>Pemateri (opsional)<input name="speaker" maxlength="120" placeholder="Nama pemateri" class={inp} /></label>
         <label class={`${lbl} col-span-2`}>Tempat<input name="location" required maxlength="200" class={inp} /></label>
         <label class={`${lbl} col-span-2`}>Link peta (tampil untuk umum)<input name="location_url" type="url" placeholder="https://maps.app.goo.gl/…" class={inp} /></label>
         <label class={`${lbl} col-span-2`}>Deskripsi<textarea name="description" rows="5" maxlength="5000" class={inp}></textarea></label>
@@ -103,6 +104,13 @@ const lbl = 'block text-[13px] text-bone/60';
         <label class={lbl}>Status<select name="status" class={inp}>
           <option value="draf">Draf (belum tampil)</option><option value="segera">Tampil, pendaftaran segera dibuka</option><option value="terbit">Terbit, terima pendaftaran</option><option value="tutup">Tampil, pendaftaran ditutup</option>
         </select></label>
+        <fieldset class="col-span-2 border-t border-white/10 pt-4">
+          <legend class="sr-only">Sponsor</legend>
+          <p class="font-semibold">Didukung oleh</p>
+          <p class="mt-1 text-[13px] text-bone/60">Logo tampil di halaman event dan bisa diklik. Paling pas logo berlatar transparan atau putih.</p>
+          <div class="sponsor mt-3 space-y-3"></div>
+          <button type="button" class="tambah-sponsor btn-ghost mt-3 !px-4 !py-2">Tambah sponsor</button>
+        </fieldset>
       </div>
       <div class="flex items-center justify-between gap-3 border-t border-white/5 px-6 py-4">
         <p class="f-err text-sm text-ruby" role="alert"></p>
@@ -110,12 +118,20 @@ const lbl = 'block text-[13px] text-bone/60';
       </div>
     </form>
   </dialog>
+  <template class="t-sponsor">
+    <div class="baris-sponsor grid grid-cols-2 gap-3 rounded-xl border border-white/10 p-4">
+      <label class={`${lbl} col-span-2`}>Nama<input data-s="nama" required maxlength="80" class={inp} /></label>
+      <label class={`${lbl} max-sm:col-span-2`}>Link logo<input data-s="logo" type="url" pattern="https?://.+" required maxlength="500" placeholder="https://…/logo.png" class={inp} /></label>
+      <label class={`${lbl} max-sm:col-span-2`}>Link saat diklik<input data-s="url" type="url" pattern="https?://.+" required maxlength="500" placeholder="https://…" class={inp} /></label>
+      <button type="button" class="hapus-sponsor col-span-2 w-fit py-2 text-sm text-bone/70 underline underline-offset-4 hover:text-bone">Hapus sponsor ini</button>
+    </div>
+  </template>
 </Base>
 
 <script>
-  import { bulan, esc, hari, jam, scanKamera, tanggal, waktu } from '../../lib/event';
+  import { bulan, esc, hari, jam, scanKamera, tanggal, waktu, type Sponsor } from '../../lib/event';
 
-  interface Ev { slug: string; title: string; description: string; starts_at: string; ends_at: string; location: string; location_url: string; cover_url: string; capacity: number; status: string }
+  interface Ev { slug: string; title: string; description: string; starts_at: string; ends_at: string; location: string; location_url: string; cover_url: string; speaker: string; sponsors: string; capacity: number; status: string }
   interface Peserta { id: number; event_slug: string; member_code: string; status: string; checked_in_at: string; registered_at: string; source: string; card_name: string; full_name: string; email: string; whatsapp: string; tier: string }
 
   const KEY = 'digitalbar:komdigi'; // sama dengan halaman member, jadi cukup masuk sekali
@@ -263,14 +279,34 @@ const lbl = 'block text-[13px] text-bone/60';
 
   // Buat / ubah event
   const form = $<HTMLFormElement>('.form'), dlg = $<HTMLDialogElement>('.dlg');
-  const FIELDS = ['title', 'starts_at', 'ends_at', 'location', 'location_url', 'description', 'cover_url', 'capacity', 'status'] as const;
+  const FIELDS = ['title', 'starts_at', 'ends_at', 'speaker', 'location', 'location_url', 'description', 'cover_url', 'capacity', 'status'] as const;
   const field = (n: string) => form.elements.namedItem(n) as HTMLInputElement;
   const keInput = (iso: string) => (iso ? new Date(iso).toLocaleString('sv-SE', { timeZone: 'Asia/Pontianak' }).slice(0, 16).replace(' ', 'T') : '');
   let ubah: Ev | null = null;
+
+  const KOLOM = ['nama', 'logo', 'url'] as const;
+  const isian = (baris: Element, k: string) => baris.querySelector<HTMLInputElement>(`[data-s=${k}]`)!;
+  function tambahSponsor(s?: Sponsor) {
+    const baris = $<HTMLTemplateElement>('.t-sponsor').content.firstElementChild!.cloneNode(true) as HTMLElement;
+    if (s) for (const k of KOLOM) isian(baris, k).value = s[k];
+    $('.sponsor').append(baris);
+    batasSponsor();
+    return baris;
+  }
+  const batasSponsor = () => $('.tambah-sponsor').classList.toggle('hidden', $('.sponsor').children.length >= 12);
+  const semuaSponsor = () => [...$('.sponsor').children].map((b) => Object.fromEntries(KOLOM.map((k) => [k, isian(b, k).value])));
+  $('.tambah-sponsor').addEventListener('click', () => isian(tambahSponsor(), 'nama').focus());
+  $('.sponsor').addEventListener('click', (x) => {
+    const b = (x.target as HTMLElement).closest('.hapus-sponsor');
+    if (b) { b.closest('.baris-sponsor')!.remove(); batasSponsor(); }
+  });
+
   function buka(e: Ev | null) {
     ubah = e; form.reset(); $('.f-err').textContent = '';
     $('.f-title').textContent = e ? 'Ubah event' : 'Buat event';
     if (e) for (const n of FIELDS) field(n).value = n === 'starts_at' || n === 'ends_at' ? keInput(e[n]) : String(e[n] ?? '');
+    $('.sponsor').replaceChildren(); batasSponsor();
+    JSON.parse(e?.sponsors || '[]').forEach((s: Sponsor) => tambahSponsor(s));
     dlg.showModal();
     // Di HP, jangan langsung memunculkan keyboard.
     if (matchMedia('(pointer: coarse)').matches) (document.activeElement as HTMLElement).blur();
@@ -291,7 +327,7 @@ const lbl = 'block text-[13px] text-bone/60';
     const btn = $<HTMLButtonElement>('.f-save');
     btn.disabled = true; btn.textContent = 'Menyimpan…';
     try {
-      const h = await api('event-simpan', { ...d, slug });
+      const h = await api('event-simpan', { ...d, slug, sponsors: semuaSponsor() });
       if (h.status !== 'ok') throw new Error('Data event belum lengkap.');
       aktif = slug; await muat(); dlg.close(); tampil('event');
     } catch (e) { $('.f-err').textContent = (e as Error).message; }
