@@ -203,7 +203,7 @@ scene.addEventListener('pointerenter', armFlip);
 scene.addEventListener('pointermove', armFlip);
 scene.addEventListener('pointerleave', function () { clearTimeout(hoverT); hoverT = 0; flipBtn.classList.remove('show'); });
 flipBtn.addEventListener('click', function (e) { e.stopPropagation(); flip(); });
-var SITE = 'https://digitalbar.atlr.dev';
+var SITE = 'https://digitalbar.id';
 var refUrl = SITE + '/gabung?ref=' + encodeURIComponent(D.member_code);
 var refCount = Number(D.referral_count || 0), MILES = [1, 3, 5, 10];
 var next = MILES.filter(function (m) { return m > refCount; })[0];

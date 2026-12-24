@@ -12,7 +12,7 @@ npm run build    # hasil di dist/
 
 ## Deploy otomatis (Cloudflare Workers Builds)
 
-Situs ini jalan sebagai Worker `digitalbar` (static assets, config di `wrangler.jsonc`) dengan custom domain `digitalbar.atlr.dev`.
+Situs ini jalan sebagai Worker `digitalbar` (static assets, config di `wrangler.jsonc`) dengan custom domain `digitalbar.id`.
 
 Repo ini sudah tersambung ke Workers Builds, jadi setiap push ke `main` otomatis di-build (`npm run build`) lalu di-deploy (`npx wrangler deploy`). Branch lain dan pull request dapat preview URL sendiri.
 
@@ -32,7 +32,7 @@ Deploy manual (kalau perlu): `npm run build && npx wrangler deploy`.
 
 ## Worker (penghubung ke n8n)
 
-`worker/index.js` melayani isi `dist/` dan meneruskan beberapa alamat ke webhook n8n, jadi pengguna hanya melihat `digitalbar.atlr.dev`:
+`worker/index.js` melayani isi `dist/` dan meneruskan beberapa alamat ke webhook n8n, jadi pengguna hanya melihat `digitalbar.id`:
 
 | Alamat situs | Diteruskan ke n8n |
 |---|---|

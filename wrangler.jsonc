@@ -11,7 +11,7 @@
     "html_handling": "auto-trailing-slash"
   },
   "routes": [
-    { "pattern": "digitalbar.atlr.dev", "custom_domain": true }
+    { "pattern": "digitalbar.id", "custom_domain": true }
   ],
   "workers_dev": false
 }

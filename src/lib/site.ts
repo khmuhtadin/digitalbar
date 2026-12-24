@@ -2,7 +2,7 @@
 export const SITE = {
   name: 'digitalbar',
   code: 'DGB',
-  url: 'https://digitalbar.atlr.dev',
+  url: 'https://digitalbar.id',
   // Halaman form di situs ini.
   formUrl: '/gabung',
   // Endpoint di situs sendiri; worker (worker/index.js) meneruskannya ke n8n.

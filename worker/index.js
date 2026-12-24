@@ -1,5 +1,5 @@
 // Worker situs digitalbar: melayani file statis (dist) dan meneruskan
-// beberapa alamat ke webhook n8n, supaya pengguna hanya melihat digitalbar.atlr.dev.
+// beberapa alamat ke webhook n8n, supaya pengguna hanya melihat digitalbar.id.
 //   POST /api/daftar        -> n8n /webhook/daftar-member-web
 //   GET  /api/konfirmasi?t= -> n8n /webhook/konfirmasi-member  (JSON)
 //   GET  /kartu?id=         -> halaman kartu + data dari n8n /webhook/kartu (disisipkan di server)
