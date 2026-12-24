@@ -40,6 +40,18 @@ Deploy manual (kalau perlu): `npm run build && npx wrangler deploy`, dengan wran
 | `GET /api/konfirmasi?t=` | `/webhook/konfirmasi-member` (balasan JSON) |
 | `GET /kartu?id=` | `/webhook/kartu` (data kartu disisipkan ke halaman `/kartu`) |
 | `POST /api/komdigi` | `/webhook/komdigi-members` (halaman admin `/komdigi`, password diatur di n8n node *Password Admin*) |
+| `GET /event`, `GET /event/<slug>` | `/webhook/event-publik` (data event disisipkan ke halaman) |
+| `POST /api/event/daftar` | `/webhook/event-daftar` (daftar event memakai token kartu) |
 | `GET /join-komunitas` | pengalihan ke grup WhatsApp (atur di `REDIRECTS`) |
 
 Alamat n8n bisa diganti lewat variabel `N8N_WEBHOOK_BASE` (bawaan: `https://n8n.atlr.dev/webhook`). `/daftar` lama dialihkan ke `/gabung`.
+
+## Event
+
+- **Pengurus** membuat event di `/komdigi/event` (password sama dengan `/komdigi`). Status: *draf* belum tampil, *terbit* menerima pendaftaran, *tutup* tampil tanpa pendaftaran.
+- **Member** membuka `/event/<slug>`, scan QR kartunya (atau pilih screenshot QR), dan langsung terdaftar. Kartu diingat di perangkat itu, jadi event berikutnya cukup satu ketukan.
+- **Bukan member** lewat `/gabung?event=<slug>`. Setelah konfirmasi, otomatis terdaftar di event itu.
+- **Hari H**: scan QR peserta di `/komdigi/event`. Member yang belum mendaftar langsung didaftarkan. Kartunya dapat stempel HADIR.
+- Kuota penuh: pendaftar berikutnya masuk daftar tunggu, lalu pengurus menekan *Beri tempat*.
+
+Di n8n: workflow *Event: Pendaftaran* dan *Event: Admin & Check-in*, tabel `community_events` dan `community_event_registrations`.

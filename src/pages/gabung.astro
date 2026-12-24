@@ -192,6 +192,8 @@ const input = 'mt-1.5 w-full rounded-xl border-[1.5px] border-ink/20 bg-white/70
   const ref = params.get('ref') ?? '';
   // Kode undangan Ruby (dari link undangan pengurus). Diperiksa di n8n.
   const undangan = (params.get('undangan') ?? '').slice(0, 64);
+  // Dari halaman event: setelah konfirmasi, member baru langsung didaftarkan ke event ini.
+  const event = params.get('event') ?? '';
   const refInput = form.elements.namedItem('referred_by') as HTMLInputElement;
   if (ref && !refInput.value) refInput.value = ref.slice(0, 40);
   if (ref) {
@@ -200,6 +202,12 @@ const input = 'mt-1.5 w-full rounded-xl border-[1.5px] border-ink/20 bg-white/70
     badge.textContent = undangan ? `Undangan Ruby · dari ${ref.slice(0, 40).toUpperCase()}` : `Diajak oleh ${ref.slice(0, 40).toUpperCase()}`;
     document.querySelector('h1')?.after(badge);
     badge.style.marginTop = '0.9rem';
+  }
+  if (event) {
+    const info = document.createElement('p');
+    info.className = 'mt-3 text-bone/80';
+    info.textContent = 'Setelah konfirmasi, kamu otomatis terdaftar di event yang tadi kamu pilih.';
+    document.querySelector('h1')?.after(info);
   }
   form.addEventListener('input', saveDraft);
   form.addEventListener('change', saveDraft);
@@ -252,7 +260,7 @@ const input = 'mt-1.5 w-full rounded-xl border-[1.5px] border-ink/20 bg-white/70
       roles: roles(), field: val('field'), experience: val('experience'), city: val('city'),
       linkedin: val('linkedin') && !/^https?:\/\//i.test(val('linkedin')) ? `https://${val('linkedin')}` : val('linkedin'), referred_by: val('referred_by'),
       card_color: form.querySelector<HTMLInputElement>('input[name=card_color]:checked')?.value ?? '',
-      consent: true, website: val('website'), ref, undangan, source: 'website',
+      consent: true, website: val('website'), ref, undangan, event, source: 'website',
     };
 
     btn.disabled = true;

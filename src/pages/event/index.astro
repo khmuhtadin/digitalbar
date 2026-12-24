@@ -1,0 +1,49 @@
+---
+import Base from '../../layouts/Base.astro';
+import EventNav from '../../components/EventNav.astro';
+import { SITE } from '../../lib/site';
+---
+<Base title={`Event — ${SITE.name}`} description="Kopdar, workshop, dan acara digitalbar. Member cukup scan kartu untuk mendaftar.">
+  <EventNav />
+  <main class="mx-auto max-w-4xl px-5 pb-24 pt-10 md:pt-14">
+    <h1 class="text-4xl font-bold tracking-[-0.03em] md:text-5xl">Event digitalbar</h1>
+    <p class="mt-3 max-w-xl text-bone/60">Member cukup scan QR kartu untuk mendaftar. Belum punya kartu? Gabung dulu, gratis.</p>
+    <div class="ev-next mt-10 space-y-4"></div>
+    <section class="ev-past-box mt-16 hidden">
+      <h2 class="text-xl font-bold">Sudah lewat</h2>
+      <div class="ev-past mt-4 space-y-3 opacity-60"></div>
+    </section>
+  </main>
+  <script is:inline id="event-data" type="application/json">null</script>
+</Base>
+
+<script>
+  import { bulan, dataHalaman, esc, hari, kartuDariAlamat, statusEvent, tanggal, waktu, type EventItem } from '../../lib/event';
+
+  kartuDariAlamat();
+  const data = dataHalaman<{ events: EventItem[] } | null>();
+  const next = document.querySelector('.ev-next')!;
+  const LABEL: Record<string, string> = { terdaftar: 'Kamu terdaftar', antre: 'Daftar tunggu' };
+
+  const kartu = (e: EventItem) => {
+    const status = LABEL[statusEvent(e.slug) ?? ''] ?? (e.ended ? '' : !e.open ? 'Pendaftaran ditutup' : e.full ? 'Penuh, bisa antre' : e.capacity ? `Sisa ${e.capacity - e.registered} tempat` : 'Terbuka');
+    return `<a href="/event/${esc(e.slug)}" class="paper flex items-center gap-5 rounded-[20px] p-5 transition hover:-translate-y-0.5">
+      <div class="grid size-16 shrink-0 place-items-center rounded-xl bg-ink text-center text-paper"><div><b class="block text-2xl leading-none">${hari(e.starts_at)}</b><span class="font-mono text-[11px] uppercase">${bulan(e.starts_at)}</span></div></div>
+      <div class="min-w-0 flex-1">
+        <h3 class="text-xl font-bold leading-tight tracking-[-0.02em]">${esc(e.title)}</h3>
+        <p class="mt-1 text-sm text-ink/65">${tanggal(e.starts_at)} · ${waktu(e)}</p>
+        <p class="truncate text-sm text-ink/65">${esc(e.location)}</p>
+        ${status ? `<p class="mt-2 text-sm font-semibold">${status}</p>` : ''}
+      </div></a>`;
+  };
+
+  if (!data) {
+    next.innerHTML = '<p class="text-bone/60">Daftar event belum bisa dimuat. Muat ulang halaman sebentar lagi.</p>';
+  } else {
+    const upcoming = data.events.filter((e) => !e.ended);
+    const past = data.events.filter((e) => e.ended).reverse();
+    next.innerHTML = upcoming.map(kartu).join('') || '<p class="rounded-[20px] border border-dashed border-white/15 px-6 py-12 text-center text-bone/60">Belum ada event terjadwal. Kabar event baru dibagikan di grup WhatsApp.</p>';
+    document.querySelector('.ev-past')!.innerHTML = past.map(kartu).join('');
+    document.querySelector('.ev-past-box')!.classList.toggle('hidden', !past.length);
+  }
+</script>

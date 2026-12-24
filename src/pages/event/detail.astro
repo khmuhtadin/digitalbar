@@ -1,0 +1,169 @@
+---
+// Halaman satu event. Worker menampilkannya di /event/<slug> dan menyisipkan datanya.
+import Base from '../../layouts/Base.astro';
+import EventNav from '../../components/EventNav.astro';
+import { SITE } from '../../lib/site';
+---
+<Base title={`Event — ${SITE.name}`} description="Event digitalbar.">
+  <EventNav />
+  <main class="d-main mx-auto hidden max-w-5xl gap-x-12 gap-y-8 px-5 pb-24 pt-8 md:pt-12 lg:grid-cols-[minmax(0,1fr)_360px] lg:grid-rows-[auto_1fr]">
+    <article class="min-w-0">
+      <img class="d-cover mb-8 hidden aspect-[16/9] w-full rounded-[20px] object-cover" alt="" />
+      <h1 class="d-title text-4xl font-bold leading-[1.05] tracking-[-0.03em] md:text-5xl"></h1>
+      <dl class="mt-6 space-y-4">
+        <div><dt class="text-sm text-bone/50">Waktu</dt><dd class="d-date text-lg font-medium"></dd><dd class="d-time text-bone/70"></dd></div>
+        <div><dt class="text-sm text-bone/50">Tempat</dt><dd class="d-loc text-lg font-medium"></dd><dd><a class="d-map hidden text-bone/70 underline underline-offset-4 hover:text-bone" target="_blank" rel="noopener">Buka lokasi</a></dd></div>
+      </dl>
+    </article>
+
+    <aside class="lg:col-start-2 lg:row-span-2 lg:row-start-1">
+      <div class="paper rounded-[22px] p-6 lg:sticky lg:top-8" aria-live="polite">
+        <p class="d-quota text-sm text-muted"></p>
+
+        <div class="d-state hidden" data-state="pilih">
+          <h2 class="mt-1 text-2xl font-bold tracking-[-0.02em]">Daftar event ini</h2>
+          <button type="button" class="d-pakai btn-ink mt-5 hidden w-full"></button>
+          <button type="button" class="d-scan btn-ink mt-5 w-full">Scan QR kartu member</button>
+          <label class="d-galeri btn mt-2 w-full cursor-pointer border-[1.5px] border-ink/25 hover:border-ink">Pilih screenshot QR<input type="file" accept="image/*" class="sr-only" /></label>
+          <button type="button" class="d-ganti mt-4 hidden w-full text-sm text-muted underline underline-offset-4">Pakai kartu lain</button>
+          <p class="mt-3 text-center text-sm text-muted">QR ada di balik kartu member-mu.</p>
+          <div class="mt-5 border-t border-ink/10 pt-5 text-center text-sm">Belum jadi member? <a class="d-gabung font-semibold underline underline-offset-4">Gabung dan daftar</a></div>
+        </div>
+
+        <div class="d-state hidden" data-state="scan">
+          <h2 class="mt-1 text-xl font-bold">Arahkan ke QR kartu</h2>
+          <video class="d-video mt-4 aspect-square w-full rounded-2xl bg-ink object-cover" muted playsinline></video>
+          <button type="button" class="d-batal btn mt-4 w-full border-[1.5px] border-ink/25">Batal</button>
+        </div>
+
+        <div class="d-state hidden" data-state="proses"><h2 class="mt-1 text-xl font-bold">Mendaftarkan…</h2></div>
+
+        <div class="d-state hidden" data-state="selesai">
+          <h2 class="d-ok mt-1 text-2xl font-bold tracking-[-0.02em]"></h2>
+          <p class="d-oktext mt-2 text-ink/70"></p>
+          <a class="d-tiket btn-ink mt-5 w-full">Buka kartu saya</a>
+          <a class="d-kal btn mt-2 w-full border-[1.5px] border-ink/25" target="_blank" rel="noopener">Simpan ke Google Calendar</a>
+          <button type="button" class="d-lain mt-4 w-full text-sm text-muted underline underline-offset-4">Daftarkan kartu lain</button>
+        </div>
+
+        <div class="d-state hidden" data-state="tutup">
+          <h2 class="d-tutup mt-1 text-2xl font-bold tracking-[-0.02em]"></h2>
+          <a href="/event" class="btn-ink mt-5 w-full">Lihat event lain</a>
+        </div>
+
+        <p class="d-err mt-4 hidden rounded-xl bg-ruby/10 px-4 py-3 text-sm text-[#9e1230]" role="alert"></p>
+      </div>
+    </aside>
+
+    <p class="d-desc min-w-0 whitespace-pre-line break-words leading-relaxed text-bone/80"></p>
+  </main>
+
+  <main class="d-none mx-auto hidden max-w-md px-5 py-28 text-center">
+    <h1 class="text-3xl font-bold tracking-[-0.03em]">Event tidak ditemukan</h1>
+    <p class="mt-3 text-bone/60">Link ini mungkin salah, atau event-nya belum dibuka.</p>
+    <a href="/event" class="btn-light mt-7">Lihat semua event</a>
+  </main>
+  <script is:inline id="event-data" type="application/json">null</script>
+</Base>
+
+<script>
+  import { daftarEvent, dataHalaman, kartuDariAlamat, kartuTersimpan, lupakanKartu, scanGambar, scanKamera, statusEvent, tanggal, waktu, type EventItem } from '../../lib/event';
+
+  const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!;
+  const e = dataHalaman<EventItem | null>();
+  kartuDariAlamat();
+  if (e) mulai(e);
+  else $('.d-none').classList.remove('hidden');
+
+  function mulai(ev: EventItem) {
+    const main = $('.d-main');
+    main.classList.remove('hidden'); main.classList.add('grid');
+    $('.d-title').textContent = ev.title;
+    $('.d-date').textContent = tanggal(ev.starts_at);
+    $('.d-time').textContent = waktu(ev);
+    $('.d-loc').textContent = ev.location || 'Menyusul';
+    $('.d-desc').textContent = ev.description;
+    if (ev.location_url) { const a = $<HTMLAnchorElement>('.d-map'); a.href = ev.location_url; a.classList.remove('hidden'); }
+    if (ev.cover_url) { const img = $<HTMLImageElement>('.d-cover'); img.src = ev.cover_url; img.classList.remove('hidden'); }
+    $('.d-quota').textContent = ev.capacity ? `${ev.registered} dari ${ev.capacity} tempat terisi` : `${ev.registered} orang terdaftar`;
+    $<HTMLAnchorElement>('.d-gabung').href = `/gabung?event=${encodeURIComponent(ev.slug)}`;
+
+    const utc = (d: Date) => d.toISOString().replace(/[-:]|\.\d{3}/g, '');
+    const awal = new Date(ev.starts_at), akhir = ev.ends_at ? new Date(ev.ends_at) : new Date(awal.getTime() + 2 * 3600e3);
+    $<HTMLAnchorElement>('.d-kal').href = 'https://calendar.google.com/calendar/render?' + new URLSearchParams({ action: 'TEMPLATE', text: ev.title, dates: `${utc(awal)}/${utc(akhir)}`, location: ev.location, details: `https://digitalbar.id/event/${ev.slug}` });
+
+    const err = $('.d-err');
+    let matikan: (() => void) | null = null;
+
+    const tampil = (state: string) => {
+      matikan?.(); matikan = null;
+      err.classList.add('hidden');
+      $('.d-quota').classList.toggle('hidden', state === 'selesai');
+      document.querySelectorAll<HTMLElement>('.d-state').forEach((el) => el.classList.toggle('hidden', el.dataset.state !== state));
+    };
+    const gagal = (pesan: string) => { pilih(); err.textContent = pesan; err.classList.remove('hidden'); };
+
+    function pilih() {
+      const k = kartuTersimpan();
+      $('.d-pakai').textContent = k?.nama ? `Daftar sebagai ${k.nama}` : 'Daftar pakai kartu saya';
+      $('.d-pakai').classList.toggle('hidden', !k);
+      $('.d-ganti').classList.toggle('hidden', !k);
+      $('.d-scan').classList.toggle('hidden', !!k);
+      $('.d-galeri').classList.toggle('hidden', !!k);
+      tampil('pilih');
+    }
+    function selesai(status: string) {
+      const k = kartuTersimpan()!;
+      const ok = status === 'terdaftar';
+      $('.d-ok').textContent = ok ? `Kamu terdaftar${k.nama ? `, ${k.nama}` : ''}.` : 'Kamu masuk daftar tunggu.';
+      $('.d-oktext').textContent = ok ? 'Tunjukkan QR di balik kartu member saat datang. Itu tiketmu.' : 'Kuota sedang penuh. Kami kabari lewat WhatsApp kalau ada tempat kosong.';
+      $<HTMLAnchorElement>('.d-tiket').href = `/kartu?id=${encodeURIComponent(k.token)}`;
+      $('.d-kal').classList.toggle('hidden', !ok);
+      tampil('selesai');
+    }
+    function tutup() {
+      $('.d-tutup').textContent = ev.ended ? 'Event ini sudah selesai.' : 'Pendaftaran sudah ditutup.';
+      tampil('tutup');
+    }
+    async function daftar(token: string) {
+      tampil('proses');
+      try {
+        const h = await daftarEvent(ev.slug, token);
+        if (h.status === 'terdaftar' || h.status === 'antre') return selesai(h.status);
+        if (h.status === 'bukan_member') { if (kartuTersimpan()?.token === token) lupakanKartu(); return gagal('QR ini bukan kartu member yang terdaftar.'); }
+        tutup();
+      } catch {
+        gagal('Pendaftaran belum terkirim. Periksa koneksi, lalu coba lagi.');
+      }
+    }
+
+    $('.d-pakai').addEventListener('click', () => daftar(kartuTersimpan()!.token));
+    $('.d-ganti').addEventListener('click', () => { lupakanKartu(); pilih(); });
+    $('.d-lain').addEventListener('click', () => { lupakanKartu(); pilih(); });
+    $('.d-batal').addEventListener('click', pilih);
+    $('.d-scan').addEventListener('click', async () => {
+      tampil('scan');
+      try {
+        let terbaca = false;
+        matikan = await scanKamera($<HTMLVideoElement>('.d-video'), (token) => { if (!terbaca) { terbaca = true; daftar(token); } });
+      } catch {
+        gagal('Kamera tidak bisa dibuka. Izinkan akses kamera, atau pilih screenshot QR.');
+      }
+    });
+    $('.d-galeri input').addEventListener('change', async (x) => {
+      const input = x.target as HTMLInputElement;
+      const token = await scanGambar(input.files![0]).catch(() => null);
+      input.value = '';
+      if (token) daftar(token); else gagal('QR tidak terbaca. Pastikan seluruh QR terlihat jelas di gambar.');
+    });
+
+    const status = statusEvent(ev.slug);
+    if (status) {
+      selesai(status);
+      // Mungkin sudah naik dari daftar tunggu.
+      if (status === 'antre' && ev.open) daftarEvent(ev.slug, kartuTersimpan()!.token).then((h) => { if (h.status === 'terdaftar') selesai(h.status); }).catch(() => {});
+    }
+    else if (!ev.open) tutup();
+    else pilih();
+  }
+</script>

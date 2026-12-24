@@ -4,6 +4,8 @@
 //   GET  /api/konfirmasi?t= -> n8n /webhook/konfirmasi-member  (JSON)
 //   GET  /kartu?id=         -> halaman kartu + data dari n8n /webhook/kartu (disisipkan di server)
 //   POST /api/komdigi       -> n8n /webhook/komdigi-members (halaman admin, berpassword)
+//   GET  /event, /event/<slug> -> halaman event + data dari n8n /webhook/event-publik
+//   POST /api/event/daftar  -> n8n /webhook/event-daftar (daftar event pakai token kartu)
 //   GET  /join-komunitas    -> grup WhatsApp komunitas (ubah tautannya di REDIRECTS)
 
 const REDIRECTS = {
@@ -57,6 +59,52 @@ export default {
       } catch {
         return json({ status: 'error' }, 502);
       }
+    }
+
+    if (url.pathname === '/api/event/daftar') {
+      if (req.method !== 'POST') return json({ status: 'error' }, 405);
+      const body = await req.text();
+      if (body.length > 1000) return json({ status: 'error' }, 413);
+      try {
+        const r = await fetch(`${n8n}/event-daftar`, { method: 'POST', headers: upstreamHeaders(req, { 'Content-Type': 'application/json' }), body });
+        return json(await r.json(), r.ok ? 200 : 502);
+      } catch {
+        return json({ status: 'error' }, 502);
+      }
+    }
+
+    if (url.pathname === '/event' || url.pathname.startsWith('/event/')) {
+      const slug = url.pathname.split('/')[2] || '';
+      let data = null;
+      try {
+        const r = await fetch(`${n8n}/event-publik`, { headers: upstreamHeaders(req) });
+        if (!r.ok) throw new Error(String(r.status));
+        data = await r.json();
+      } catch {
+        if (slug) return new Response('Event belum bisa dimuat. Coba lagi sebentar.', { status: 502, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+      }
+      if (slug) data = data?.events.find((e) => e.slug === slug) ?? null;
+      const page = await env.ASSETS.fetch(new Request(new URL(slug ? '/event/detail/' : '/event/', url), { headers: { Accept: 'text/html' } }));
+      const rewriter = new HTMLRewriter().on('script#event-data', {
+        element: (el) => el.setInnerContent(JSON.stringify(data).replace(/</g, '\\u003c'), { html: true }),
+      });
+      if (slug && data) {
+        const title = `${data.title} · digitalbar`;
+        const desc = data.description.slice(0, 160) || 'Event digitalbar';
+        const link = `https://digitalbar.id/event/${slug}`;
+        const meta = (selector, value) => rewriter.on(selector, { element: (el) => el.setAttribute('content', value) });
+        rewriter.on('title', { element: (el) => el.setInnerContent(title) }).on('link[rel="canonical"]', { element: (el) => el.setAttribute('href', link) });
+        meta('meta[property="og:title"]', title);
+        meta('meta[name="description"]', desc);
+        meta('meta[property="og:description"]', desc);
+        meta('meta[property="og:url"]', link);
+        if (data.cover_url) {
+          meta('meta[property="og:image"]', data.cover_url);
+          meta('meta[name="twitter:image"]', data.cover_url);
+        }
+      }
+      const out = rewriter.transform(page);
+      return new Response(out.body, { status: slug && !data ? 404 : 200, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } });
     }
 
     if (url.pathname === '/api/konfirmasi') {
