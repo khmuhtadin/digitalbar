@@ -1,9 +1,13 @@
 import jsQR from 'jsqr';
+import { drawGem, hashStr } from './gem';
+import { COLORS } from './options';
+import { TIERS } from './site';
 
+export interface Avatar { inisial: string; warna: string }
 export interface EventItem {
   slug: string; title: string; description: string; starts_at: string; ends_at: string;
   location: string; location_url: string; cover_url: string;
-  capacity: number; registered: number; ended: boolean; open: boolean; full: boolean;
+  capacity: number; registered: number; ended: boolean; open: boolean; full: boolean; avatar: Avatar[];
 }
 export interface Kartu { token: string; nama?: string; kode?: string }
 export interface Hasil { status: 'terdaftar' | 'antre' | 'tutup' | 'bukan_member' | 'event_tidak_ada'; nama: string; kode: string; baru?: boolean }
@@ -13,6 +17,7 @@ const fmt = (iso: string, opts: Intl.DateTimeFormatOptions) => new Intl.DateTime
 export const tanggal = (iso: string) => fmt(iso, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 export const jam = (iso: string) => fmt(iso, { hour: '2-digit', minute: '2-digit', hour12: false });
 export const hari = (iso: string) => fmt(iso, { day: 'numeric' });
+export const namaHari = (iso: string) => fmt(iso, { weekday: 'long' });
 export const bulan = (iso: string) => fmt(iso, { month: 'short' });
 export const waktu = (e: { starts_at: string; ends_at: string }) => {
   if (!e.ends_at) return `${jam(e.starts_at)} WIB`;
@@ -21,6 +26,29 @@ export const waktu = (e: { starts_at: string; ends_at: string }) => {
 };
 
 export const esc = (v: unknown) => String(v ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+// Avatar peserta: inisial di atas warna kartu yang dipilih member.
+export function avatarHtml(e: EventItem, maks: number, garis: string) {
+  const lain = e.registered - Math.min(maks, e.avatar.length);
+  const bulat = `-ml-2 grid size-8 shrink-0 place-items-center rounded-full border-2 ${garis} text-xs font-bold text-ink first:ml-0`;
+  return e.avatar.slice(0, maks).map((a) => `<span class="${bulat}" style="background:${COLORS.find((c) => c.name === a.warna)?.hex ?? '#e4e0d5'}">${esc(a.inisial)}</span>`).join('')
+    + (lain > 0 && e.avatar.length ? `<span class="${bulat} bg-paper-2">+${lain}</span>` : '');
+}
+
+// Sampul: gambar dari pengurus, atau permata pixel yang tetap sama untuk tiap event.
+export function pasangSampul(kotak: HTMLElement, e: EventItem) {
+  if (e.cover_url) {
+    const img = new Image();
+    img.src = e.cover_url; img.alt = ''; img.className = 'size-full object-cover';
+    kotak.replaceChildren(img);
+    return;
+  }
+  const tier = TIERS[hashStr(e.slug) % TIERS.length];
+  const cv = document.createElement('canvas');
+  cv.className = 'pixel size-full';
+  drawGem(cv, { tier: tier.key, pal: tier.pal, seed: e.slug, w: 120, h: 120 });
+  kotak.replaceChildren(cv);
+}
+
 export const dataHalaman = <T>(): T => JSON.parse(document.getElementById('event-data')!.textContent!);
 
 // Kartu yang dipakai di perangkat ini, supaya event berikutnya cukup satu ketukan.

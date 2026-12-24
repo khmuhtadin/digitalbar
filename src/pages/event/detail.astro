@@ -2,60 +2,77 @@
 // Halaman satu event. Worker menampilkannya di /event/<slug> dan menyisipkan datanya.
 import Base from '../../layouts/Base.astro';
 import EventNav from '../../components/EventNav.astro';
+import Logo from '../../components/Logo.astro';
 import { SITE } from '../../lib/site';
 ---
 <Base title={`Event — ${SITE.name}`} description="Event digitalbar.">
   <EventNav />
-  <main class="d-main mx-auto hidden max-w-5xl gap-x-12 gap-y-8 px-5 pb-24 pt-8 md:pt-12 lg:grid-cols-[minmax(0,1fr)_360px] lg:grid-rows-[auto_1fr]">
-    <article class="min-w-0">
-      <img class="d-cover mb-8 hidden aspect-[16/9] w-full rounded-[20px] object-cover" alt="" />
-      <h1 class="d-title text-4xl font-bold leading-[1.05] tracking-[-0.03em] md:text-5xl"></h1>
-      <dl class="mt-6 space-y-4">
-        <div><dt class="text-sm text-bone/50">Waktu</dt><dd class="d-date text-lg font-medium"></dd><dd class="d-time text-bone/70"></dd></div>
-        <div><dt class="text-sm text-bone/50">Tempat</dt><dd class="d-loc text-lg font-medium"></dd><dd><a class="d-map hidden text-bone/70 underline underline-offset-4 hover:text-bone" target="_blank" rel="noopener">Buka lokasi</a></dd></div>
-      </dl>
-    </article>
+  <main class="d-main mx-auto hidden max-w-5xl gap-x-12 gap-y-8 px-5 pb-24 pt-8 md:grid-cols-[minmax(0,320px)_minmax(0,1fr)] md:grid-rows-[auto_auto_1fr] md:pt-12">
+    <div class="d-cover aspect-square w-full overflow-hidden rounded-[20px] bg-night-2"></div>
 
-    <aside class="lg:col-start-2 lg:row-span-2 lg:row-start-1">
-      <div class="paper rounded-[22px] p-6 lg:sticky lg:top-8" aria-live="polite">
-        <p class="d-quota text-sm text-muted"></p>
-
-        <div class="d-state hidden" data-state="pilih">
-          <h2 class="mt-1 text-2xl font-bold tracking-[-0.02em]">Daftar event ini</h2>
-          <button type="button" class="d-pakai btn-ink mt-5 hidden w-full"></button>
-          <button type="button" class="d-scan btn-ink mt-5 w-full">Scan QR kartu member</button>
-          <label class="d-galeri btn mt-2 w-full cursor-pointer border-[1.5px] border-ink/25 hover:border-ink">Pilih screenshot QR<input type="file" accept="image/*" class="sr-only" /></label>
-          <button type="button" class="d-ganti mt-4 hidden w-full text-sm text-muted underline underline-offset-4">Pakai kartu lain</button>
-          <p class="mt-3 text-center text-sm text-muted">QR ada di balik kartu member-mu.</p>
-          <div class="mt-5 border-t border-ink/10 pt-5 text-center text-sm">Belum jadi member? <a class="d-gabung font-semibold underline underline-offset-4">Gabung dan daftar</a></div>
-        </div>
-
-        <div class="d-state hidden" data-state="scan">
-          <h2 class="mt-1 text-xl font-bold">Arahkan ke QR kartu</h2>
-          <video class="d-video mt-4 aspect-square w-full rounded-2xl bg-ink object-cover" muted playsinline></video>
-          <button type="button" class="d-batal btn mt-4 w-full border-[1.5px] border-ink/25">Batal</button>
-        </div>
-
-        <div class="d-state hidden" data-state="proses"><h2 class="mt-1 text-xl font-bold">Mendaftarkan…</h2></div>
-
-        <div class="d-state hidden" data-state="selesai">
-          <h2 class="d-ok mt-1 text-2xl font-bold tracking-[-0.02em]"></h2>
-          <p class="d-oktext mt-2 text-ink/70"></p>
-          <a class="d-tiket btn-ink mt-5 w-full">Buka kartu saya</a>
-          <a class="d-kal btn mt-2 w-full border-[1.5px] border-ink/25" target="_blank" rel="noopener">Simpan ke Google Calendar</a>
-          <button type="button" class="d-lain mt-4 w-full text-sm text-muted underline underline-offset-4">Daftarkan kartu lain</button>
-        </div>
-
-        <div class="d-state hidden" data-state="tutup">
-          <h2 class="d-tutup mt-1 text-2xl font-bold tracking-[-0.02em]"></h2>
-          <a href="/event" class="btn-ink mt-5 w-full">Lihat event lain</a>
-        </div>
-
-        <p class="d-err mt-4 hidden rounded-xl bg-ruby/10 px-4 py-3 text-sm text-[#9e1230]" role="alert"></p>
+    <div class="min-w-0 md:col-start-2 md:row-span-2 md:row-start-1">
+      <h1 class="d-title break-words text-4xl font-bold leading-[1.05] tracking-[-0.03em] text-balance md:text-5xl"></h1>
+      <div class="mt-7 flex items-center gap-4">
+        <div class="size-12 shrink-0 overflow-hidden rounded-xl border border-white/15 text-center" aria-hidden="true"><p class="d-bulan bg-white/10 py-0.5 font-mono text-[10px] uppercase leading-tight text-bone/70"></p><p class="d-hari text-xl font-bold leading-[1.6]"></p></div>
+        <div class="min-w-0"><p class="d-date font-medium"></p><p class="d-time text-sm text-bone/65"></p></div>
       </div>
-    </aside>
+      <div class="mt-4 flex items-center gap-4">
+        <div class="grid size-12 shrink-0 place-items-center rounded-xl border border-white/15 text-bone/70" aria-hidden="true"><svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.5C5 14.9 12 21 12 21Z" /><circle cx="12" cy="9.5" r="2.5" /></svg></div>
+        <div class="min-w-0"><p class="d-loc break-words font-medium"></p><a class="d-map hidden text-sm text-bone/65 underline underline-offset-4 hover:text-bone" target="_blank" rel="noopener">Buka di peta</a></div>
+      </div>
+        <div class="paper mt-8 rounded-[22px] p-6" aria-live="polite">
+          <p class="d-quota text-sm text-muted"></p>
 
-    <p class="d-desc min-w-0 whitespace-pre-line break-words leading-relaxed text-bone/80"></p>
+          <div class="d-state hidden" data-state="pilih">
+            <h2 class="mt-1 text-2xl font-bold tracking-[-0.02em]">Daftar event ini</h2>
+            <button type="button" class="d-pakai btn-ink mt-5 hidden w-full"></button>
+            <button type="button" class="d-scan btn-ink mt-5 w-full">Scan QR kartu member</button>
+            <label class="d-galeri btn mt-2 w-full cursor-pointer border-[1.5px] border-ink/25 hover:border-ink">Pilih screenshot QR<input type="file" accept="image/*" class="sr-only" /></label>
+            <button type="button" class="d-ganti mt-4 hidden w-full text-sm text-muted underline underline-offset-4">Pakai kartu lain</button>
+            <p class="mt-3 text-center text-sm text-muted">QR ada di balik kartu member-mu.</p>
+            <div class="mt-5 border-t border-ink/10 pt-5 text-center text-sm">Belum jadi member? <a class="d-gabung font-semibold underline underline-offset-4">Gabung dan daftar</a></div>
+          </div>
+
+          <div class="d-state hidden" data-state="scan">
+            <h2 class="mt-1 text-xl font-bold">Arahkan ke QR kartu</h2>
+            <video class="d-video mt-4 aspect-square w-full rounded-2xl bg-ink object-cover" muted playsinline></video>
+            <button type="button" class="d-batal btn mt-4 w-full border-[1.5px] border-ink/25">Batal</button>
+          </div>
+
+          <div class="d-state hidden" data-state="proses"><h2 class="mt-1 text-xl font-bold">Mendaftarkan…</h2></div>
+
+          <div class="d-state hidden" data-state="selesai">
+            <h2 class="d-ok mt-1 text-2xl font-bold tracking-[-0.02em]"></h2>
+            <p class="d-oktext mt-2 text-ink/70"></p>
+            <a class="d-tiket btn-ink mt-5 w-full">Buka kartu saya</a>
+            <a class="d-kal btn mt-2 w-full border-[1.5px] border-ink/25" target="_blank" rel="noopener">Simpan ke Google Calendar</a>
+            <button type="button" class="d-lain mt-4 w-full text-sm text-muted underline underline-offset-4">Daftarkan kartu lain</button>
+          </div>
+
+          <div class="d-state hidden" data-state="tutup">
+            <h2 class="d-tutup mt-1 text-2xl font-bold tracking-[-0.02em]"></h2>
+            <a href="/event" class="btn-ink mt-5 w-full">Lihat event lain</a>
+          </div>
+
+          <p class="d-err mt-4 hidden rounded-xl bg-ruby/10 px-4 py-3 text-sm text-[#9e1230]" role="alert"></p>
+        </div>
+    </div>
+
+    <div class="space-y-6 md:row-span-2 md:row-start-2">
+      <section class="d-peserta hidden">
+        <h2 class="d-jumlah border-b border-white/10 pb-3 text-sm font-medium text-bone/70"></h2>
+        <div class="d-avatar mt-4 flex"></div>
+      </section>
+      <section>
+        <h2 class="border-b border-white/10 pb-3 text-sm font-medium text-bone/70">Diselenggarakan oleh</h2>
+        <a href="/" class="mt-4 inline-block text-lg text-bone"><Logo /></a>
+      </section>
+    </div>
+
+    <section class="d-tentang hidden min-w-0 md:col-start-2 md:row-start-3">
+      <h2 class="border-b border-white/10 pb-3 text-sm font-medium text-bone/70">Tentang event</h2>
+      <p class="d-desc mt-4 max-w-[65ch] whitespace-pre-line break-words leading-relaxed text-bone/85"></p>
+    </section>
   </main>
 
   <main class="d-none mx-auto hidden max-w-md px-5 py-28 text-center">
@@ -67,7 +84,7 @@ import { SITE } from '../../lib/site';
 </Base>
 
 <script>
-  import { daftarEvent, dataHalaman, kartuDariAlamat, kartuTersimpan, lupakanKartu, scanGambar, scanKamera, statusEvent, tanggal, waktu, type EventItem } from '../../lib/event';
+  import { avatarHtml, bulan, daftarEvent, dataHalaman, hari, kartuDariAlamat, kartuTersimpan, lupakanKartu, pasangSampul, scanGambar, scanKamera, statusEvent, tanggal, waktu, type EventItem } from '../../lib/event';
 
   const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!;
   const e = dataHalaman<EventItem | null>();
@@ -82,10 +99,19 @@ import { SITE } from '../../lib/site';
     $('.d-date').textContent = tanggal(ev.starts_at);
     $('.d-time').textContent = waktu(ev);
     $('.d-loc').textContent = ev.location || 'Menyusul';
+    $('.d-bulan').textContent = bulan(ev.starts_at);
+    $('.d-hari').textContent = hari(ev.starts_at);
     $('.d-desc').textContent = ev.description;
+    $('.d-tentang').classList.toggle('hidden', !ev.description);
+    pasangSampul($('.d-cover'), ev);
     if (ev.location_url) { const a = $<HTMLAnchorElement>('.d-map'); a.href = ev.location_url; a.classList.remove('hidden'); }
-    if (ev.cover_url) { const img = $<HTMLImageElement>('.d-cover'); img.src = ev.cover_url; img.classList.remove('hidden'); }
-    $('.d-quota').textContent = ev.capacity ? `${ev.registered} dari ${ev.capacity} tempat terisi` : `${ev.registered} orang terdaftar`;
+    const peserta = () => {
+      $('.d-quota').textContent = !ev.capacity ? 'Gratis untuk member' : ev.full ? 'Kuota penuh, kamu bisa masuk daftar tunggu' : `Sisa ${ev.capacity - ev.registered} dari ${ev.capacity} tempat`;
+      $('.d-peserta').classList.toggle('hidden', !ev.registered);
+      $('.d-jumlah').textContent = `${ev.registered} orang terdaftar`;
+      $('.d-avatar').innerHTML = avatarHtml(ev, 8, 'border-night');
+    };
+    peserta();
     $<HTMLAnchorElement>('.d-gabung').href = `/gabung?event=${encodeURIComponent(ev.slug)}`;
 
     const utc = (d: Date) => d.toISOString().replace(/[-:]|\.\d{3}/g, '');
@@ -98,7 +124,7 @@ import { SITE } from '../../lib/site';
     const tampil = (state: string) => {
       matikan?.(); matikan = null;
       err.classList.add('hidden');
-      $('.d-quota').classList.toggle('hidden', state === 'selesai');
+      $('.d-quota').classList.toggle('hidden', state !== 'pilih');
       document.querySelectorAll<HTMLElement>('.d-state').forEach((el) => el.classList.toggle('hidden', el.dataset.state !== state));
     };
     const gagal = (pesan: string) => { pilih(); err.textContent = pesan; err.classList.remove('hidden'); };
@@ -129,6 +155,11 @@ import { SITE } from '../../lib/site';
       tampil('proses');
       try {
         const h = await daftarEvent(ev.slug, token);
+        if (h.baru && h.status === 'terdaftar') {
+          ev.registered += 1;
+          ev.avatar.unshift({ inisial: h.nama.slice(0, 1).toUpperCase(), warna: '' });
+          peserta();
+        }
         if (h.status === 'terdaftar' || h.status === 'antre') return selesai(h.status);
         if (h.status === 'bukan_member') { if (kartuTersimpan()?.token === token) lupakanKartu(); return gagal('QR ini bukan kartu member yang terdaftar.'); }
         tutup();
