@@ -57,7 +57,7 @@ Alamat n8n bisa diganti lewat variabel `N8N_WEBHOOK_BASE` (bawaan: `https://n8n.
 - **Hari H**: scan QR peserta di `/komdigi/event`. Member yang belum mendaftar langsung didaftarkan. Kartunya dapat stempel HADIR.
 - Kuota tersedia: tetap urutan daftar. Kuota penuh: pendaftar berikutnya masuk daftar tunggu. Pengurus menekan *Beri tempat*, dengan antrean diurutkan dari jumlah stempel terbanyak, lalu waktu daftar paling awal. Jumlah stempel terlihat di tiap peserta.
 - Hitungan memakai `community_members.stamps`: `meetup-5` bernilai 5, `ajak-3` bernilai 3, stempel lain bernilai 1. Stempel bawaan desain, tahun bergabung, dan minat tidak dihitung.
-- Halaman event menjelaskan prioritas stempel saat member masuk daftar tunggu. Pesan WhatsApp dan email daftar tunggu belum menyebutnya.
+- Halaman event serta pesan WhatsApp dan email daftar tunggu menjelaskan prioritas stempel.
 
 Di n8n: workflow *Event: Pendaftaran*, *Event: Admin & Check-in*, dan *Event: Kabari Peserta*, tabel `community_events` dan `community_event_registrations`.
 
@@ -79,6 +79,7 @@ Member lama mengisi ulang `/gabung` dengan email yang sama untuk menerima ulang 
 | [Kartu Member: Konfirmasi Email](https://n8n.atlr.dev/workflow/9f0hacNSEgPTLDkj) | `Daftarkan Member`: simpan link; cabang member lama melewati `Perubahan Link Masih Berlaku?` → `Simpan Link Member` → `Tandai Perubahan Link` → `Jawab: Sudah Member` |
 | [Kartu Member: Halaman Kartu & Verifikasi](https://n8n.atlr.dev/workflow/nfpmbFHmwgpoT9V3) | `Siapkan Data Kartu (Publik)`: kirim `profile_url` |
 | [Event: Admin & Check-in](https://n8n.atlr.dev/workflow/puAv4Vfiq2CSehe4) | `Gabungkan Data`: hitung `stamp_count` dari stempel dan urutkan daftar tunggu |
+| [Event: Kabari Peserta](https://n8n.atlr.dev/workflow/KonRZQGlmAObOn5v) | `Susun Pesan`: teks `tunggu` di pesan daftar tunggu menyebut prioritas stempel |
 
 Kolom `profile_url` ada di `community_registrations` dan `community_members`. Pengurus tetap memilih peserta lewat **Beri tempat**; promosi tidak otomatis.
 
